@@ -1,0 +1,259 @@
+'use strict';
+const menuButton = document.querySelector('.menu-link');
+const menu = document.getElementById('main-menu');
+const language = document.querySelector('.language');
+const languageButton = language.querySelector('.language__toggle');
+const languageList = document.getElementById('language-list');
+const languageChoices = [...languageList.querySelectorAll('[data-lang]')];
+const selectedLanguage = language.querySelector('.language__current');
+const ids = { en: 'EN', de: 'DE', uk: 'UA', ru: 'RU' };
+const cardGrid = document.querySelector('.projects__grid');
+const cards = [...(cardGrid?.querySelectorAll('[data-tags]') ?? [])];
+const tags = [...(cardGrid?.querySelectorAll('button[data-tag]') ?? [])];
+const status = document.getElementById('filter-status');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let chosen = 'en';
+let messages = {};
+let activeTag = '';
+let filterRevision = 0;
+let localeRevision = 0;
+let fadeTimer;
+
+function isOpen(button) { return button.getAttribute('aria-expanded') === 'true'; }
+
+function setPanel(button, panel, open) {
+  button.setAttribute('aria-expanded', String(open));
+  panel.inert = !open;
+  panel.classList.toggle('is-open', open);
+}
+
+function setMenu(open, restoreFocus = false) {
+  if (open) setLanguage(false);
+  setPanel(menuButton, menu, open);
+  menuButton.setAttribute('aria-label', messages[open ? 'menu_close' : 'menu_open'] || (open ? 'Close navigation' : 'Open navigation'));
+  if (open) menu.querySelector('a').focus({ preventScroll: true });
+  else if (restoreFocus) menuButton.focus({ preventScroll: true });
+}
+
+function setLanguage(open, restoreFocus = false) {
+  if (open) {
+    setMenu(false);
+    setPanel(languageButton, languageList, true);
+    languageList.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+  } else {
+    setPanel(languageButton, languageList, false);
+    if (restoreFocus) languageButton.focus({ preventScroll: true });
+  }
+}
+
+function pagePath(url) {
+  return url.pathname.replace(/\/index\.html$/, '/');
+}
+
+function syncCurrentLink() {
+  const page = new URL(location.href);
+  const state = link => {
+    const url = new URL(link.href);
+    if (url.origin !== page.origin || pagePath(url) !== pagePath(page)) return null;
+    if (!url.hash) return 'page';
+    if (url.hash === page.hash || (!page.hash && url.hash === '#home')) return 'location';
+    return null;
+  };
+  const links = [...menu.querySelectorAll('a')];
+  const current = links.find(link => state(link) === 'location') || links.find(link => state(link) === 'page');
+  for (const link of links) {
+    if (link === current) link.setAttribute('aria-current', state(link));
+    else link.removeAttribute('aria-current');
+  }
+}
+
+menuButton.addEventListener('click', () => setMenu(!isOpen(menuButton), true));
+languageButton.addEventListener('click', () => setLanguage(!isOpen(languageButton), true));
+window.addEventListener('hashchange', syncCurrentLink);
+menu.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  setMenu(false);
+  const url = new URL(link.href);
+  const page = new URL(location.href);
+  if (!url.hash || url.origin !== page.origin || pagePath(url) !== pagePath(page)) return;
+  const target = document.getElementById(url.hash.slice(1));
+  if (!target) return;
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    if (isOpen(languageButton)) setLanguage(false, true);
+    else if (isOpen(menuButton)) setMenu(false, true);
+    else return;
+    event.preventDefault();
+  }
+  if (['ArrowDown', 'ArrowUp'].includes(event.key) && isOpen(languageButton) && languageList.contains(document.activeElement)) {
+    const current = languageChoices.indexOf(document.activeElement);
+    const step = event.key === 'ArrowDown' ? 1 : -1;
+    languageChoices[(current + step + languageChoices.length) % languageChoices.length].focus({ preventScroll: true });
+    event.preventDefault();
+  }
+});
+document.addEventListener('pointerdown', event => {
+  if (!language.contains(event.target) && isOpen(languageButton)) {
+    setLanguage(false, languageList.contains(document.activeElement));
+  }
+  if (!menu.contains(event.target) && !menuButton.contains(event.target) && isOpen(menuButton)) {
+    setMenu(false, menu.contains(document.activeElement));
+  }
+});
+language.addEventListener('focusout', event => {
+  if (event.relatedTarget && !language.contains(event.relatedTarget) && isOpen(languageButton)) setLanguage(false);
+});
+
+for (const control of document.querySelectorAll('.marquee__control')) {
+  control.addEventListener('click', () => {
+    const paused = control.getAttribute('aria-pressed') === 'true';
+    control.setAttribute('aria-pressed', String(!paused));
+  });
+}
+
+// Keep the control under the pointer when earlier content changes height.
+function preserveControlTop(control, top) {
+  if (!control?.isConnected || !control.getClientRects().length) return;
+  const delta = control.getBoundingClientRect().top - top;
+  if (Math.abs(delta) >= 1) window.scrollBy({ top: delta, behavior: 'instant' });
+}
+
+let skillAnchorFrame;
+const cancelSkillAnchor = () => cancelAnimationFrame(skillAnchorFrame);
+for (const list of document.querySelectorAll('.skills__list')) list.addEventListener('click', event => {
+  const summary = event.target.closest('summary.skill__row');
+  if (!summary) return;
+  cancelSkillAnchor();
+  const top = summary.getBoundingClientRect().top;
+  const duration = parseFloat(getComputedStyle(summary.parentElement).getPropertyValue('--skill-motion')) || 0;
+  let start;
+  const pin = now => {
+    start ??= now;
+    preserveControlTop(summary, top);
+    if (now - start < duration + 32) skillAnchorFrame = requestAnimationFrame(pin);
+  };
+  skillAnchorFrame = requestAnimationFrame(pin);
+});
+window.addEventListener('wheel', cancelSkillAnchor, { passive: true });
+window.addEventListener('touchstart', cancelSkillAnchor, { passive: true });
+window.addEventListener('keydown', event => {
+  if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', 'Tab'].includes(event.key)) cancelSkillAnchor();
+});
+
+function updateStatus() {
+  if (!status) return;
+  const count = cards.filter(card => !card.hidden).length;
+  status.textContent = (messages.filter_status || 'Projects shown: {count}').replace('{count}', count);
+}
+
+function applyFilter(tag, button) {
+  activeTag = tag === activeTag ? '' : tag;
+  for (const control of tags) control.setAttribute('aria-pressed', String(control.dataset.tag === activeTag));
+  const shouldShow = card => !activeTag || card.dataset.tags.split(' ').includes(activeTag);
+  const revision = ++filterRevision;
+  window.clearTimeout(fadeTimer);
+  const outgoing = cards.some(card => !shouldShow(card) && !card.hidden);
+  for (const card of cards) {
+    card.classList.toggle('is-exiting', !shouldShow(card) && !card.hidden);
+    card.classList.remove('is-entering');
+  }
+  function reflow() {
+    if (revision !== filterRevision) return;
+    const previouslyFocused = document.activeElement;
+    const before = new Map(cards.filter(c => !c.hidden && shouldShow(c)).map(c => [c,c.getBoundingClientRect()]));
+    const controlTop = button?.getBoundingClientRect().top;
+    const previouslyHidden = new Set(cards.filter(card => card.hidden));
+    for (const card of cards) {
+      card.hidden = !shouldShow(card);
+      card.inert = card.hidden;
+      card.classList.remove('is-exiting');
+    }
+    if (Number.isFinite(controlTop)) preserveControlTop(button, controlTop);
+    for (const card of cards) {
+      const wasHidden = previouslyHidden.has(card);
+      if (card.hidden || reducedMotion.matches) continue;
+      if (wasHidden) card.classList.add('is-entering');
+      if (before.has(card)) {
+        const old = before.get(card), next = card.getBoundingClientRect();
+        card.style.transition = 'none';
+        card.style.translate = (old.x - next.x) + 'px ' + (old.y - next.y) + 'px';
+      }
+    }
+    const focusedCard = previouslyFocused?.closest('[data-tags]');
+    if (focusedCard?.hidden) {
+      const next = tags.find(control => !control.closest('[data-tags]').hidden && control.dataset.tag === activeTag) || button;
+      next?.focus({ preventScroll: true });
+    }
+    cardGrid.getBoundingClientRect();
+    requestAnimationFrame(() => {
+      if (revision !== filterRevision) return;
+      for (const card of cards) {
+        card.style.removeProperty('transition');
+        card.style.removeProperty('translate');
+        card.classList.remove('is-entering');
+      }
+    });
+    updateStatus();
+  }
+  if (outgoing && !reducedMotion.matches) {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue('--filter-duration').trim();
+    fadeTimer = window.setTimeout(reflow, raw.endsWith('ms') ? parseFloat(raw) : parseFloat(raw) * 1000);
+  } else reflow();
+}
+cardGrid?.addEventListener('click', event => {
+  const button = event.target.closest('button[data-tag]');
+  if (button) applyFilter(button.dataset.tag, button);
+});
+
+const localeCache = new Map();
+async function setLocale(code, persist = true) {
+  if (!Object.hasOwn(ids, code)) return;
+  const revision = ++localeRevision;
+  try {
+    if (!localeCache.has(code)) {
+      const response = await fetch('assets/locales/' + code + '.json');
+      if (!response.ok) throw new Error('Language file could not be loaded: ' + code);
+      localeCache.set(code, await response.json());
+    }
+    if (revision !== localeRevision) return;
+    messages = localeCache.get(code);
+    chosen = code;
+    document.documentElement.lang = code;
+    for (const [selector, data, attribute] of [
+      ['[data-i18n]', 'i18n', null],
+      ['[data-i18n-label]', 'i18nLabel', 'aria-label'],
+      ['[data-i18n-alt]', 'i18nAlt', 'alt']
+    ]) {
+      for (const el of document.querySelectorAll(selector)) {
+        const value = messages[el.dataset[data]];
+        if (typeof value !== 'string') continue;
+        if (attribute) el.setAttribute(attribute, value);
+        else el.textContent = value;
+      }
+    }
+    selectedLanguage.textContent = ids[code];
+    languageButton.setAttribute('aria-label', messages.language + ': ' + ids[code]);
+    menuButton.setAttribute('aria-label', messages[isOpen(menuButton) ? 'menu_close' : 'menu_open']);
+    languageChoices.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.lang === code)));
+    if (persist) { try { localStorage.setItem('portfolio-language', code); } catch { /* Settings may be unavailable in private mode. */ } }
+    updateStatus();
+  } catch (error) {
+    console.error(error);
+  }
+}
+languageList.addEventListener('click', event => {
+  const option = event.target.closest('[data-lang]');
+  if (!option) return;
+  if (option.dataset.lang !== chosen) void setLocale(option.dataset.lang);
+  setLanguage(false, true);
+});
+let initial = 'en';
+try { initial = localStorage.getItem('portfolio-language') || 'en'; } catch { /* Keep English. */ }
+void setLocale(Object.hasOwn(ids, initial) ? initial : 'en', false);
+syncCurrentLink();
+

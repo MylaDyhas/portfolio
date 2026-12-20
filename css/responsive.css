@@ -1,0 +1,8 @@
+/* Desktop only. Keep the two-column composition at small-desktop widths. */
+@media (max-width: 77.5rem) {
+  .project-card__caption { column-gap: var(--space-12); padding-inline-start: var(--space-16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site *, .site *::before, .site *::after { transition: none; }
+}
+

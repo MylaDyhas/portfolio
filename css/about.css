@@ -1,0 +1,132 @@
+/* About uses the Home shell, typography, controls and motion tokens. */
+.site--about { --about-gap: clamp(3rem, 5vw, 4.5rem); }
+.about-hero { padding-block-start: clamp(2rem, 3.125vw, 2.8125rem); text-align: center; }
+.about-hero__intro { display: grid; justify-items: center; }
+.about-hero__intro .hero__title { text-transform: uppercase; margin-block-start: var(--space-16); }
+.about-hero__intro p, .about-hero__bio > p {
+  color: var(--ink-muted); font: 400 var(--fs-subtitle)/1.4375 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.about-hero__intro p { max-inline-size: 47rem; margin-block-start: .5rem; }
+.about-hero__portrait {
+  position: relative; overflow: clip; inline-size: min(100%, 90rem);
+  margin: var(--space-32) auto 0;
+  aspect-ratio: 1440 / 646;
+}
+.about-hero__portrait img {
+  position: absolute; inset-block-start: -.0679%; inset-inline-start: 22.7479%;
+  inline-size: 62.1582%; max-inline-size: none; block-size: auto;
+  transform-origin: 50% 32%;
+  transition: transform 420ms var(--interaction-ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-hero__portrait:hover img { transform: scale(var(--card-hover-scale)); }
+}
+.about-hero__bio { padding-block-start: var(--space-60); }
+.about-hero__bio > p { color: var(--ink-soft); }
+.about-hero__bio .social { justify-content: center; gap: .5rem; }
+.about-page__sections { padding-block: 4.5rem 3.75rem; }
+.about-section + .about-section { margin-block-start: var(--about-gap); }
+.about-page .section-heading__meta { grid-template-columns: auto minmax(0, 1fr) min(60%, var(--marquee-width)); gap: var(--space-32); }
+.about-page .marquee { font: 400 var(--fs-body)/1.3 var(--font-body); }
+.about-page .marquee:focus-within:not(:where(:has(.marquee__control:focus-visible, .marquee__control[aria-pressed="true"]))) .marquee__track { animation-play-state: running; }
+@media (hover: hover) {
+  .about-page .marquee:hover .marquee__track { animation-play-state: paused; }
+  .about-page .marquee:hover:focus-within .marquee__track { animation-play-state: paused; }
+}
+.about-page .marquee__static { block-size: auto; min-block-size: var(--marquee-height); overflow-wrap: anywhere; }
+.about-strengths {
+  list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-32); margin: var(--space-32) 0 0; padding: 0;
+}
+.about-strengths li {
+  min-block-size: clamp(12rem, 19.72vw, 17.75rem); min-inline-size: 0;
+  display: grid; grid-template-columns: minmax(4rem, 7.625rem) minmax(0, 1fr);
+  align-items: center; gap: var(--space-32); padding: var(--space-32);
+  box-shadow: var(--card-shadow);
+}
+.about-strengths__number { color: var(--ink-muted); font: 600 clamp(3.25rem, 6.667vw, 6rem)/1.1 var(--font-body); }
+.about-strengths h3 {
+  color: var(--ink-soft); font: 600 var(--fs-lead)/1.3 var(--font-display);
+  text-transform: uppercase; margin-block-end: .25rem;
+}
+.about-strengths p, .about-tools p { font: 400 var(--fs-link)/1.333 var(--font-body); color: var(--caption); }
+.about-education { margin-block-start: var(--about-gap); }
+.about-accordion { gap: var(--space-16); }
+.about-accordion .skill__details { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: var(--space-32); }
+.about-accordion__meta { color: var(--caption); }
+.about-accordion__copy p + p { margin-block-start: .125rem; }
+@media (min-width: 46rem) {
+  .about-accordion [name="education"] .about-accordion__meta { display: grid; grid-template-columns: minmax(0,18rem) auto; align-content: start; column-gap: var(--space-16); }
+}
+.about-accordion .skill[open] > .skill__row .text-action::after,
+.about-accordion .skill__row:focus-visible .text-action::after,
+.about-accordion .skill > .skill__row:active .text-action::after { transform: scaleX(0); }
+@media (hover: hover) {
+  .about-accordion .skill > .skill__row:hover .text-action::after { transform: scaleX(1); }
+}
+.about-tools {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-32) var(--space-16);
+  list-style: none; margin-block-start: var(--space-24); padding: 0;
+}
+.about-tools li { display: grid; align-items: start; grid-template-columns: 2rem minmax(0,1fr); gap: clamp(.875rem,1.94vw,1.75rem); padding-inline: var(--space-8); }
+.about-tools li img { inline-size: 2rem; block-size: 2rem; object-fit: cover; }
+.about-tools h3 { font: 500 var(--fs-body)/1.4 var(--font-body); color: var(--ink-soft); }
+.about-work { display: grid; }
+.about-work__avatar { display: block; border-radius: 50%; background-color: var(--ink); inline-size: clamp(4rem, 6.94vw, 6.25rem); block-size: auto; margin-block: var(--space-32); }
+.about-work__heading, .about-work > p {
+  text-align: center; color: var(--ink-muted); font: 400 var(--fs-statement)/1.667 var(--font-body);
+}
+.about-work > p { color: var(--caption); max-inline-size: 57rem; justify-self: center; }
+.about-work .text-action { justify-self: end; margin-block-start: var(--space-24); }
+.site--about .main-menu a[aria-current="page"],
+.site--about .footer__nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .15em; }
+
+/* Existing desktop shell is untouched. Only About receives narrow-screen layout rules. */
+@media (max-width: 56.25rem) {
+  .site--about .main-menu { inline-size: min(var(--menu-width), 100%); block-size: min(var(--menu-height), 80svh); overflow-y: auto; }
+  .about-strengths li { grid-template-columns: minmax(3rem, 5rem) minmax(0,1fr); padding: var(--space-16); }
+  .about-page .section-heading__meta { gap: var(--space-12); }
+}
+@media (max-width: 38rem) {
+  .site--about .layout { inline-size: calc(100% - 2rem); }
+  .site--about .pill__body { padding-inline: .75rem; }
+  .site--about .language__toggle .pill__body { min-inline-size: 3rem; }
+  .site--about .main-menu a { padding-inline: 1.5rem; }
+  .about-hero__portrait { aspect-ratio: 2 / 1; }
+  .about-hero__bio > p + p { margin-block-start: .65rem; }
+  .about-page__sections { padding-block: 2rem; }
+  .about-page .section-heading__meta { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; }
+  .about-page .section-heading__meta::before { display: none; }
+  .about-page .section-heading__meta .marquee { grid-column: 2; }
+  .about-strengths { grid-template-columns: minmax(0,1fr); gap: var(--space-16); }
+  .about-strengths li { min-block-size: 0; }
+  .about-strengths :is(h3,p), .about-page .section-heading__index { min-inline-size: 0; overflow-wrap: anywhere; hyphens: auto; }
+  .about-accordion .skill__details { grid-template-columns: minmax(0,1fr); }
+  .about-tools { grid-template-columns: minmax(0,1fr); }
+  .site--about .footer__cta { grid-template-columns: minmax(0,1fr); gap: var(--space-16); }
+  .site--about .footer__cta h2, .site--about .footer__cta .pill { grid-column: 1; grid-row: auto; justify-self: start; }
+  .site--about .footer__cta::before { display: none; }
+  .site--about .footer__nav { flex-wrap: wrap; padding-inline: .5rem; }
+  .site--about .footer__credit { flex-wrap: wrap; }
+}
+
+/* About's documented reveal request uses the timing and easing already used on Home. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes about-arrive { from { opacity: 0; translate: 0 .5rem; } to { opacity: 1; translate: 0 0; } }
+  .about-hero__intro > :is(h1,p) { animation: about-arrive var(--panel-duration) var(--interaction-ease) backwards; }
+  .about-hero__intro > p { animation-delay: calc(var(--state-duration) / 2); }
+  @supports (animation-timeline: view()) {
+    .about-strengths > li, .about-tools > li, .about-work__heading {
+      animation: about-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Non-interactive copy responds without moving or changing its hit area. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-page :is(.about-hero__intro p, .about-hero__bio > p, .about-strengths p, .about-tools p, .about-work > p) { transition: color var(--state-duration) var(--interaction-ease); }
+  .about-page :is(.about-hero__intro p, .about-hero__bio > p, .about-strengths p, .about-tools p, .about-work > p):hover { color: var(--ink); }
+}
