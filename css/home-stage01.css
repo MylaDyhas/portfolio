@@ -453,6 +453,7 @@
 .page-portfolio .about__copy { font-size: 3rem; line-height: 5rem; }
 .page-portfolio .about > .text-action { color: var(--ink-soft); }
 .page-portfolio .footer {
+  margin-block-end: 0;
   padding-block: 2rem;
 }
 .page-portfolio .footer__index { width: 100%; min-height: 3.375rem; padding-block: 1rem; line-height: 1.3125rem; padding-inline: 0; }
@@ -524,9 +525,6 @@
 .page-portfolio .footer__cta .pill:is(:active, :focus-visible) { color: var(--surface); opacity: 1; }
 .page-portfolio .footer__cta .pill:is(:active, :focus-visible)::before { transform: scaleY(1); }
 .page-portfolio .footer__cta .pill:active { transform: scale(.98); }
-@media (min-width: 75.0625rem) {
-  .page-portfolio .footer { margin-block-end: 1rem; }
-}
 @media (max-width: 75rem) {
   .page-portfolio .project-card__caption { min-height: 4.1875rem; padding-inline: clamp(0rem, 1vw, 1rem) 0; gap: .5rem; }
   .page-portfolio .projects-note { margin-block-start: 3rem; }
