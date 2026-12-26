@@ -617,12 +617,14 @@
   .page-home .project-card__tag-short { display: none; }
 }
 
-/* Keep Uber's two full, translated tags together on phones. */
+/* Keep all tags on one line on phones whenever they are readable.
+   If a narrow phone needs more room, move the complete tag row below the title. */
 @media (max-width: 45.3125rem) {
-  .page-home [data-tags="system research"] .project-card__caption { grid-template-columns: max-content minmax(0, 1fr); }
-  .page-home [data-tags="system research"] .project-card__tags { flex-wrap: nowrap; gap: .25rem; justify-content: flex-end; }
-  .page-home [data-tags="system research"] .project-card__tags li { flex: 0 0 auto; max-width: none; }
-  .page-home [data-tags="system research"] .project-card__tag { font-size: var(--home-uber-tag-fit, .875rem); }
-  .page-home [data-tags="system research"] .project-card__caption.is-uber-stacked { grid-template-columns: 1fr; }
-  .page-home [data-tags="system research"] .project-card__caption.is-uber-stacked .project-card__tags { justify-content: flex-start; }
+  .page-home .project-card__caption { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); }
+  .page-home .project-card__tags { flex-wrap: nowrap; gap: .25rem; justify-content: flex-end; align-items: center; }
+  .page-home .project-card__tags li { flex: 0 0 auto; max-width: none; }
+  .page-home .project-card__tag { max-width: none; font-size: var(--home-mobile-tag-fit, .875rem); }
+  .page-home .project-card__caption.is-mobile-tags-stacked { grid-template-columns: 1fr; }
+  .page-home .project-card__caption.is-mobile-tags-stacked .project-card__tags { justify-content: flex-start; }
+  .page-home .project-card__caption.is-mobile-tags-wrap .project-card__tags { flex-wrap: wrap; }
 }

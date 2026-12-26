@@ -66,28 +66,30 @@
       if (next > 0) fitTitle.style.setProperty('--home-fitted-name-size', `${next}rem`);
     }
     document.body.style.removeProperty('--home-desktop-tag-fit');
-    const uber = fitGrid?.querySelector('[data-tags="system research"] .project-card__caption');
-    if (uber) {
-      uber.classList.remove('is-uber-stacked');
-      uber.style.removeProperty('--home-uber-tag-fit');
-      if (mobile.matches) {
-        const list = uber.querySelector('.project-card__tags');
-        const tags = [...list.querySelectorAll('.project-card__tag')];
-        const size = () => {
-          const font = parseFloat(getComputedStyle(tags[0]).fontSize);
-          const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
-          let fixed = (tags.length - 1) * gap + 1, text = 0;
-          for (const tag of tags) {
-            const style = getComputedStyle(tag);
-            const padding = ['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((sum, key) => sum + (parseFloat(style[key]) || 0), 0);
-            fixed += padding; text += Math.max(0, tag.getBoundingClientRect().width - padding);
-          }
-          return text > 0 ? Math.min(font, font * Math.max(0, list.clientWidth - fixed) / text) / rem : font / rem;
-        };
-        let fitted = size();
-        if (fitted < .75) { uber.classList.add('is-uber-stacked'); fitted = size(); }
-        if (fitted > 0) uber.style.setProperty('--home-uber-tag-fit', `${Math.floor(fitted * 10000) / 10000}rem`);
-      }
+    // Fit every card, not only Uber. Keep tags together and use the full
+    // caption width if the title and translated labels cannot share one row.
+    for (const caption of fitGrid?.querySelectorAll('.project-card__caption') ?? []) {
+      caption.classList.remove('is-mobile-tags-stacked', 'is-mobile-tags-wrap');
+      caption.style.removeProperty('--home-mobile-tag-fit');
+      if (!mobile.matches) continue;
+      const list = caption.querySelector('.project-card__tags');
+      const tags = [...list.querySelectorAll('.project-card__tag')];
+      if (!tags.length || !list.clientWidth) continue;
+      const size = () => {
+        const font = parseFloat(getComputedStyle(tags[0]).fontSize);
+        const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+        let fixed = (tags.length - 1) * gap + 1, text = 0;
+        for (const tag of tags) {
+          const style = getComputedStyle(tag);
+          const padding = ['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((sum, key) => sum + (parseFloat(style[key]) || 0), 0);
+          fixed += padding; text += Math.max(0, tag.getBoundingClientRect().width - padding);
+        }
+        return text > 0 ? Math.min(font, font * Math.max(0, list.clientWidth - fixed) / text) / rem : font / rem;
+      };
+      let fitted = size();
+      if (fitted < .75) { caption.classList.add('is-mobile-tags-stacked'); fitted = size(); }
+      if (fitted < .75 && tags.length > 2) { caption.classList.add('is-mobile-tags-wrap'); continue; }
+      if (fitted > 0) caption.style.setProperty('--home-mobile-tag-fit', `${Math.floor(fitted * 10000) / 10000}rem`);
     }
     if (!desktopTags.matches || !fitGrid) return;
     let targetSize = Infinity;
