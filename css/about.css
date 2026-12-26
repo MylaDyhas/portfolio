@@ -29,12 +29,6 @@
 .about-section + .about-section { margin-block-start: var(--about-gap); }
 .about-page .section-heading__meta { grid-template-columns: auto minmax(0, 1fr) min(60%, var(--marquee-width)); gap: var(--space-32); }
 .about-page .marquee { font: 400 var(--fs-body)/1.3 var(--font-body); }
-.about-page .marquee:focus-within:not(:where(:has(.marquee__control:focus-visible, .marquee__control[aria-pressed="true"]))) .marquee__track { animation-play-state: running; }
-@media (hover: hover) {
-  .about-page .marquee:hover .marquee__track { animation-play-state: paused; }
-  .about-page .marquee:hover:focus-within .marquee__track { animation-play-state: paused; }
-}
-.about-page .marquee__static { block-size: auto; min-block-size: var(--marquee-height); overflow-wrap: anywhere; }
 .about-strengths {
   list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-32); margin: var(--space-32) 0 0; padding: 0;

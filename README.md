@@ -28,7 +28,7 @@ EN is the default language; DE, UA (`uk`), RU and ES are available. The saved pr
 
 - `css/interactive.css` holds desktop state tokens and components; `js/portfolio.js` manages menu focus, saved language and one active category. Tags use stable IDs and never sit inside project links. Click the selected tag again to clear it.
 - Both Home frames describe one page. Closed dimensions are unchanged. The open panel from Figma measures 503 × 822 at Y=84 on the 1440 base, with `#FAFAFA` fill, `#1C1C1F` text, 42 px side inset and EB Garamond Medium, 72/96 px. The panel and icon move together for 300 ms. Escape and a menu selection close it.
-- Projects/About lanes are 626 × 72 px, Skills is 645 × 72 px at the base size. Only the text moves (30 s linear; faded edges). Hover, focus or clicking pauses; reduced-motion mode shows stationary text.
+- Projects/About lanes are 626 × 72 px, Skills is 645 × 72 px at the base size. Only the text moves at a consistently slow linear speed, with faded edges. There is no visible play/pause button; clicking/tapping the strip or activating it by keyboard pauses it.
 - The language dropdown, 3.5% project image hover, 1.5% pressed contraction and tag color inversion are proposed states using the existing palette. Filter grid transitions use 180 ms. No Show all element was added.
 - More about me links to the About page. Uber has no confirmed destination. All five skill rows use native details/summary. Skills has the approved portfolio-specific introduction and five distinct descriptions, each translated into all five languages. The native accordion opens at most one panel at a time; rows and expanded content share a 16 px horizontal inset. No publishing or tablet/mobile layouts.
 

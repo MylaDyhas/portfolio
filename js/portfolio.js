@@ -138,12 +138,30 @@ if (document.body.classList.contains('page-home')) {
   dismissOnPointerExit(languageButton, languageList, setLanguage);
 }
 
-for (const control of document.querySelectorAll('.marquee__control')) {
-  control.addEventListener('click', () => {
-    const paused = control.getAttribute('aria-pressed') === 'true';
-    control.setAttribute('aria-pressed', String(!paused));
+// The whole strip can be paused on explicit click/tap or keyboard activation.
+// There is no separate play control; it always starts moving at a constant slow speed.
+const marqueeStrips = [...document.querySelectorAll('.marquee')];
+function syncMarqueeSpeed() {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  for (const strip of marqueeStrips) {
+    const width = strip.querySelector('.marquee__cycle')?.getBoundingClientRect().width;
+    if (width > 0) strip.style.setProperty('--marquee-duration', `${(width / (rem * 1.1)).toFixed(3)}s`);
+  }
+}
+for (const strip of marqueeStrips) {
+  const toggle = () => strip.setAttribute('aria-pressed', String(strip.getAttribute('aria-pressed') !== 'true'));
+  strip.addEventListener('click', toggle);
+  strip.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); }
   });
 }
+const marqueeResize = new ResizeObserver(syncMarqueeSpeed);
+for (const strip of marqueeStrips) {
+  const cycle = strip.querySelector('.marquee__cycle');
+  if (cycle) marqueeResize.observe(cycle);
+}
+document.fonts.ready.then(syncMarqueeSpeed);
+syncMarqueeSpeed();
 
 // Keep the control under the pointer when earlier content changes height.
 function preserveControlTop(control, top) {

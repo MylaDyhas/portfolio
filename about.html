@@ -6,16 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="assets/icons/brand.svg" type="image/svg+xml">
   <title data-i18n="about_page_document_title">About | Liudmyla Dyhas</title>
-  <link rel="stylesheet" href="css/reset.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/variables.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/typography.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/style.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/interactive.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/responsive.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/cursor.css?v=20261226-0728">
-  <script defer src="js/portfolio.js?v=20261226-0728"></script>
-  <script defer src="js/cursor.js?v=20261226-0728"></script>
-  <link rel="stylesheet" href="css/about.css?v=20261226-0728">
+  <link rel="stylesheet" href="css/reset.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/variables.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/typography.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/style.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/interactive.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/responsive.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/cursor.css?v=20261226-0738">
+  <script defer src="js/portfolio.js?v=20261226-0738"></script>
+  <script defer src="js/cursor.js?v=20261226-0738"></script>
+  <link rel="stylesheet" href="css/about.css?v=20261226-0738">
 </head>
 <!-- shared:head:end -->
 <body>
@@ -28,10 +28,10 @@
           <button type="button" class="pill language__toggle" aria-expanded="false" aria-controls="language-list" data-i18n-label="language" aria-label="Language: EN"><span class="pill__body"><span class="language__current" translate="no">EN</span><img src="assets/icons/chevron.svg" alt=""></span></button>
           <div class="language__list" id="language-list" inert>
             <button type="button" lang="en" data-lang="en" translate="no" aria-pressed="true">EN <span>English</span></button>
-            <button type="button" lang="de" data-lang="de" translate="no" aria-pressed="false">DE <span>Deutsch</span></button>
-            <button type="button" lang="uk" data-lang="uk" translate="no" aria-pressed="false">UA <span>Українська</span></button>
-            <button type="button" lang="ru" data-lang="ru" translate="no" aria-pressed="false">RU <span>Русский</span></button>
             <button type="button" lang="es" data-lang="es" translate="no" aria-pressed="false">ES <span>Español</span></button>
+            <button type="button" lang="de" data-lang="de" translate="no" aria-pressed="false">DE <span>Deutsch</span></button>
+            <button type="button" lang="ru" data-lang="ru" translate="no" aria-pressed="false">RU <span>Русский</span></button>
+            <button type="button" lang="uk" data-lang="uk" translate="no" aria-pressed="false">UA <span>Українська</span></button>
           </div>
         </div>
         <button type="button" class="menu-link menu-link--with-icon" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines" aria-hidden="true"><span></span><span></span></span></button>
@@ -72,12 +72,11 @@
       </section>
       <div class="layout about-page__sections">
 <section class="about-section" aria-labelledby="strengths-heading"><header class="section-heading">
-  <div class="section-heading__meta"><p class="section-heading__index" data-i18n="strengths_index">01 / Professional Approach</p><div class="marquee">
-      <button type="button" class="marquee__control" data-i18n-label="pause" aria-label="Pause scrolling text" aria-pressed="false"><span class="visually-hidden" data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</span></button>
+  <div class="section-heading__meta"><p class="section-heading__index" data-i18n="strengths_index">01 / Professional Approach</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-strengths_themes">
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
         <span class="marquee__cycle"><span data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</span><span class="marquee__separator">•</span><span data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</span><span class="marquee__separator">•</span><span data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</span><span class="marquee__separator">•</span></span>
       </div></div>
-      <p class="marquee__static" data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</p>
+      <p class="visually-hidden" id="strip-strengths_themes" data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</p>
     </div></div>
   <h2 class="section-heading__title" id="strengths-heading" data-i18n="strengths_title">Strengths.</h2>
 </header>
@@ -88,12 +87,11 @@
 <li><span class="about-strengths__number" aria-hidden="true">04.</span><div><h3 data-i18n="strength_3">Design Meets Technology</h3><p data-i18n="strength_copy_3">I connect design with foundational frontend skills and no-code tools, considering how ideas can be implemented.</p></div></li>
 </ol></section>
 <section class="about-section" aria-labelledby="experience-heading"><header class="section-heading">
-  <div class="section-heading__meta"><p class="section-heading__index" data-i18n="experience_index">02 / My Journey</p><div class="marquee">
-      <button type="button" class="marquee__control" data-i18n-label="pause" aria-label="Pause scrolling text" aria-pressed="false"><span class="visually-hidden" data-i18n="experience_themes">Career • Experience • Education • Interests</span></button>
+  <div class="section-heading__meta"><p class="section-heading__index" data-i18n="experience_index">02 / My Journey</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-experience_themes">
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
         <span class="marquee__cycle"><span data-i18n="experience_themes">Career • Experience • Education • Interests</span><span class="marquee__separator">•</span><span data-i18n="experience_themes">Career • Experience • Education • Interests</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="experience_themes">Career • Experience • Education • Interests</span><span class="marquee__separator">•</span><span data-i18n="experience_themes">Career • Experience • Education • Interests</span><span class="marquee__separator">•</span></span>
       </div></div>
-      <p class="marquee__static" data-i18n="experience_themes">Career • Experience • Education • Interests</p>
+      <p class="visually-hidden" id="strip-experience_themes" data-i18n="experience_themes">Career • Experience • Education • Interests</p>
     </div></div>
   <h2 class="section-heading__title" id="experience-heading" data-i18n="experience_title">Experience.</h2>
 </header><div class="skills__list about-accordion"><details class="skill" name="career">
@@ -121,12 +119,11 @@
 <div class="skill__details"><div class="about-accordion__meta"><p data-i18n="education_meta_2_0">Full-Stack Developer</p><p data-i18n="education_meta_2_1">2026–2027</p></div>
 <div class="about-accordion__copy"><ul><li data-i18n="education_copy_2_0">Developing skills in frontend and backend development.</li><li data-i18n="education_copy_2_1">Learning to build responsive websites and web applications.</li><li data-i18n="education_copy_2_2">Expanding programming skills and practical knowledge of web technologies.</li></ul></div></div></details></div></section>
 <section class="about-section" aria-labelledby="toolkit-heading"><header class="section-heading">
-  <div class="section-heading__meta"><p class="section-heading__index" data-i18n="toolkit_index">03 / My Toolkit</p><div class="marquee">
-      <button type="button" class="marquee__control" data-i18n-label="pause" aria-label="Pause scrolling text" aria-pressed="false"><span class="visually-hidden" data-i18n="toolkit_themes">Design • Technology • Workflow</span></button>
+  <div class="section-heading__meta"><p class="section-heading__index" data-i18n="toolkit_index">03 / My Toolkit</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-toolkit_themes">
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
         <span class="marquee__cycle"><span data-i18n="toolkit_themes">Design • Technology • Workflow</span><span class="marquee__separator">•</span><span data-i18n="toolkit_themes">Design • Technology • Workflow</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="toolkit_themes">Design • Technology • Workflow</span><span class="marquee__separator">•</span><span data-i18n="toolkit_themes">Design • Technology • Workflow</span><span class="marquee__separator">•</span></span>
       </div></div>
-      <p class="marquee__static" data-i18n="toolkit_themes">Design • Technology • Workflow</p>
+      <p class="visually-hidden" id="strip-toolkit_themes" data-i18n="toolkit_themes">Design • Technology • Workflow</p>
     </div></div>
   <h2 class="section-heading__title" id="toolkit-heading" data-i18n="toolkit_title">Tools.</h2>
 </header>
@@ -139,12 +136,11 @@
 <li><img src="assets/images/about-tool-nocode.png" width="32" height="32" alt="" loading="lazy"><div><h3 data-i18n="tools_5">No-Code Development</h3><p data-i18n="tools_copy_5">Webflow · Framer</p></div></li>
 </ul></section>
 <section class="about-section about-work" aria-labelledby="about-work-heading"><header class="section-heading">
-  <div class="section-heading__meta"><p class="section-heading__index" data-i18n="work_index">04 / About Me</p><div class="marquee">
-      <button type="button" class="marquee__control" data-i18n-label="pause" aria-label="Pause scrolling text" aria-pressed="false"><span class="visually-hidden" data-i18n="work_themes">Human-Centered Design • Design Thinking • Problem Solving</span></button>
+  <div class="section-heading__meta"><p class="section-heading__index" data-i18n="work_index">04 / About Me</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-work_themes">
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
         <span class="marquee__cycle"><span data-i18n="work_themes">Human-Centered Design • Design Thinking • Problem Solving</span><span class="marquee__separator">•</span><span data-i18n="work_themes">Human-Centered Design • Design Thinking • Problem Solving</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="work_themes">Human-Centered Design • Design Thinking • Problem Solving</span><span class="marquee__separator">•</span><span data-i18n="work_themes">Human-Centered Design • Design Thinking • Problem Solving</span><span class="marquee__separator">•</span></span>
       </div></div>
-      <p class="marquee__static" data-i18n="work_themes">Human-Centered Design • Design Thinking • Problem Solving</p>
+      <p class="visually-hidden" id="strip-work_themes" data-i18n="work_themes">Human-Centered Design • Design Thinking • Problem Solving</p>
     </div></div>
   
 </header>

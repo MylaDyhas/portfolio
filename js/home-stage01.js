@@ -47,26 +47,6 @@
     if (button.getAttribute('aria-expanded') === 'true') button.click();
   });
 
-  // Equal physical speed: About is the user's preferred reference (40s per cycle).
-  // Longer translations/cycles get a proportionally longer duration, not a faster strip.
-  const marqueeCycles = [...document.querySelectorAll('.marquee__cycle')];
-  const aboutCycle = document.querySelector('.about .marquee__cycle');
-  const projectsCycle = document.querySelector('.projects .marquee__cycle');
-  const syncMarqueeSpeed = () => {
-    const aboutWidth = aboutCycle?.getBoundingClientRect().width;
-    const projectWidth = projectsCycle?.getBoundingClientRect().width;
-    if (!aboutWidth || !projectWidth) return;
-    const seconds = 40 * projectWidth / aboutWidth;
-    document.querySelector('.projects .marquee').style.setProperty('--marquee-duration', seconds.toFixed(3) + 's');
-    document.querySelector('.about .marquee').style.setProperty('--marquee-duration', '40s');
-  };
-  if (aboutCycle && projectsCycle) {
-    const marqueeObserver = new ResizeObserver(syncMarqueeSpeed);
-    marqueeCycles.forEach(cycle => marqueeObserver.observe(cycle));
-    document.fonts.ready.then(syncMarqueeSpeed);
-    syncMarqueeSpeed();
-  }
-
   // Fit the real rendered text (including locale and font changes) to the shared layout width.
   // Sizes are stored in rem; measured pixel values only determine the ratio.
   const fitTitle = document.querySelector('.hero__title');
@@ -149,29 +129,6 @@
   const revealMotion = matchMedia('(prefers-reduced-motion: no-preference)');
   let motionOptIn = false;
   try { motionOptIn = localStorage.getItem('portfolio-motion') === 'on'; } catch {}
-  const motionControls = [...document.querySelectorAll('.marquee__control')];
-  const motionLabels = { en: ['Enable animations', 'Disable animations'], de: ['Animationen aktivieren', 'Animationen deaktivieren'], ru: ['Включить анимацию', 'Отключить анимацию'], uk: ['Увімкнути анімацію', 'Вимкнути анімацію'], es: ['Activar animaciones', 'Desactivar animaciones'] };
-  function syncMotionControls() {
-    if (motionOptIn) root.dataset.homeMotion = 'on'; else delete root.dataset.homeMotion;
-    if (!revealMotion.matches) {
-      const labels = motionLabels[root.lang] || motionLabels.en;
-      motionControls.forEach(control => {
-        control.setAttribute('aria-label', labels[motionOptIn ? 1 : 0]);
-        control.setAttribute('title', labels[motionOptIn ? 1 : 0]);
-        control.setAttribute('aria-pressed', 'false');
-      });
-    }
-  }
-  motionControls.forEach(control => control.addEventListener('click', () => {
-    if (revealMotion.matches) return;
-    motionOptIn = !motionOptIn;
-    try { localStorage.setItem('portfolio-motion', motionOptIn ? 'on' : 'off'); } catch {}
-    syncMotionControls();
-    syncTextReveal();
-    if (motionOptIn) syncMarqueeSpeed();
-  }));
-  new MutationObserver(syncMotionControls).observe(root, { attributes: true, attributeFilter: ['lang'] });
-  syncMotionControls();
   const revealGroups = [
     ['.hero__copy', '.hero__description, .hero__social'],
     ['.hero__identity', '.hero__eyebrow, .hero__title'],
@@ -231,7 +188,7 @@
       revealObserver.observe(group);
     }
   }
-  revealMotion.addEventListener('change', () => { syncMotionControls(); syncTextReveal(); });
+  revealMotion.addEventListener('change', syncTextReveal);
   syncTextReveal();
 
   // Independent, local text distortion: the real h1 remains accessible and unchanged at rest.

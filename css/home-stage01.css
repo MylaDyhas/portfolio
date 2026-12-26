@@ -47,7 +47,9 @@
   --home-gutter: clamp(1rem, calc(3.125vw + 2.1875rem), 5rem);
   --home-content: min(80rem, calc(100% - 2 * var(--home-gutter)));
   --home-hero-top: clamp(0rem, calc(14.423vw - 9.230625rem), 3.75rem);
-  --home-hero-gap: 3rem;
+  --home-hero-gap: clamp(1.25rem, 3.8vw, 3rem);
+  --home-hero-identity-row: clamp(2.5rem, 5vw, 3.75rem);
+  --home-hero-after: clamp(1.5rem, calc(9vw - .75rem), 7.5rem);
   --home-name-size: clamp(6.625rem, calc(10.096vw + .1634rem), 9.25rem);
   --home-name-line: clamp(6rem, calc(12.5vw - 2rem), 9.25rem);
   --home-location-size: clamp(1.25rem, calc(.961538vw + .6346125rem), 1.5rem);
@@ -144,7 +146,7 @@
 .page-home .hero {
   width: var(--home-content);
   padding-block-start: var(--home-hero-top);
-  padding-block-end: 3.75rem;
+  padding-block-end: var(--home-hero-after);
   min-height: 0; gap: 0;
   display: flex; flex-direction: column; align-items: stretch;
   text-align: start;
@@ -189,13 +191,13 @@
 .page-home .social-button:is(:active, :focus-visible) { opacity: 1; }
 :root[data-theme=light] .page-home .social-button img, :root[data-theme=light] .page-home .language__toggle img { filter: brightness(0); }
 :root[data-theme=light] .page-home .social-button__filled[src$="email-filled.svg"] { filter: invert(1); }
-.page-home .hero__identity { display: grid; grid-template-rows: minmax(3.75rem, auto) auto; align-items: start; gap: 0; width: 100%; }
+.page-home .hero__identity { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(var(--home-hero-identity-row), auto) auto; align-items: start; gap: 0; width: 100%; min-inline-size: 0; }
 .page-home .hero__identity .hero__eyebrow { align-self: center; }
 .page-home .hero__eyebrow {
   margin: 0; font: 500 var(--home-location-size)/var(--home-location-line) var(--font-body); color: var(--ink-soft);
 }
 .page-home .hero__title {
-  margin: 0; padding: 0; width: 100%; max-width: 100%; position: relative;
+  margin: 0; padding: 0; width: 100%; min-inline-size: 0; max-width: 100%; position: relative;
   font: 700 var(--home-fitted-name-size, var(--home-name-size))/1.04 "DM Sans Home", var(--font-display);
   letter-spacing: 0; font-optical-sizing: none; font-variation-settings: "opsz" 14;
   text-wrap: nowrap; white-space: nowrap; text-transform: uppercase; color: var(--ink);
@@ -220,7 +222,7 @@
 @media (min-width: 64.0625rem) and (hover: hover) and (pointer: fine) {
   .page-home .main-menu a:hover { color: var(--caption); }
 }
-.page-home .main-layout { padding-block-start: 3.75rem; }
+.page-home .main-layout { padding-block-start: 0; }
 @media (min-width: 75.0625rem) {
   /* Design has menu at x=1360 in the 1440 desktop frame; language remains within the 1280 grid. */
   .page-home .site-header__controls { margin-inline-end: -3.75rem; }
@@ -245,7 +247,7 @@
 @media (max-width: 45.3125rem) {
   .page-home {
     --home-gutter: 1rem; --home-header-height: 3.75rem;
-    --home-location-line: 1.75rem; --home-identity-gap: 0rem;
+    --home-location-line: clamp(1.25rem, 6vw, 1.75rem); --home-identity-gap: 0rem;
     --home-copy-line: 1.5rem; --home-copy-gap: .25rem; --home-social-gap: .25rem;
     --home-copy-size: 1rem;
   }
@@ -260,14 +262,14 @@
   .page-home .menu-link { width: 3.125rem; height: 3.125rem; }
   .page-home .menu-link::before { width: 2.5rem; height: 2.5rem; }
   .page-home .menu-link__lines { width: 2rem; }
-  .page-home .hero { padding-block-start: .5rem; min-height: 0; padding-block-end: 3.75rem; --home-hero-gap: 2rem; }
+  .page-home .hero { padding-block-start: .5rem; min-height: 0; }
   .page-home .hero__availability { min-inline-size: min(13.6875rem,100%); }
   .page-home .hero__copy { width: min(88%, 31.8125rem); align-self: flex-end; padding: 0; }
   .page-home .hero__eyebrow { text-transform: uppercase; }
   .page-home .main-menu { position: fixed; top: 4.4375rem; width: 100%; height: calc(100dvh - 4.4375rem); max-height: none; font-size: 2rem; padding-block-start: 3.75rem; }
   .page-home .main-menu a { padding: 0 2.625rem; line-height: 6rem; }
   .page-home.home-menu-open { overflow: hidden; overscroll-behavior: none; }
-  .page-home .main-layout { padding-block-start: 2rem; }
+  .page-home .main-layout { padding-block-start: 0; }
 }
 @media (min-width: 45.375rem) and (max-width: 80rem) {
   .page-home .hero__title { letter-spacing: -.02em; }
@@ -375,14 +377,14 @@
 /* Revised Home canonical Figma frames: 1440, 1024, 393.
    Home has Projects, About and Contact only; About page is not modified. */
 .page-home {
-  --marquee-duration: 40s;
+  --marquee-duration: 48s;
   --marquee-height: 4.5rem;
   --marquee-fade: clamp(2rem, 8vw, 5.625rem);
 }
 .page-home .main-layout, .page-home .footer__inner {
   width: var(--home-content);
 }
-.page-home .main-layout { padding-block: 3.75rem; }
+.page-home .main-layout { padding-block: 0 3.75rem; }
 .page-home .section-heading__meta {
   min-height: 5.5625rem; padding-block-start: 1rem;
   grid-template-columns: auto minmax(0, 1fr) min(60%, 39.125rem);
@@ -523,7 +525,7 @@
 }
 @media (max-width: 45.3125rem) {
   .page-home { --marquee-height: 2.625rem; --marquee-fade: clamp(1.25rem, 8vw, 3rem); }
-  .page-home .main-layout { padding-block: 2rem; }
+  .page-home .main-layout { padding-block: 0 2rem; }
   .page-home .section-heading__meta { min-height: 3.6875rem; grid-template-columns: auto minmax(0,1fr) min(50%, 14.4375rem); gap: .375rem; }
   .page-home .section-heading__index { font-size: .875rem; line-height: 1.125rem; }
   .page-home .marquee { font-size: .875rem; }
@@ -584,26 +586,6 @@
   .page-home .home-text-reveal { --home-reveal-distance: 3.25rem; }
   .page-home .project-card .home-text-reveal { --home-reveal-distance: 1.5rem; }
 }
-/* Pointer focus should not keep the marquee paused on touch devices. */
-.page-home:not(.home-keyboard-nav) .marquee:focus-within .marquee__track { animation-play-state: running; }
-.page-home .marquee:has(.marquee__control[aria-pressed="true"]) .marquee__track { animation-play-state: paused; }
-@media (hover: hover) and (pointer: fine) {
-  .page-home .marquee:hover .marquee__track { animation-play-state: paused; }
-}
-/* In reduced-motion mode, keep the line intact and provide an explicit play/pause choice. */
-@media (prefers-reduced-motion: reduce) {
-  .page-home .marquee__control {
-    display: grid; place-items: center; inset: 0 0 0 auto; width: 1.75rem;
-    color: var(--caption); background: var(--surface); border-radius: 0;
-  }
-  .page-home .marquee__control::after { content: "▶"; font-size: .75rem; }
-  .page-home .marquee__static { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2rem 0 .25rem; line-height: var(--marquee-height); }
-  :root[data-home-motion=on] .page-home .marquee__viewport { display: grid; margin-inline-end: 1.75rem; }
-  :root[data-home-motion=on] .page-home .marquee__static { display: none; }
-  :root[data-home-motion=on] .page-home .marquee__control::after { content: "Ⅱ"; }
-  :root[data-home-motion=on] .page-home .marquee__track { animation: marquee-travel var(--marquee-duration) linear infinite; }
-}
-
 /* Desktop tags share a single row; the fitted rem size keeps complete labels visible. */
 @media (min-width: 64.0625rem) {
   .page-home .project-card__caption {

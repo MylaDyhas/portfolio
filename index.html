@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="assets/icons/brand.svg" type="image/svg+xml">
   <title data-i18n="title">Liudmyla Dyhas | UX/UI &amp; Web Designer</title>
-  <link rel="stylesheet" href="css/reset.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/variables.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/typography.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/style.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/interactive.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/responsive.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/cursor.css?v=20261226-0728">
-  <link rel="stylesheet" href="css/home-stage01.css?v=20261226-0728">
+  <link rel="stylesheet" href="css/reset.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/variables.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/typography.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/style.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/interactive.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/responsive.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/cursor.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/home-stage01.css?v=20261226-0738">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch {}</script>
-  <script defer src="js/portfolio.js?v=20261226-0728"></script>
-  <script defer src="js/cursor.js?v=20261226-0728"></script>
-  <script defer src="js/home-stage01.js?v=20261226-0728"></script>
+  <script defer src="js/portfolio.js?v=20261226-0738"></script>
+  <script defer src="js/cursor.js?v=20261226-0738"></script>
+  <script defer src="js/home-stage01.js?v=20261226-0738"></script>
 </head>
 <body class="page-home">
   <div class="site" id="home">
@@ -31,10 +31,10 @@
           <button type="button" class="pill language__toggle language-switcher__toggle" aria-expanded="false" aria-controls="language-list" data-i18n-label="language" aria-label="Language: EN"><span class="pill__body"><span class="language__current" translate="no">EN</span><img src="assets/icons/chevron.svg" alt=""></span></button>
           <div class="language__list language-switcher__dropdown" id="language-list" inert>
             <button type="button" lang="en" data-lang="en" translate="no" aria-pressed="true">EN <span>English</span></button>
+            <button type="button" lang="es" data-lang="es" translate="no" aria-pressed="false">ES <span>Español</span></button>
             <button type="button" lang="de" data-lang="de" translate="no" aria-pressed="false">DE <span>Deutsch</span></button>
             <button type="button" lang="ru" data-lang="ru" translate="no" aria-pressed="false">RU <span>Русский</span></button>
             <button type="button" lang="uk" data-lang="uk" translate="no" aria-pressed="false">UA <span>Українська</span></button>
-            <button type="button" lang="es" data-lang="es" translate="no" aria-pressed="false">ES <span>Español</span></button>
           </div>
         </div>
         <button type="button" class="menu-link menu-link--with-icon burger-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines burger-menu__icon" aria-hidden="true"><span></span><span></span></span></button>
@@ -67,12 +67,11 @@
           <header class="section-heading">
   <div class="section-heading__meta">
     <p class="section-heading__index" data-i18n="home_projects_index">01 / selected works</p>
-    <div class="marquee">
-      <button type="button" class="marquee__control" data-i18n-label="pause" aria-label="Pause scrolling text" aria-pressed="false"><span class="visually-hidden" data-i18n="marquee_projects">UX/UI Design　•　UX Research　•　Web Design　•　Webflow　•　Prototyping　•　HTML &amp; CSS</span></button>
+    <div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-marquee_projects">
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
         <span class="marquee__cycle"><span data-i18n="marquee_projects">UX/UI Design　•　UX Research　•　Web Design　•　Webflow　•　Prototyping　•　HTML &amp; CSS</span><span class="marquee__separator">•</span><span data-i18n="marquee_projects">UX/UI Design　•　UX Research　•　Web Design　•　Webflow　•　Prototyping　•　HTML &amp; CSS</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="marquee_projects">UX/UI Design　•　UX Research　•　Web Design　•　Webflow　•　Prototyping　•　HTML &amp; CSS</span><span class="marquee__separator">•</span><span data-i18n="marquee_projects">UX/UI Design　•　UX Research　•　Web Design　•　Webflow　•　Prototyping　•　HTML &amp; CSS</span><span class="marquee__separator">•</span></span>
       </div></div>
-      <p class="marquee__static" aria-hidden="true" data-i18n="marquee_projects">UX/UI Design　•　UX Research　•　Web Design　•　Webflow　•　Prototyping　•　HTML &amp; CSS</p>
+      <p class="visually-hidden" id="strip-marquee_projects" data-i18n="marquee_projects">UX/UI Design　•　UX Research　•　Web Design　•　Webflow　•　Prototyping　•　HTML &amp; CSS</p>
     </div>
   </div>
   <h2 class="section-heading__title" data-i18n="projects_title">Projects.</h2>
@@ -138,12 +137,11 @@
           <header class="section-heading">
   <div class="section-heading__meta">
     <p class="section-heading__index" data-i18n="home_about_index">02/ About</p>
-    <div class="marquee">
-      <button type="button" class="marquee__control" data-i18n-label="pause" aria-label="Pause scrolling text" aria-pressed="false"><span class="visually-hidden" data-i18n="marquee_about">Human-Centered Design　•　Design Thinking　•　Problem Solving</span></button>
+    <div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-marquee_about">
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
         <span class="marquee__cycle"><span data-i18n="marquee_about">Human-Centered Design　•　Design Thinking　•　Problem Solving</span><span class="marquee__separator">•</span><span data-i18n="marquee_about">Human-Centered Design　•　Design Thinking　•　Problem Solving</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="marquee_about">Human-Centered Design　•　Design Thinking　•　Problem Solving</span><span class="marquee__separator">•</span><span data-i18n="marquee_about">Human-Centered Design　•　Design Thinking　•　Problem Solving</span><span class="marquee__separator">•</span></span>
       </div></div>
-      <p class="marquee__static" aria-hidden="true" data-i18n="marquee_about">Human-Centered Design　•　Design Thinking　•　Problem Solving</p>
+      <p class="visually-hidden" id="strip-marquee_about" data-i18n="marquee_about">Human-Centered Design　•　Design Thinking　•　Problem Solving</p>
     </div>
   </div>
   <h2 class="section-heading__title" data-i18n="about_title">About.</h2>
