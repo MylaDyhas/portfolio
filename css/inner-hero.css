@@ -1,0 +1,50 @@
+/* Shared fluid and viewport-responsive Hero for Projects and Contact. */
+.page-portfolio .inner-hero {
+  inline-size: var(--home-content);
+  box-sizing: border-box;
+  min-block-size: calc(100vh - var(--home-header-height));
+  min-block-size: calc(100svh - var(--home-header-height));
+  padding-block: clamp(1.5rem, 3.75svh, 3.75rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+  align-items: start;
+  gap: clamp(1.5rem, 3svh, 3rem);
+  text-align: center;
+}
+.page-portfolio .inner-hero__body {
+  inline-size: min(100%, 56rem);
+  align-self: start;
+  margin-block-start: clamp(1rem, 6svh, 4rem);
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 3svh, 2rem);
+}
+.page-portfolio .inner-hero .hero__title {
+  margin: 0;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  font-size: min(clamp(2.5rem, 10.2vw, 9.25rem), clamp(2.5rem, 16svh, 9.25rem));
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  text-align: center;
+}
+.page-portfolio .inner-hero .hero__name { max-inline-size: 100%; }
+.page-portfolio .inner-hero__lead {
+  max-inline-size: 44rem;
+  font: 400 clamp(1.125rem, 2.08vw, 1.875rem)/1.45 var(--font-body);
+  color: var(--home-description-muted);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.page-portfolio .inner-hero__social { padding: .5rem 0 0; justify-content: center; gap: .5rem; }
+.page-portfolio .inner-hero__social .social__item {
+  inline-size: 2rem; block-size: 2rem; background: transparent; border-radius: 50%;
+}
+@media (max-width: 45.3125rem) {
+  .page-portfolio .inner-hero { padding-block: clamp(1.25rem, 4svh, 2.5rem); }
+  .page-portfolio .inner-hero .hero__title { font-size: clamp(2.5rem, 10.8vw, 5rem); }
+  .page-portfolio .inner-hero__body { gap: clamp(1rem, 2.5svh, 1.5rem); }
+  .page-portfolio .inner-hero__lead { font-size: clamp(1.125rem, 4.5vw, 1.375rem); }
+}

@@ -58,3 +58,8 @@ Use `rem` for fixed CSS lengths and breakpoints (base 16px), unitless line heigh
 - The eight project cards reuse the established local images, links, tags and responsive grid. The new page uses the shared fixed header, theme controls, footer, five locales and cursor. Scroll reveal animates entire project cards without moving the section headers; tag filtering and reduced-motion behavior are retained.
 - The desktop composition includes a portrait-led About teaser. Tablet and phone use the more compact About teaser and collection note from the supplied reference.
 - `css/projects.css` contains only the page-specific, fluid Hero and teaser layout.
+
+## Contact page
+
+- Open `contact.html` through the Contact menu or the availability pill on Home, About and Projects. Contact links use the same verified email, LinkedIn and Telegram destinations.
+- `css/inner-hero.css` is the shared rubber-layout Hero for Projects and Contact; `css/contact.css` only positions the portrait-led collaboration statement. The same theme tokens, marquee, localized content, buttons, cursor and text reveal are reused from the portfolio.

@@ -141,7 +141,7 @@
     ['.hero__copy', '.hero__description'],
     ['.hero__identity', '.hero__eyebrow, .hero__title'],
     ['.about__copy', 'p'],
-    ['.projects-hero__body', '.hero__title, .projects-hero__lead'],
+    ['.inner-hero__body', '.hero__title, .inner-hero__lead'],
     ['.about-hero__intro', '.hero__title'],
     ['.about-hero__bio', 'p'],
     ['.about-work', '.about-work__heading, p[data-i18n="about_work_copy"]']

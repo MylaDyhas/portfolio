@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/icons/brand.svg" type="image/svg+xml">
+  <title data-i18n="contact_page_document_title">Contact | Liudmyla Dyhas</title>
+  <link rel="stylesheet" href="css/reset.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/variables.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/typography.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/style.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/interactive.css?v=20261226-0821">
+  <link rel="stylesheet" href="css/responsive.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/cursor.css?v=20261226-0852">
+  <link rel="stylesheet" href="css/home-stage01.css?v=20261226-0931">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch {}</script>
+  <script defer src="js/portfolio.js?v=20261226-0945"></script>
+  <script defer src="js/cursor.js?v=20261226-0852"></script>
+  <script defer src="js/home-stage01.js?v=20261226-0945"></script>
+  <link rel="stylesheet" href="css/contact.css?v=20261226-0945">
+  <link rel="stylesheet" href="css/inner-hero.css?v=20261226-0945">
+</head>
+<body class="page-contact page-portfolio">
+  <div class="site" id="contact-page">
+    <header class="site-header layout header">
+      <a class="pill pill--brand header__logo" href="index.html#home" data-i18n-label="home" aria-label="Home"><span class="pill__body"><img src="assets/icons/brand.svg" alt="">Dyhas</span></a>
+      <div class="site-header__controls header__controls">
+        <div class="theme-switcher" role="group" data-i18n-label="theme_label" aria-label="Color theme">
+          <button type="button" class="theme-switcher__button" data-theme-choice="light" data-i18n-label="theme_light" aria-label="Light theme" aria-pressed="false"><span class="theme-switcher__icon theme-switcher__icon--sun" aria-hidden="true"></span></button>
+          <button type="button" class="theme-switcher__button" data-theme-choice="dark" data-i18n-label="theme_dark" aria-label="Dark theme" aria-pressed="true"><span class="theme-switcher__icon theme-switcher__icon--moon" aria-hidden="true"></span></button>
+        </div>
+        <div class="language language-switcher">
+          <button type="button" class="pill language__toggle language-switcher__toggle" aria-expanded="false" aria-controls="language-list" data-i18n-label="language" aria-label="Language: EN"><span class="pill__body"><span class="language__current" translate="no">EN</span><img src="assets/icons/chevron.svg" alt=""></span></button>
+          <div class="language__list language-switcher__dropdown" id="language-list" inert>
+            <button type="button" lang="en" data-lang="en" translate="no" aria-pressed="true" aria-label="English (EN)">EN</button>
+            <button type="button" lang="es" data-lang="es" translate="no" aria-pressed="false" aria-label="Español (ES)">ES</button>
+            <button type="button" lang="de" data-lang="de" translate="no" aria-pressed="false" aria-label="Deutsch (DE)">DE</button>
+            <button type="button" lang="ru" data-lang="ru" translate="no" aria-pressed="false" aria-label="Русский (RU)">RU</button>
+            <button type="button" lang="uk" data-lang="uk" translate="no" aria-pressed="false" aria-label="Українська (UA)">UA</button>
+          </div>
+        </div>
+        <button type="button" class="menu-link menu-link--with-icon burger-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines burger-menu__icon" aria-hidden="true"><span></span><span></span></span></button>
+      </div>
+    </header>
+    <nav id="main-menu" class="main-menu header__navigation" aria-label="Portfolio navigation" data-i18n-label="nav" inert>
+      <a href="index.html#home"><span class="main-menu__label" data-i18n="home">Home</span></a>
+      <a href="about.html"><span class="main-menu__label" data-i18n="nav_about">About</span></a>
+      <a href="projects.html"><span class="main-menu__label" data-i18n="projects">Projects</span></a>
+    </nav>
+    <main>
+      <section class="contact-hero inner-hero layout" aria-labelledby="contact-hero-title">
+        <a class="pill pill--availability hero__availability" href="#contact"><span class="pill__body"><img src="assets/icons/opportunities.svg" alt=""><span data-i18n="availability">Open to Opportunities</span></span></a>
+        <div class="inner-hero__body">
+          <h1 class="hero__title" id="contact-hero-title"><span class="hero__name" data-i18n="contact_page_heading">Contact.</span><canvas class="hero__particles" aria-hidden="true"></canvas></h1>
+          <p class="inner-hero__lead" data-i18n="contact_page_lead">Whether you have a project in mind, a job opportunity or simply want to connect, feel free to reach out.</p>
+          <ul class="social inner-hero__social" aria-label="Social links" data-i18n-label="social">
+            <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
+            <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
+            <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""></a></li>
+          </ul>
+        </div>
+      </section>
+      <div class="layout main-layout">
+        <section class="contact-message about" aria-labelledby="contact-message-title">
+          <header class="section-heading">
+            <div class="section-heading__meta"><p class="section-heading__index" data-i18n="contact_intro_index">01 / Let’s Collaborate</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-contact_themes">
+      <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
+        <span class="marquee__cycle"><span data-i18n="contact_themes">Human-Centered Design • Design Thinking • Problem Solving</span><span class="marquee__separator">•</span><span data-i18n="contact_themes">Human-Centered Design • Design Thinking • Problem Solving</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="contact_themes">Human-Centered Design • Design Thinking • Problem Solving</span><span class="marquee__separator">•</span><span data-i18n="contact_themes">Human-Centered Design • Design Thinking • Problem Solving</span><span class="marquee__separator">•</span></span>
+      </div></div>
+      <p class="visually-hidden" id="strip-contact_themes" data-i18n="contact_themes">Human-Centered Design • Design Thinking • Problem Solving</p>
+    </div></div>
+            <h2 class="visually-hidden" id="contact-message-title" data-i18n="contact_message_title">Let’s collaborate</h2>
+          </header>
+          <img class="contact-message__avatar" src="assets/images/about-avatar.png" width="100" height="100" alt="" loading="lazy">
+          <div class="about__copy contact-message__copy">
+            <p data-i18n="contact_message_first">I’m open to new opportunities,</p>
+            <p data-i18n="contact_message_second">creative projects and collaboration with teams where I can contribute, learn and grow.</p>
+          </div>
+          <a class="text-action" href="projects.html" data-i18n="view_projects">View Projects</a>
+        </section>
+      </div>
+    </main>
+    <footer class="footer" id="contact">
+      <div class="layout footer__inner">
+        <p class="footer__index" data-i18n="contact_page_footer_index">02 / Contact</p>
+        <div class="footer__cta"><h2 data-i18n="work_together">Let’s work together</h2><a class="pill pill--outline" href="mailto:dygas11@gmail.com"><span class="pill__body"><span data-i18n="contact_me">Contact me</span></span></a></div>
+        <ul class="social" aria-label="Social links" data-i18n-label="social">
+  <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
+  <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
+  <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""></a></li>
+</ul>
+        <nav class="footer__nav" id="navigation" aria-label="Portfolio navigation" data-i18n-label="nav">
+          <a class="pill" href="index.html#home"><span class="pill__body" data-i18n="home">Home</span></a>
+          <a class="pill" href="about.html"><span class="pill__body" data-i18n="about">About me</span></a>
+          <a class="pill" href="projects.html"><span class="pill__body" data-i18n="projects">Projects</span></a>
+        </nav>
+        <div class="footer__credit"><p data-i18n="remote">Open to remote &amp; hybrid opportunities</p><p>Liudmyla Dyhas · © 2026</p></div>
+      </div>
+    </footer>
+  </div>
+  <div class="morph-cursor" data-state="default" aria-hidden="true">
+    <span class="morph-cursor__shape"></span>
+  </div>
+</body>
+</html>

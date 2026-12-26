@@ -1,0 +1,28 @@
+/* Contact uses the same visual language as the portfolio's About section. */
+.page-contact .contact-message {
+  margin-block-start: 0;
+  gap: clamp(1.25rem, 3.33vw, 3rem);
+  justify-items: stretch;
+}
+.page-contact .contact-message__avatar {
+  display: block;
+  inline-size: clamp(4rem, 6.94vw, 6.25rem);
+  block-size: auto;
+  border-radius: 50%;
+  justify-self: start;
+}
+.page-contact .contact-message__copy {
+  max-inline-size: 64rem;
+  justify-self: center;
+  font-size: clamp(1.25rem,3.33vw,3rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.page-contact .contact-message__copy p + p { color: var(--home-description-muted); }
+.page-contact .contact-message > .text-action { justify-self: start; }
+@media (max-width: 45.3125rem) {
+  .page-contact .contact-message__avatar, .page-contact .contact-message > .text-action { justify-self: center; }
+  .page-contact .contact-message .section-heading__meta { gap: .375rem; }
+  .page-contact .contact-message__copy { font-size: clamp(1.25rem,4.7vw,1.5rem); line-height: 1.4; }
+}
