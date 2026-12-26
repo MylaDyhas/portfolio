@@ -40,7 +40,7 @@
   --home-menu-border: rgba(255,255,255,.82);
   --home-menu-shadow: rgba(8,8,10,.10);
   --home-menu-ink: var(--ink-soft);
-  --home-description-muted: #51514f;
+  --home-description-muted: #6b6b68;
   --home-cursor-ring: #51514f;
 }
 .page-home {
@@ -147,8 +147,11 @@
   width: var(--home-content);
   padding-block-start: var(--home-hero-top);
   padding-block-end: var(--home-hero-after);
-  min-height: 0; gap: 0;
-  display: flex; flex-direction: column; align-items: stretch;
+  /* Fill the visible viewport, but let long translations and short screens grow naturally. */
+  min-block-size: calc(100vh - var(--home-header-height));
+  min-block-size: calc(100svh - var(--home-header-height));
+  gap: 0; display: flex; flex-direction: column; align-items: stretch;
+  justify-content: space-between;
   text-align: start;
 }
 .page-home .hero__availability { align-self: center; width: max-content; min-inline-size: min(15.6875rem, 100%); max-inline-size: 100%; padding: .25rem; min-height: 3.75rem; height: auto; font-size: 1rem; }
@@ -262,7 +265,7 @@
   .page-home .menu-link { width: 3.125rem; height: 3.125rem; }
   .page-home .menu-link::before { width: 2.5rem; height: 2.5rem; }
   .page-home .menu-link__lines { width: 2rem; }
-  .page-home .hero { padding-block-start: .5rem; min-height: 0; }
+  .page-home .hero { padding-block-start: .5rem; }
   .page-home .hero__availability { min-inline-size: min(13.6875rem,100%); }
   .page-home .hero__copy { width: min(88%, 31.8125rem); align-self: flex-end; padding: 0; }
   .page-home .hero__eyebrow { text-transform: uppercase; }
