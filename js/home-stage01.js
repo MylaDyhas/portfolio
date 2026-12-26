@@ -67,6 +67,150 @@
     syncMarqueeSpeed();
   }
 
+  // Fit the real rendered text (including locale and font changes) to the shared layout width.
+  // Sizes are stored in rem; measured pixel values only determine the ratio.
+  const fitTitle = document.querySelector('.hero__title');
+  const fitName = fitTitle.querySelector('.hero__name');
+  const fitGrid = document.querySelector('.projects__grid');
+  const desktopTags = matchMedia('(min-width: 1025px)');
+  let fitFrame = 0;
+  function fitLayoutText() {
+    fitFrame = 0;
+    const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+    const available = fitTitle.clientWidth - 1;
+    for (let pass = 0; pass < 3 && available > 0; pass++) {
+      const measured = fitName.getBoundingClientRect().width;
+      if (!measured || Math.abs(available - measured) < .6) break;
+      const fontSize = parseFloat(getComputedStyle(fitTitle).fontSize);
+      const next = Math.floor(fontSize * available / measured / rem * 10000) / 10000;
+      if (next > 0) fitTitle.style.setProperty('--home-fitted-name-size', `${next}rem`);
+    }
+    document.body.style.removeProperty('--home-desktop-tag-fit');
+    if (!desktopTags.matches || !fitGrid) return;
+    let targetSize = Infinity;
+    for (const list of fitGrid.querySelectorAll('.project-card__tags')) {
+      const tags = [...list.querySelectorAll('.project-card__tag')];
+      const availableWidth = list.clientWidth;
+      if (!availableWidth || !tags.length) continue;
+      const fontSize = parseFloat(getComputedStyle(tags[0]).fontSize);
+      const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+      let textWidth = 0;
+      let fixedWidth = Math.max(0, tags.length - 1) * gap + 1;
+      for (const tag of tags) {
+        const style = getComputedStyle(tag);
+        const nonText = ['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((sum, key) => sum + (parseFloat(style[key]) || 0), 0);
+        textWidth += Math.max(0, tag.getBoundingClientRect().width - nonText);
+        fixedWidth += nonText;
+      }
+      if (textWidth > 0) targetSize = Math.min(targetSize, fontSize, fontSize * Math.max(0, availableWidth - fixedWidth) / textWidth);
+    }
+    if (Number.isFinite(targetSize) && targetSize > 0) {
+      document.body.style.setProperty('--home-desktop-tag-fit', `${Math.floor(targetSize / rem * 10000) / 10000}rem`);
+    }
+  }
+  const scheduleFit = () => { if (!fitFrame) fitFrame = requestAnimationFrame(fitLayoutText); };
+  window.addEventListener('resize', scheduleFit, { passive: true });
+  desktopTags.addEventListener('change', scheduleFit);
+  new MutationObserver(scheduleFit).observe(fitName, { childList: true, characterData: true, subtree: true });
+  new MutationObserver(scheduleFit).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  if (fitGrid) new MutationObserver(scheduleFit).observe(fitGrid, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  const fitWidthObserver = new ResizeObserver(scheduleFit);
+  fitWidthObserver.observe(fitTitle);
+  if (fitGrid) fitWidthObserver.observe(fitGrid);
+  document.fonts.ready.then(scheduleFit);
+  document.fonts.addEventListener('loadingdone', scheduleFit);
+  fitLayoutText();
+
+  // Text reveal: observe stable layout groups instead of the animated text itself.
+  // Re-entering a section after it has left the viewport replays the motion.
+  const revealMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let motionOptIn = false;
+  try { motionOptIn = localStorage.getItem('portfolio-motion') === 'on'; } catch {}
+  const motionControls = [...document.querySelectorAll('.marquee__control')];
+  const motionLabels = { en: ['Enable animations', 'Disable animations'], de: ['Animationen aktivieren', 'Animationen deaktivieren'], ru: ['Включить анимацию', 'Отключить анимацию'], uk: ['Увімкнути анімацію', 'Вимкнути анімацію'] };
+  function syncMotionControls() {
+    if (motionOptIn) root.dataset.homeMotion = 'on'; else delete root.dataset.homeMotion;
+    if (!revealMotion.matches) {
+      const labels = motionLabels[root.lang] || motionLabels.en;
+      motionControls.forEach(control => {
+        control.setAttribute('aria-label', labels[motionOptIn ? 1 : 0]);
+        control.setAttribute('title', labels[motionOptIn ? 1 : 0]);
+        control.setAttribute('aria-pressed', 'false');
+      });
+    }
+  }
+  motionControls.forEach(control => control.addEventListener('click', () => {
+    if (revealMotion.matches) return;
+    motionOptIn = !motionOptIn;
+    try { localStorage.setItem('portfolio-motion', motionOptIn ? 'on' : 'off'); } catch {}
+    syncMotionControls();
+    syncTextReveal();
+    if (motionOptIn) syncMarqueeSpeed();
+  }));
+  new MutationObserver(syncMotionControls).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  syncMotionControls();
+  const revealGroups = [
+    ['.hero__copy', '.hero__description, .hero__social'],
+    ['.hero__identity', '.hero__eyebrow, .hero__title'],
+    ['.projects .section-heading', '.section-heading__index, .section-heading__title'],
+    ['.projects-note', '.projects-note__title, p'],
+    ['.about .section-heading', '.section-heading__index, .section-heading__title'],
+    ['.about__copy', 'p']
+  ].flatMap(([groupSelector, textSelector]) => {
+    const group = document.querySelector(groupSelector);
+    if (!group) return [];
+    return [{ group, texts: [...group.querySelectorAll(textSelector)] }];
+  });
+  for (const card of document.querySelectorAll('.projects__grid .project-card')) {
+    revealGroups.push({ group: card, texts: [...card.querySelectorAll('.project-card__visual, .project-card__caption')] });
+  }
+  let revealObserver;
+  function syncTextReveal() {
+    revealObserver?.disconnect();
+    for (const { texts } of revealGroups) {
+      texts.forEach(text => {
+        text.classList.remove('home-text-reveal', 'is-reveal-pending', 'is-revealing');
+        text.style.removeProperty('--home-reveal-delay');
+      });
+    }
+    if ((!revealMotion.matches && !motionOptIn) || !('IntersectionObserver' in window)) return;
+    const byGroup = new Map(revealGroups.map(item => [item.group, item]));
+    const visible = new Set();
+    revealObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const item = byGroup.get(entry.target);
+        if (!item) continue;
+        if (entry.isIntersecting && !visible.has(entry.target)) {
+          visible.add(entry.target);
+          item.texts.forEach(text => {
+            text.classList.remove('is-reveal-pending');
+            text.classList.add('is-revealing');
+          });
+        } else if (!entry.isIntersecting && visible.delete(entry.target)) {
+          item.texts.forEach(text => {
+            text.classList.remove('is-revealing');
+            text.classList.add('is-reveal-pending');
+          });
+        }
+      }
+    }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
+    for (const { group, texts } of revealGroups) {
+      texts.forEach((text, index) => {
+        text.classList.add('home-text-reveal', 'is-reveal-pending');
+        text.style.setProperty('--home-reveal-delay', `${index * 100}ms`);
+        if (!text.dataset.revealListener) {
+          text.dataset.revealListener = 'true';
+          text.addEventListener('animationend', event => {
+            if (event.animationName === 'home-text-reveal-in') text.classList.remove('is-revealing');
+          });
+        }
+      });
+      revealObserver.observe(group);
+    }
+  }
+  revealMotion.addEventListener('change', () => { syncMotionControls(); syncTextReveal(); });
+  syncTextReveal();
+
   // Independent, local text distortion: the real h1 remains accessible and unchanged at rest.
   const title = document.querySelector('.hero__title');
   const name = title.querySelector('.hero__name');

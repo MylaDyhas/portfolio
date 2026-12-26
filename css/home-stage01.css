@@ -48,7 +48,7 @@
   --home-content: min(1280px, calc(100% - 2 * var(--home-gutter)));
   --home-hero-top: clamp(0px, calc(14.423vw - 147.69px), 60px);
   --home-hero-gap: 48px;
-  --home-name-size: clamp(106px, calc(10.096vw + 2.615px), 148px);
+  --home-name-size: clamp(6.625rem, calc(10.096vw + .1634rem), 9.25rem);
   --home-name-line: clamp(96px, calc(12.5vw - 32px), 148px);
   --home-location-size: clamp(20px, calc(.961538vw + 10.1538px), 24px);
   --home-location-line: 36px;
@@ -193,12 +193,12 @@
   margin: 0; font: 500 var(--home-location-size)/var(--home-location-line) var(--font-body); color: var(--ink-soft);
 }
 .page-home .hero__title {
-  margin: 0; padding: 0; width: max-content; max-width: 100%; position: relative;
-  font: 700 var(--home-name-size)/var(--home-name-line) "DM Sans Home", var(--font-display);
+  margin: 0; padding: 0; width: 100%; max-width: 100%; position: relative;
+  font: 700 var(--home-fitted-name-size, var(--home-name-size))/1.04 "DM Sans Home", var(--font-display);
   letter-spacing: 0; font-optical-sizing: none; font-variation-settings: "opsz" 14;
   text-wrap: nowrap; white-space: nowrap; text-transform: uppercase; color: var(--ink);
 }
-.page-home .hero__name { display: block; }
+.page-home .hero__name { display: block; width: max-content; max-width: none; margin-inline: auto; }
 .page-home .hero__particles { display: none; position: absolute; inset: -64px; width: calc(100% + 128px); height: calc(100% + 128px); pointer-events: none; background: transparent; }
 .page-home .hero__title.is-particle-active .hero__name { color: transparent; }
 .page-home .hero__title.is-particle-active .hero__particles { display: block; }
@@ -226,7 +226,7 @@
 @media (max-width: 1024px) {
   .page-home {
     --home-gutter: clamp(16px, calc(17.056856vw - 107.6622px), 67px);
-    --home-name-size: clamp(32px, calc(10.1426vw + 2.1396px), 106px);
+    --home-name-size: clamp(2rem, calc(10.1426vw + .1337rem), 6.625rem);
     --home-name-line: clamp(50px, calc(6.339vw + 31.087px), 96px);
     --home-location-size: clamp(14px, calc(.316957vw + 12.7544px), 16px);
     --home-location-line: 36px;
@@ -257,10 +257,10 @@
   .page-home .menu-link { width: 50px; height: 50px; }
   .page-home .menu-link::before { width: 40px; height: 40px; }
   .page-home .menu-link__lines { width: 32px; }
-  .page-home .hero { padding-block-start: 8px; min-height: 772px; padding-block-end: 60px; gap: 32px; }
+  .page-home .hero { padding-block-start: 8px; min-height: 0; padding-block-end: 60px; gap: 32px; }
   .page-home .hero__availability { min-inline-size: min(219px,100%); }
   .page-home .hero__copy { width: min(100%, 509px); align-self: flex-start; padding-inline-start: 2px; padding-inline-end: 8px; }
-  .page-home .hero__identity { margin-block-start: auto; }
+  .page-home .hero__identity { margin-block-start: 28px; }
   .page-home .hero__eyebrow { text-transform: uppercase; }
   .page-home .main-menu { position: fixed; top: 71px; width: 100%; height: calc(100dvh - 71px); max-height: none; font-size: 32px; padding-block-start: 60px; }
   .page-home .main-menu a { padding: 0 42px; line-height: 96px; }
@@ -565,4 +565,56 @@
     text-decoration: underline;
     text-underline-offset: .15em;
   }
+}
+
+/* Home text reveal, inspired by a bottom-to-top fade rather than layout movement. */
+/* JS adds reveal states only when motion is allowed, including an explicit opt-in. */
+.page-home .home-text-reveal { --home-reveal-distance: 80px; }
+.page-home .project-card .home-text-reveal { --home-reveal-distance: 36px; }
+.page-home .home-text-reveal.is-reveal-pending { opacity: 0; translate: 0 var(--home-reveal-distance); }
+.page-home .home-text-reveal.is-revealing { animation: home-text-reveal-in 760ms cubic-bezier(.22,.75,.22,1) var(--home-reveal-delay, 0ms) backwards; }
+.page-home .home-text-reveal:focus-within { opacity: 1; translate: none; animation: none; }
+@keyframes home-text-reveal-in {
+  from { opacity: 0; translate: 0 var(--home-reveal-distance); }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 725px) {
+  .page-home .home-text-reveal { --home-reveal-distance: 36px; }
+  .page-home .project-card .home-text-reveal { --home-reveal-distance: 24px; }
+}
+/* Pointer focus should not keep the marquee paused on touch devices. */
+.page-home:not(.home-keyboard-nav) .marquee:focus-within .marquee__track { animation-play-state: running; }
+.page-home .marquee:has(.marquee__control[aria-pressed="true"]) .marquee__track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  .page-home .marquee:hover .marquee__track { animation-play-state: paused; }
+}
+/* In reduced-motion mode, keep the line intact and provide an explicit play/pause choice. */
+@media (prefers-reduced-motion: reduce) {
+  .page-home .marquee__control {
+    display: grid; place-items: center; inset: 0 0 0 auto; width: 1.75rem;
+    color: var(--caption); background: var(--surface); border-radius: 0;
+  }
+  .page-home .marquee__control::after { content: "▶"; font-size: .75rem; }
+  .page-home .marquee__static { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2rem 0 .25rem; line-height: var(--marquee-height); }
+  :root[data-home-motion=on] .page-home .marquee__viewport { display: grid; margin-inline-end: 1.75rem; }
+  :root[data-home-motion=on] .page-home .marquee__static { display: none; }
+  :root[data-home-motion=on] .page-home .marquee__control::after { content: "Ⅱ"; }
+  :root[data-home-motion=on] .page-home .marquee__track { animation: marquee-travel var(--marquee-duration) linear infinite; }
+}
+
+/* Desktop tags share a single row; the fitted rem size keeps complete labels visible. */
+@media (min-width: 1025px) {
+  .page-home .project-card__caption {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .5rem; padding-inline: clamp(0px, .7vw, .75rem) 0;
+  }
+  .page-home .project-card__title { white-space: nowrap; overflow-wrap: normal; font-size: clamp(1.125rem, 1.65vw, 1.5rem); }
+  .page-home .project-card__tags { flex-wrap: nowrap; width: 100%; justify-content: flex-end; align-items: center; gap: .25rem; }
+  .page-home .project-card__tags li { flex: 0 0 auto; max-width: none; }
+  .page-home .project-card__tag {
+    max-width: none; font-size: var(--home-desktop-tag-fit, clamp(.85rem, 1.38vw, 1.25rem));
+    padding-inline: clamp(.25rem, .55vw, .625rem);
+  }
+  .page-home .project-card__tag-full { display: inline; }
+  .page-home .project-card__tag-short { display: none; }
 }
