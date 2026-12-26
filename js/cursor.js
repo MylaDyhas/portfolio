@@ -13,7 +13,7 @@
   let targetY = 0;
 
   // Short, dashed motion trace, independent of the existing cursor morph and title particles.
-  const trail = document.body.classList.contains('page-home') ? document.createElement('canvas') : null;
+  const trail = document.body.classList.contains('page-portfolio') ? document.createElement('canvas') : null;
   const trailContext = trail?.getContext('2d');
   const traceLifetime = 360;
   const traceLimit = 220;
@@ -105,7 +105,7 @@
     const card = target?.closest('.project-card');
     const next = control && !control.matches('.project-card__link')
       ? 'button'
-      : card ? 'project' : target?.closest('.page-home .hero__title') ? 'title' : 'default';
+      : card ? 'project' : target?.closest('.page-portfolio .hero__title') ? 'title' : 'default';
     if (decoration.dataset.state !== next) decoration.dataset.state = next;
   }
 

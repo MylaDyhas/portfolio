@@ -67,7 +67,7 @@ function syncCurrentLink() {
   }
 }
 
-const keyboardOrOtherPage = event => !document.body.classList.contains('page-home') || event.detail === 0;
+const keyboardOrOtherPage = event => !document.body.classList.contains('page-portfolio') || event.detail === 0;
 menuButton.addEventListener('click', event => setMenu(!isOpen(menuButton), true, keyboardOrOtherPage(event)));
 languageButton.addEventListener('click', event => setLanguage(!isOpen(languageButton), true, keyboardOrOtherPage(event)));
 window.addEventListener('hashchange', syncCurrentLink);
@@ -112,7 +112,7 @@ language.addEventListener('focusout', event => {
 
 // Desktop pointer dismissal: the trigger and its panel are one interactive region.
 // A brief grace period bridges the gap and the slide animation; touch and keyboard stay click-driven.
-if (document.body.classList.contains('page-home')) {
+if (document.body.classList.contains('page-portfolio')) {
   const desktopPointer = window.matchMedia('(min-width: 64.0625rem) and (hover: hover) and (pointer: fine)');
   function dismissOnPointerExit(button, panel, close) {
     let timer = null;
@@ -263,7 +263,7 @@ async function setLocale(code, persist = true) {
   const revision = ++localeRevision;
   try {
     if (!localeCache.has(code)) {
-      const response = await fetch('assets/locales/' + code + '.json?v=20261226-0728');
+      const response = await fetch('assets/locales/' + code + '.json?v=20261226-0852');
       if (!response.ok) throw new Error('Language file could not be loaded: ' + code);
       localeCache.set(code, await response.json());
     }

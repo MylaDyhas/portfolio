@@ -49,6 +49,7 @@
 
   // Fit the real rendered text (including locale and font changes) to the shared layout width.
   // Sizes are stored in rem; measured pixel values only determine the ratio.
+  if (document.body.classList.contains('page-home')) {
   const fitTitle = document.querySelector('.hero__title');
   const fitName = fitTitle.querySelector('.hero__name');
   const fitGrid = document.querySelector('.projects__grid');
@@ -125,6 +126,7 @@
   document.fonts.ready.then(scheduleFit);
   document.fonts.addEventListener('loadingdone', scheduleFit);
   fitLayoutText();
+  }
 
   // Text reveal: observe stable layout groups instead of the animated text itself.
   // Re-entering a section after it has left the viewport replays the motion.
@@ -137,11 +139,18 @@
     ['.projects .section-heading', '.section-heading__index, .section-heading__title'],
     ['.projects-note', '.projects-note__title, p'],
     ['.about .section-heading', '.section-heading__index, .section-heading__title'],
-    ['.about__copy', 'p']
+    ['.about__copy', 'p'],
+    ['.about-hero__intro', '.hero__title'],
+    ['.about-hero__portrait', 'img'],
+    ['.about-hero__bio', 'p, .social'],
+    ['.about-page .section-heading', '.section-heading__index, .section-heading__title'],
+    ['.about-strengths > li', '.about-strengths__number, h3, p'],
+    ['.about-experience__row', 'h3, .about-experience__meta, .about-experience__copy'],
+    ['.about-tools > li', 'img, div'],
+    ['.about-methods__card', 'h3, .about-methods__detail'],
+    ['.about-work', '.about-work__avatar, .about-work__heading, p[data-i18n="about_work_copy"], .text-action']
   ].flatMap(([groupSelector, textSelector]) => {
-    const group = document.querySelector(groupSelector);
-    if (!group) return [];
-    return [{ group, texts: [...group.querySelectorAll(textSelector)] }];
+    return [...document.querySelectorAll(groupSelector)].map(group => ({group, texts: [...group.querySelectorAll(textSelector)]}));
   });
   for (const card of document.querySelectorAll('.projects__grid .project-card')) {
     revealGroups.push({ group: card, texts: [...card.querySelectorAll('.project-card__visual, .project-card__caption')] });

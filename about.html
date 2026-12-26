@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <!-- shared:head:start -->
 <head>
   <meta charset="utf-8">
@@ -12,21 +12,28 @@
   <link rel="stylesheet" href="css/style.css?v=20261226-0738">
   <link rel="stylesheet" href="css/interactive.css?v=20261226-0821">
   <link rel="stylesheet" href="css/responsive.css?v=20261226-0738">
-  <link rel="stylesheet" href="css/cursor.css?v=20261226-0738">
-  <script defer src="js/portfolio.js?v=20261226-0738"></script>
-  <script defer src="js/cursor.js?v=20261226-0738"></script>
-  <link rel="stylesheet" href="css/about.css?v=20261226-0738">
+  <link rel="stylesheet" href="css/cursor.css?v=20261226-0852">
+  <link rel="stylesheet" href="css/home-stage01.css?v=20261226-0852">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch {}</script>
+  <script defer src="js/portfolio.js?v=20261226-0852"></script>
+  <script defer src="js/cursor.js?v=20261226-0852"></script>
+  <link rel="stylesheet" href="css/about.css?v=20261226-0859">
+  <script defer src="js/home-stage01.js?v=20261226-0852"></script>
 </head>
 <!-- shared:head:end -->
-<body>
+<body class="page-about page-portfolio">
   <div class="site site--about" id="about">
 <!-- shared:header:start -->
-<header class="site-header layout">
-      <a class="pill pill--brand" href="index.html#home"><span class="pill__body"><img src="assets/icons/brand.svg" alt="">Dyhas</span></a>
-      <div class="site-header__controls">
-        <div class="language">
-          <button type="button" class="pill language__toggle" aria-expanded="false" aria-controls="language-list" data-i18n-label="language" aria-label="Language: EN"><span class="pill__body"><span class="language__current" translate="no">EN</span><img src="assets/icons/chevron.svg" alt=""></span></button>
-          <div class="language__list" id="language-list" inert>
+<header class="site-header layout header">
+      <a class="pill pill--brand header__logo" href="index.html#home" data-i18n-label="home" aria-label="Home"><span class="pill__body"><img src="assets/icons/brand.svg" alt="">Dyhas</span></a>
+      <div class="site-header__controls header__controls">
+        <div class="theme-switcher" role="group" data-i18n-label="theme_label" aria-label="Color theme">
+          <button type="button" class="theme-switcher__button" data-theme-choice="light" data-i18n-label="theme_light" aria-label="Light theme" aria-pressed="false"><span class="theme-switcher__icon theme-switcher__icon--sun" aria-hidden="true"></span></button>
+          <button type="button" class="theme-switcher__button" data-theme-choice="dark" data-i18n-label="theme_dark" aria-label="Dark theme" aria-pressed="true"><span class="theme-switcher__icon theme-switcher__icon--moon" aria-hidden="true"></span></button>
+        </div>
+        <div class="language language-switcher">
+          <button type="button" class="pill language__toggle language-switcher__toggle" aria-expanded="false" aria-controls="language-list" data-i18n-label="language" aria-label="Language: EN"><span class="pill__body"><span class="language__current" translate="no">EN</span><img src="assets/icons/chevron.svg" alt=""></span></button>
+          <div class="language__list language-switcher__dropdown" id="language-list" inert>
             <button type="button" lang="en" data-lang="en" translate="no" aria-pressed="true" aria-label="English (EN)">EN</button>
             <button type="button" lang="es" data-lang="es" translate="no" aria-pressed="false" aria-label="Español (ES)">ES</button>
             <button type="button" lang="de" data-lang="de" translate="no" aria-pressed="false" aria-label="Deutsch (DE)">DE</button>
@@ -34,57 +41,49 @@
             <button type="button" lang="uk" data-lang="uk" translate="no" aria-pressed="false" aria-label="Українська (UA)">UA</button>
           </div>
         </div>
-        <button type="button" class="menu-link menu-link--with-icon" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines" aria-hidden="true"><span></span><span></span></span></button>
+        <button type="button" class="menu-link menu-link--with-icon burger-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines burger-menu__icon" aria-hidden="true"><span></span><span></span></span></button>
       </div>
     </header>
 <!-- shared:header:end -->
 <!-- shared:menu:start -->
-<nav id="main-menu" class="main-menu" aria-label="Portfolio navigation" data-i18n-label="nav" inert>
-      <a href="index.html#home" data-i18n="home">Home</a>
-      <a href="#contact" data-i18n="contact">Contact</a>
-      <a href="about.html" aria-current="page" data-i18n="about">About me</a>
-      <a href="index.html#projects" data-i18n="projects">Projects</a>
+<nav id="main-menu" class="main-menu header__navigation" aria-label="Portfolio navigation" data-i18n-label="nav" inert>
+      <a href="index.html#home"><span class="main-menu__label" data-i18n="home">Home</span></a>
+      <a href="index.html#projects"><span class="main-menu__label" data-i18n="projects">Projects</span></a>
+      <a href="#contact"><span class="main-menu__label" data-i18n="contact">Contact</span></a>
     </nav>
 <!-- shared:menu:end -->
     <main class="about-page" id="about-main">
       <section class="about-hero" aria-labelledby="about-title">
         <div class="layout about-hero__intro">
-          <!-- shared:availability:start -->
-<a class="pill pill--availability" href="#contact"><span class="pill__body"><img src="assets/icons/opportunities.svg" alt=""><span data-i18n="availability">Open to Opportunities</span></span></a>
-<!-- shared:availability:end -->
-          <h1 class="hero__title" id="about-title" data-i18n="about_page_heading">About.</h1>
-          <p data-i18n="about_page_lead">Explore my professional background, design philosophy and approach to creating meaningful digital experiences.</p>
+          <a class="pill pill--availability hero__availability" href="#contact"><span class="pill__body"><img src="assets/icons/opportunities.svg" alt=""><span data-i18n="availability">Open to Opportunities</span></span></a>
+          <h1 class="hero__title" id="about-title"><span class="hero__name" data-i18n="about_page_heading">About.</span><canvas class="hero__particles" aria-hidden="true"></canvas></h1>
         </div>
-        <figure class="about-hero__portrait"><img src="assets/images/about-portrait.png" width="1371" height="1147" alt="Mila Dyhas in a white shirt" data-i18n-alt="about_page_portrait" fetchpriority="high"></figure>
+        <figure class="about-hero__portrait"><img src="assets/images/about-portrait.png" width="1371" height="1147" alt="Liudmyla Dyhas" data-i18n-alt="about_page_portrait" fetchpriority="high"></figure>
         <div class="layout about-hero__bio">
-          <p data-i18n="about_page_bio1">Hi, I’m Mila, a UX/UI and Web Designer based in Germany.</p>
-          <p data-i18n="about_page_bio2">With a professional background in podiatry, I bring a human-centered perspective to digital design. My previous experience taught me to listen carefully, understand individual needs and approach problems with empathy and attention to detail.</p>
-          <p data-i18n="about_page_bio3">After completing my professional training in UX/UI design, I developed practical skills in user research, interface design, prototyping and web implementation.</p>
-          <p data-i18n="about_page_bio4">I am now looking to contribute to a collaborative design team, take on real-world challenges and continue growing as a designer.</p>
-          <!-- shared:social:start -->
-<ul class="social" aria-label="Social links" data-i18n-label="social">
-  <li><a class="social__item" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt=""></a></li>
-  <li><a class="social__item" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img src="assets/icons/email.svg" alt=""></a></li>
-  <li><a class="social__item" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img src="assets/icons/telegram.svg" alt=""></a></li>
-</ul>
-<!-- shared:social:end -->
+          <p class="about-hero__lead" data-i18n="about_intro_primary">Hi, I’m Liudmyla Dyhas, a UX/UI &amp; Web Designer.</p>
+          <p class="about-hero__description" data-i18n="about_intro_secondary">I combine empathy, visual thinking, data analysis and AI to simplify complexity and create intuitive digital experiences.</p>
+          <ul class="social about-hero__social" aria-label="Social links" data-i18n-label="social">
+            <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
+            <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
+            <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""></a></li>
+          </ul>
         </div>
       </section>
       <div class="layout about-page__sections">
 <section class="about-section" aria-labelledby="strengths-heading"><header class="section-heading">
   <div class="section-heading__meta"><p class="section-heading__index" data-i18n="strengths_index">01 / Professional Approach</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-strengths_themes">
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
-        <span class="marquee__cycle"><span data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</span><span class="marquee__separator">•</span><span data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</span><span class="marquee__separator">•</span><span data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</span><span class="marquee__separator">•</span></span>
+        <span class="marquee__cycle"><span data-i18n="strengths_themes">Empathy · Logic · Creativity · Analytics</span><span class="marquee__separator">•</span><span data-i18n="strengths_themes">Empathy · Logic · Creativity · Analytics</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="strengths_themes">Empathy · Logic · Creativity · Analytics</span><span class="marquee__separator">•</span><span data-i18n="strengths_themes">Empathy · Logic · Creativity · Analytics</span><span class="marquee__separator">•</span></span>
       </div></div>
-      <p class="visually-hidden" id="strip-strengths_themes" data-i18n="strengths_themes">Empathy · Curiosity · Logic · Creativity</p>
+      <p class="visually-hidden" id="strip-strengths_themes" data-i18n="strengths_themes">Empathy · Logic · Creativity · Analytics</p>
     </div></div>
   <h2 class="section-heading__title" id="strengths-heading" data-i18n="strengths_title">Strengths.</h2>
 </header>
 <ol class="about-strengths">
-<li><span class="about-strengths__number" aria-hidden="true">01.</span><div><h3 data-i18n="strength_0">Understanding People</h3><p data-i18n="strength_copy_0">I approach design with empathy and curiosity, exploring user needs, motivations and challenges.</p></div></li>
-<li><span class="about-strengths__number" aria-hidden="true">02.</span><div><h3 data-i18n="strength_1">Structured Thinking</h3><p data-i18n="strength_copy_1">I organise information and transform complex tasks into clear, intuitive digital experiences.</p></div></li>
-<li><span class="about-strengths__number" aria-hidden="true">03.</span><div><h3 data-i18n="strength_2">Visual Thinking</h3><p data-i18n="strength_copy_2">I combine typography, composition and visual hierarchy to create thoughtful and consistent interfaces.</p></div></li>
-<li><span class="about-strengths__number" aria-hidden="true">04.</span><div><h3 data-i18n="strength_3">Design Meets Technology</h3><p data-i18n="strength_copy_3">I connect design with foundational frontend skills and no-code tools, considering how ideas can be implemented.</p></div></li>
+<li><span class="about-strengths__number" aria-hidden="true">01.</span><div><h3 data-i18n="strength_0">Simplifying Complexity</h3><p data-i18n="strength_copy_0">I use analytical and structured thinking to turn complex information and requirements into clear user flows.</p></div></li>
+<li><span class="about-strengths__number" aria-hidden="true">02.</span><div><h3 data-i18n="strength_1">Validating Ideas</h3><p data-i18n="strength_copy_1">I use prototypes and user feedback to refine ideas before development.</p></div></li>
+<li><span class="about-strengths__number" aria-hidden="true">03.</span><div><h3 data-i18n="strength_2">Visual &amp; Systems Thinking</h3><p data-i18n="strength_copy_2">I create cohesive interfaces, UI kits and design systems to support consistency and scalability.</p></div></li>
+<li><span class="about-strengths__number" aria-hidden="true">04.</span><div><h3 data-i18n="strength_3">Data-Driven Thinking</h3><p data-i18n="strength_copy_3">I analyse data, statistics and metrics to inform design decisions and identify opportunities for improvement.</p></div></li>
 </ol></section>
 <section class="about-section" aria-labelledby="experience-heading"><header class="section-heading">
   <div class="section-heading__meta"><p class="section-heading__index" data-i18n="experience_index">02 / My Journey</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-experience_themes">
@@ -94,30 +93,25 @@
       <p class="visually-hidden" id="strip-experience_themes" data-i18n="experience_themes">Career • Experience • Education • Interests</p>
     </div></div>
   <h2 class="section-heading__title" id="experience-heading" data-i18n="experience_title">Experience.</h2>
-</header><div class="skills__list about-accordion"><details class="skill" name="career">
-<summary class="skill__row"><span data-i18n="career_0">Podiatrist</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-<div class="skill__details"><div class="about-accordion__meta"><p data-i18n="career_meta_0_0">Soul Spa Anti-Age Clinic (Liko Holding)</p><p data-i18n="career_meta_0_1">2014–2022</p><p data-i18n="career_meta_0_2">Kyiv, Ukraine</p></div>
-<div class="about-accordion__copy"><p data-i18n="career_copy_0_0">Handled individual client enquiries and identified their needs.</p><p data-i18n="career_copy_0_1">Analysed requirements and identified suitable solutions.</p><p data-i18n="career_copy_0_2">Built trust and maintained effective communication with clients.</p><p data-i18n="career_copy_0_3">Applied a careful, structured and quality-oriented approach to work.</p></div></div></details>
-<details class="skill" name="career">
-<summary class="skill__row"><span data-i18n="career_1">Customer-Oriented Professional</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-<div class="skill__details"><div class="about-accordion__meta"><p data-i18n="career_meta_1_0">Tsarsky Spa (Tarian Grup)</p><p data-i18n="career_meta_1_1">2009–2013</p><p data-i18n="career_meta_1_2">Kyiv, Ukraine</p></div>
-<div class="about-accordion__copy"><p data-i18n="career_copy_1_0">Worked with individual customer requests and diverse needs.</p><p data-i18n="career_copy_1_1">Analysed requirements and identified suitable solutions.</p><p data-i18n="career_copy_1_2">Built trust and maintained positive relationships with clients.</p><p data-i18n="career_copy_1_3">Took a careful, structured and quality-oriented approach to work.</p></div></div></details>
-<details class="skill" name="career">
-<summary class="skill__row"><span data-i18n="career_2">Lecturer &amp; Seminar Organiser</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-<div class="skill__details"><div class="about-accordion__meta"><p data-i18n="career_meta_2_0">Tsarsky Spa / “Dygas” (self-employed)</p><p data-i18n="career_meta_2_1">2003–2009</p><p data-i18n="career_meta_2_2">Kyiv, Ukraine</p></div>
-<div class="about-accordion__copy"><p data-i18n="career_copy_2_0">Organised and led professional seminars, developed educational materials and coordinated communication with participants.</p><p data-i18n="career_copy_2_1">Built my own website using templates to promote my professional services and establish an online presence.</p></div></div></details></div>
-<h2 class="section-heading__title about-education" id="education-heading" data-i18n="education_title">Education.</h2><div class="skills__list about-accordion"><details class="skill" name="education">
-<summary class="skill__row"><span data-i18n="education_0">UX/UI Design &amp; AI</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-<div class="skill__details"><div class="about-accordion__meta"><p data-i18n="education_meta_0_0">IT Career Hub</p><p data-i18n="education_meta_0_1">2025–2026</p><p data-i18n="education_meta_0_2">Berlin, Germany</p></div>
-<div class="about-accordion__copy"><p data-i18n="education_copy_0_0">Conducted user research and analysed user needs.</p><p data-i18n="education_copy_0_1">Developed user-centred interfaces for web and mobile applications.</p><p data-i18n="education_copy_0_2">Created user flows, wireframes, design systems and interactive prototypes.</p><p data-i18n="education_copy_0_3">Conducted usability testing and refined designs based on feedback.</p><p data-i18n="education_copy_0_4">Built websites using Webflow and foundational frontend technologies.</p></div></div></details>
-<details class="skill" name="education">
-<summary class="skill__row"><span data-i18n="education_1">Gorky National Medical University</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-<div class="skill__details"><div class="about-accordion__meta"><p data-i18n="education_meta_1_0">Healthcare</p><p data-i18n="education_meta_1_1">1994–2000</p></div>
-<div class="about-accordion__copy"><p data-i18n="education_copy_1_0">Studied healthcare, developing a foundation in analytical thinking, attention to detail and a person-centred approach.</p></div></div></details>
-<details class="skill" name="education">
-<summary class="skill__row"><span data-i18n="education_2">Genius.Space</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-<div class="skill__details"><div class="about-accordion__meta"><p data-i18n="education_meta_2_0">Full-Stack Developer</p><p data-i18n="education_meta_2_1">2026–2027</p></div>
-<div class="about-accordion__copy"><ul><li data-i18n="education_copy_2_0">Developing skills in frontend and backend development.</li><li data-i18n="education_copy_2_1">Learning to build responsive websites and web applications.</li><li data-i18n="education_copy_2_2">Expanding programming skills and practical knowledge of web technologies.</li></ul></div></div></details></div></section>
+</header><div class="about-experience">
+<article class="about-experience__row">
+  <h3 data-i18n="career_0">Podologist</h3>
+  <div class="about-experience__detail">
+    <div class="about-experience__meta"><p data-i18n="career_meta_0_1">2014–2022</p><p data-i18n="career_meta_0_0">Soul Spa Anti-Age Clinic (Liko Holding)</p><p data-i18n="career_meta_0_2">Kyiv, Ukraine</p></div>
+    <ul class="about-experience__copy"><li data-i18n="career_copy_0_0">Handled individual client enquiries and identified their needs.</li><li data-i18n="career_copy_0_1">Analysed requirements and identified suitable solutions.</li><li data-i18n="career_copy_0_2">Built trust and maintained effective communication with clients.</li><li data-i18n="career_copy_0_3">Applied a careful, structured and quality-oriented approach to work.</li></ul></div>
+</article>
+<article class="about-experience__row">
+  <h3 data-i18n="career_1">Customer-Oriented Professional</h3>
+  <div class="about-experience__detail">
+    <div class="about-experience__meta"><p data-i18n="career_meta_1_1">2009–2013</p><p data-i18n="career_meta_1_0">Tsarsky Spa (Tarian Grup)</p><p data-i18n="career_meta_1_2">Kyiv, Ukraine</p></div>
+    <ul class="about-experience__copy"><li data-i18n="career_copy_1_0">Worked with individual customer requests and diverse needs.</li><li data-i18n="career_copy_1_1">Analysed requirements and identified suitable solutions.</li><li data-i18n="career_copy_1_2">Built trust and maintained positive relationships with clients.</li><li data-i18n="career_copy_1_3">Took a careful, structured and quality-oriented approach to work.</li></ul></div>
+</article>
+<article class="about-experience__row">
+  <h3 data-i18n="career_2">Lecturer &amp; Seminar Organiser</h3>
+  <div class="about-experience__detail">
+    <div class="about-experience__meta"><p data-i18n="career_meta_2_1">2003–2009</p><p data-i18n="career_meta_2_0">“Dygas” (self-employed)</p><p data-i18n="career_meta_2_2">Kyiv, Ukraine</p></div>
+    <ul class="about-experience__copy"><li data-i18n="career_copy_2_0">Organised and led professional seminars, developed educational materials and coordinated communication with participants.</li><li data-i18n="career_copy_2_1">Built my own website using templates to promote my professional services and establish an online presence.</li></ul></div>
+</article></div></section>
 <section class="about-section" aria-labelledby="toolkit-heading"><header class="section-heading">
   <div class="section-heading__meta"><p class="section-heading__index" data-i18n="toolkit_index">03 / My Toolkit</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-toolkit_themes">
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
@@ -135,6 +129,17 @@
 <li><img src="assets/icons/about-tool-code.svg" width="32" height="32" alt="" loading="lazy"><div><h3 data-i18n="tools_4">Technical Foundation</h3><p data-i18n="tools_copy_4">HTML · CSS · JavaScript · VS Code · Windsurf</p></div></li>
 <li><img src="assets/images/about-tool-nocode.png" width="32" height="32" alt="" loading="lazy"><div><h3 data-i18n="tools_5">No-Code Development</h3><p data-i18n="tools_copy_5">Webflow · Framer</p></div></li>
 </ul></section>
+<section class="about-section about-methods" aria-labelledby="methods-heading"><header class="section-heading">
+  <div class="section-heading__meta"><p class="section-heading__index" data-i18n="methods_index">03 / What I Do</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-methods_themes">
+      <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track"><span class="marquee__cycle"><span data-i18n="methods_themes">Research • Analysis • Design • Prototyping • Implementation</span><span class="marquee__separator">•</span><span data-i18n="methods_themes">Research • Analysis • Design • Prototyping • Implementation</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="methods_themes">Research • Analysis • Design • Prototyping • Implementation</span><span class="marquee__separator">•</span><span data-i18n="methods_themes">Research • Analysis • Design • Prototyping • Implementation</span><span class="marquee__separator">•</span></span></div></div>
+      <p class="visually-hidden" id="strip-methods_themes" data-i18n="methods_themes">Research • Analysis • Design • Prototyping • Implementation</p>
+    </div></div>
+  <h2 class="section-heading__title" id="methods-heading" data-i18n="methods_title">Methods.</h2>
+</header><div class="about-methods__list">
+<article class="about-methods__card"><h3 data-i18n="methods_group_0">Qualitative Methods</h3><div class="about-methods__detail"><p data-i18n="methods_copy_0">Understanding why</p><ul class="about-methods__tags"><li data-i18n="methods_tag_0_0">In-depth interviews</li><li data-i18n="methods_tag_0_1">Usability testing</li><li data-i18n="methods_tag_0_2">JTBD</li><li data-i18n="methods_tag_0_3">CJM</li><li data-i18n="methods_tag_0_4">Desk research</li><li data-i18n="methods_tag_0_5">Card sorting</li></ul></div></article>
+<article class="about-methods__card"><h3 data-i18n="methods_group_1">Quantitative Methods</h3><div class="about-methods__detail"><p data-i18n="methods_copy_1">Measuring what and how much</p><ul class="about-methods__tags"><li data-i18n="methods_tag_1_0">A/B testing</li><li data-i18n="methods_tag_1_1">Metrics analysis</li><li data-i18n="methods_tag_1_2">Web traffic analysis</li><li data-i18n="methods_tag_1_3">Hypothesis testing</li></ul></div></article>
+<article class="about-methods__card"><h3 data-i18n="methods_group_2">Expert Methods</h3><div class="about-methods__detail"><p data-i18n="methods_copy_2">What to improve</p><ul class="about-methods__tags"><li data-i18n="methods_tag_2_0">UX audit</li><li data-i18n="methods_tag_2_1">Hypothesis formulation</li><li data-i18n="methods_tag_2_2">Competitive analysis</li><li data-i18n="methods_tag_2_3">Design review</li><li data-i18n="methods_tag_2_4">Discovery</li></ul></div></article>
+</div></section>
 <section class="about-section about-work" aria-labelledby="about-work-heading"><header class="section-heading">
   <div class="section-heading__meta"><p class="section-heading__index" data-i18n="work_index">04 / About Me</p><div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-work_themes">
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
@@ -154,12 +159,12 @@
 <!-- shared:footer:start -->
 <footer class="footer" id="contact">
       <div class="layout footer__inner">
-        <p class="footer__index" data-i18n="contact_index">04 / Contact</p>
+        <p class="footer__index" data-i18n="about_contact_index">05 / Contact</p>
         <div class="footer__cta"><h2 data-i18n="work_together">Let’s work together</h2><a class="pill pill--outline" href="mailto:dygas11@gmail.com"><span class="pill__body"><span data-i18n="contact_me">Contact me</span></span></a></div>
         <ul class="social" aria-label="Social links" data-i18n-label="social">
-  <li><a class="social__item" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt=""></a></li>
-  <li><a class="social__item" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img src="assets/icons/email.svg" alt=""></a></li>
-  <li><a class="social__item" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img src="assets/icons/telegram.svg" alt=""></a></li>
+  <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
+  <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
+  <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""></a></li>
 </ul>
         <nav class="footer__nav" id="navigation" aria-label="Portfolio navigation" data-i18n-label="nav">
           <a class="pill" href="index.html#home"><span class="pill__body" data-i18n="home">Home</span></a>
@@ -173,8 +178,8 @@
   </div>
 <!-- shared:cursor:start -->
 <div class="morph-cursor" data-state="default" aria-hidden="true">
-    <span class="morph-cursor__shape"><span class="morph-cursor__label" lang="en">Explore ↗</span></span>
-  </div>
+    <span class="morph-cursor__shape"></span>
+</div>
 <!-- shared:cursor:end -->
 </body>
 </html>

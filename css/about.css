@@ -1,126 +1,175 @@
-/* About uses the Home shell, typography, controls and motion tokens. */
-.site--about { --about-gap: clamp(3rem, 5vw, 4.5rem); }
-.about-hero { padding-block-start: clamp(2rem, 3.125vw, 2.8125rem); text-align: center; }
-.about-hero__intro { display: grid; justify-items: center; }
-.about-hero__intro .hero__title { text-transform: uppercase; margin-block-start: var(--space-16); }
-.about-hero__intro p, .about-hero__bio > p {
-  color: var(--ink-muted); font: 400 var(--fs-subtitle)/1.4375 var(--font-body);
+/* About — authored desktop composition, with the same shared portfolio shell. */
+.page-about {
+  --about-gap: clamp(2.5rem, 4.167vw, 3.75rem);
+  --about-card: #0e0e0f;
+  --about-card-hover: #08080a;
+  --about-copy: var(--home-description-muted);
+  --about-title-size: clamp(3.125rem, 10.2vw, 9.25rem);
+}
+:root[data-theme=light] .page-about { --about-card: var(--home-pill); --about-card-hover: var(--surface); }
+.page-about .about-page .layout { inline-size: var(--home-content); margin-inline: auto; }
+.page-about .about-hero {
+  padding-block: clamp(2.5rem, 4.167vw, 3.75rem);
+  display: grid; justify-items: center; gap: clamp(1.5rem, 3.333vw, 3rem);
+  text-align: center;
+}
+.page-about .about-hero__intro {
+  display: grid; justify-items: center; gap: clamp(1.5rem, 3.333vw, 3rem);
+}
+.page-about .about-hero .hero__title {
+  margin: 0; width: max-content; max-width: 100%; min-width: 0;
+  font-size: var(--about-title-size); line-height: 1.06; font-weight: 500;
+  letter-spacing: -.025em; text-align: center;
+}
+.page-about .about-hero__portrait {
+  position: relative; margin: 0 auto; display: grid; justify-items: center;
+  inline-size: clamp(12rem, 29vw, 25rem); max-inline-size: 90%;
+}
+.page-about .about-hero__portrait img {
+  display: block; inline-size: 100%; block-size: auto;
+  object-fit: contain; object-position: center bottom;
+}
+.page-about .about-hero__bio { display: grid; justify-items: center; text-align: center; gap: .375rem; }
+.page-about .about-hero__lead {
+  color: var(--ink); font: 600 clamp(1.25rem, 2.22vw, 2rem)/1.35 var(--font-body);
+}
+.page-about .about-hero__description {
+  max-inline-size: 70rem; color: var(--about-copy);
+  font: 400 clamp(1.125rem, 2.08vw, 1.875rem)/1.45 var(--font-body);
+  text-wrap: pretty; overflow-wrap: anywhere;
+}
+.page-about .about-hero__social { padding: .875rem 0 0; gap: .5rem; justify-content: center; }
+.page-about .about-hero__social .social__item {
+  inline-size: 2rem; block-size: 2rem; background: transparent; border-radius: 50%;
+}
+.page-about .about-page__sections { padding-block: 0 3.75rem; }
+.page-about .about-section + .about-section { margin-block-start: var(--about-gap); }
+.page-about .about-page .section-heading__meta { gap: .75rem; }
+.page-about .about-page .section-heading__title { text-wrap: balance; min-inline-size: 0; }
+.page-about .about-page .marquee { font: 400 var(--fs-body)/1.3 var(--font-body); }
+.page-about .about-strengths {
+  list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem; margin-block-start: 3rem; padding: 0;
+}
+.page-about .about-strengths li {
+  min-block-size: clamp(13rem, 19.72vw, 17.75rem); min-inline-size: 0;
+  display: grid; grid-template-columns: minmax(0, 7.625rem) minmax(0, 1fr);
+  align-items: center; gap: clamp(1rem, 2.22vw, 2rem); padding: clamp(1.5rem, 2.22vw, 2rem);
+  background: var(--about-card); box-shadow: var(--card-shadow);
+}
+.page-about .about-strengths__number {
+  color: var(--ink-muted); font: 600 clamp(3.25rem, 6.667vw, 6rem)/1.1 var(--font-body);
+}
+.page-about .about-strengths h3 {
+  color: var(--ink); font: 500 clamp(1.0625rem, 1.67vw, 1.5rem)/1.3 var(--font-display);
+  text-transform: uppercase; margin-block-end: .375rem; overflow-wrap: anywhere;
+}
+.page-about .about-strengths p, .page-about .about-tools p {
+  font: 400 var(--fs-link)/1.4 var(--font-body); color: var(--about-copy); overflow-wrap: anywhere;
+}
+.page-about .about-experience { margin-block-start: 3rem; }
+.page-about .about-experience__row {
+  display: grid; gap: clamp(1.5rem, 2.4vw, 2.25rem); padding: clamp(1rem, 1.4vw, 1.25rem);
+  border-block-start: .0625rem dashed var(--button-border);
+  min-inline-size: 0;
+}
+.page-about .about-experience__row:last-child { border-block-end: .0625rem dashed var(--button-border); }
+.page-about .about-experience__row h3 {
+  color: var(--ink); font: 500 var(--fs-body)/1.4 var(--font-body);
   overflow-wrap: anywhere;
 }
-.about-hero__intro p { max-inline-size: 47rem; margin-block-start: .5rem; }
-.about-hero__portrait {
-  position: relative; overflow: clip; inline-size: min(100%, 90rem);
-  margin: var(--space-32) auto 0;
-  aspect-ratio: 1440 / 646;
+.page-about .about-experience__detail {
+  display: grid; grid-template-columns: minmax(0,1.42fr) minmax(0,1fr);
+  gap: clamp(1.25rem, 3.33vw, 3rem);
+  font: 400 var(--fs-link)/1.3 var(--font-body);
+  color: var(--ink-muted);
 }
-.about-hero__portrait img {
-  position: absolute; inset-block-start: -.0679%; inset-inline-start: 22.7479%;
-  inline-size: 62.1582%; max-inline-size: none; block-size: auto;
-  transform-origin: 50% 32%;
-  transition: transform 420ms var(--interaction-ease);
+.page-about .about-experience__meta { color: var(--about-copy); }
+.page-about .about-experience__copy { padding-inline-start: 1.125rem; min-inline-size: 0; }
+.page-about .about-experience__meta p, .page-about .about-experience__copy li { overflow-wrap: anywhere; }
+.page-about .about-tools {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(1rem, 2.22vw, 2rem) .5rem; list-style: none;
+  margin-block-start: 3rem; padding-inline: var(--space-32);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .about-hero__portrait:hover img { transform: scale(var(--card-hover-scale)); }
+.page-about .about-tools li {
+  display: grid; grid-template-columns: 2rem minmax(0,1fr); align-items: center;
+  min-block-size: clamp(6.5rem,8.33vw,7.5rem); gap: clamp(1rem, 2.22vw, 2rem);
+  padding: clamp(1.25rem, 3.05vw, 2.75rem); background: var(--about-card);
 }
-.about-hero__bio { padding-block-start: var(--space-60); }
-.about-hero__bio > p { color: var(--ink-soft); }
-.about-hero__bio .social { justify-content: center; gap: .5rem; }
-.about-page__sections { padding-block: 4.5rem 3.75rem; }
-.about-section + .about-section { margin-block-start: var(--about-gap); }
-.about-page .section-heading__meta { grid-template-columns: auto minmax(0, 1fr) min(60%, var(--marquee-width)); gap: var(--space-32); }
-.about-page .marquee { font: 400 var(--fs-body)/1.3 var(--font-body); }
-.about-strengths {
-  list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-32); margin: var(--space-32) 0 0; padding: 0;
+.page-about .about-tools li img {
+  inline-size: 2rem; block-size: 2rem; object-fit: contain; flex: none;
 }
-.about-strengths li {
-  min-block-size: clamp(12rem, 19.72vw, 17.75rem); min-inline-size: 0;
-  display: grid; grid-template-columns: minmax(4rem, 7.625rem) minmax(0, 1fr);
-  align-items: center; gap: var(--space-32); padding: var(--space-32);
-  box-shadow: var(--card-shadow);
+:root[data-theme=light] .page-about .about-tools li img { filter: brightness(0); }
+.page-about .about-tools h3 { font: 500 var(--fs-body)/1.3 var(--font-body); color: var(--ink); overflow-wrap: anywhere; }
+.page-about .about-methods__list { display: grid; gap: 1rem; margin-block-start: 3rem; }
+.page-about .about-methods__card {
+  background: var(--about-card); display: grid; gap: clamp(1.25rem,2.1vw,2rem);
+  min-block-size: clamp(12rem,17.1vw,15.5rem); padding: clamp(1.5rem,3.33vw,3rem);
+  align-content: start; min-inline-size: 0;
 }
-.about-strengths__number { color: var(--ink-muted); font: 600 clamp(3.25rem, 6.667vw, 6rem)/1.1 var(--font-body); }
-.about-strengths h3 {
-  color: var(--ink-soft); font: 600 var(--fs-lead)/1.3 var(--font-display);
-  text-transform: uppercase; margin-block-end: .25rem;
+.page-about .about-methods__card h3 {
+  color: var(--ink); font: 600 clamp(1.25rem,1.67vw,1.5rem)/1.4 var(--font-body);
 }
-.about-strengths p, .about-tools p { font: 400 var(--fs-link)/1.333 var(--font-body); color: var(--caption); }
-.about-education { margin-block-start: var(--about-gap); }
-.about-accordion { gap: var(--space-16); }
-.about-accordion .skill__details { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: var(--space-32); }
-.about-accordion__meta { color: var(--caption); }
-.about-accordion__copy p + p { margin-block-start: .125rem; }
-@media (min-width: 46rem) {
-  .about-accordion [name="education"] .about-accordion__meta { display: grid; grid-template-columns: minmax(0,18rem) auto; align-content: start; column-gap: var(--space-16); }
+.page-about .about-methods__detail {
+  display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); align-items: start;
+  gap: clamp(1.25rem,2.78vw,2.5rem);
 }
-.about-accordion .skill[open] > .skill__row .text-action::after,
-.about-accordion .skill__row:focus-visible .text-action::after,
-.about-accordion .skill > .skill__row:active .text-action::after { transform: scaleX(0); }
-@media (hover: hover) {
-  .about-accordion .skill > .skill__row:hover .text-action::after { transform: scaleX(1); }
+.page-about .about-methods__detail p { color: var(--ink-muted); font: 500 var(--fs-link)/1.4 var(--font-body); }
+.page-about .about-methods__tags {
+  list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-content: start; align-items: center;
+  gap: .375rem; min-inline-size: 0;
 }
-.about-tools {
-  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-32) var(--space-16);
-  list-style: none; margin-block-start: var(--space-24); padding: 0;
+.page-about .about-methods__tags li {
+  border: .0625rem solid var(--caption); border-radius: var(--radius-pill); color: var(--ink-muted);
+  padding: .1875rem .75rem; text-transform: uppercase; font: 400 clamp(.75rem, 1.04vw, .9375rem)/1.35 var(--font-body);
+  white-space: nowrap; max-inline-size: 100%;
 }
-.about-tools li { display: grid; align-items: start; grid-template-columns: 2rem minmax(0,1fr); gap: clamp(.875rem,1.94vw,1.75rem); padding-inline: var(--space-8); }
-.about-tools li img { inline-size: 2rem; block-size: 2rem; object-fit: cover; }
-.about-tools h3 { font: 500 var(--fs-body)/1.4 var(--font-body); color: var(--ink-soft); }
-.about-work { display: grid; }
-.about-work__avatar { display: block; border-radius: 50%; background-color: var(--ink); inline-size: clamp(4rem, 6.94vw, 6.25rem); block-size: auto; margin-block: var(--space-32); }
-.about-work__heading, .about-work > p {
-  text-align: center; color: var(--ink-muted); font: 400 var(--fs-statement)/1.667 var(--font-body);
+.page-about .about-work {
+  display: grid; justify-items: stretch; padding-block-end: 0;
 }
-.about-work > p { color: var(--caption); max-inline-size: 57rem; justify-self: center; }
-.about-work .text-action { justify-self: end; margin-block-start: var(--space-24); }
-.site--about .main-menu a[aria-current="page"],
-.site--about .footer__nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .15em; }
-
-/* Existing desktop shell is untouched. Only About receives narrow-screen layout rules. */
-@media (max-width: 56.25rem) {
-  .site--about .main-menu { inline-size: min(var(--menu-width), 100%); block-size: min(var(--menu-height), 80svh); overflow-y: auto; }
-  .about-strengths li { grid-template-columns: minmax(3rem, 5rem) minmax(0,1fr); padding: var(--space-16); }
-  .about-page .section-heading__meta { gap: var(--space-12); }
+.page-about .about-work__avatar {
+  display: block; border-radius: 50%; background-color: var(--ink); inline-size: clamp(4rem, 6.94vw, 6.25rem);
+  block-size: auto; margin-block: 2rem;
 }
-@media (max-width: 38rem) {
-  .site--about .layout { inline-size: calc(100% - 2rem); }
-  .site--about .pill__body { padding-inline: .75rem; }
-  .site--about .language__toggle .pill__body { min-inline-size: 3rem; }
-  .site--about .main-menu a { padding-inline: 1.5rem; }
-  .about-hero__portrait { aspect-ratio: 2 / 1; }
-  .about-hero__bio > p + p { margin-block-start: .65rem; }
-  .about-page__sections { padding-block: 2rem; }
-  .about-page .section-heading__meta { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; }
-  .about-page .section-heading__meta::before { display: none; }
-  .about-page .section-heading__meta .marquee { grid-column: 2; }
-  .about-strengths { grid-template-columns: minmax(0,1fr); gap: var(--space-16); }
-  .about-strengths li { min-block-size: 0; }
-  .about-strengths :is(h3,p), .about-page .section-heading__index { min-inline-size: 0; overflow-wrap: anywhere; hyphens: auto; }
-  .about-accordion .skill__details { grid-template-columns: minmax(0,1fr); }
-  .about-tools { grid-template-columns: minmax(0,1fr); }
-  .site--about .footer__cta { grid-template-columns: minmax(0,1fr); gap: var(--space-16); }
-  .site--about .footer__cta h2, .site--about .footer__cta .pill { grid-column: 1; grid-row: auto; justify-self: start; }
-  .site--about .footer__cta::before { display: none; }
-  .site--about .footer__nav { flex-wrap: wrap; padding-inline: .5rem; }
-  .site--about .footer__credit { flex-wrap: wrap; }
+.page-about .about-work__heading, .page-about .about-work > p {
+  text-align: center; color: var(--ink-muted);
+  font: 400 clamp(1.75rem, 3.33vw, 3rem)/1.67 var(--font-body);
 }
-
-/* About's documented reveal request uses the timing and easing already used on Home. */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes about-arrive { from { opacity: 0; translate: 0 .5rem; } to { opacity: 1; translate: 0 0; } }
-  .about-hero__intro > :is(h1,p) { animation: about-arrive var(--panel-duration) var(--interaction-ease) backwards; }
-  .about-hero__intro > p { animation-delay: calc(var(--state-duration) / 2); }
-  @supports (animation-timeline: view()) {
-    .about-strengths > li, .about-tools > li, .about-work__heading {
-      animation: about-arrive linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
+.page-about .about-work > p { color: var(--about-copy); max-inline-size: 57rem; justify-self: center; }
+.page-about .about-work .text-action { justify-self: end; margin-block-start: var(--space-24); }
+.page-about .footer__nav a[aria-current="page"] { text-decoration: none; }
+@media (min-width: 64.0625rem) and (hover: hover) and (pointer: fine) {
+  .page-about .about-strengths li, .page-about .about-tools li, .page-about .about-methods__card {
+    transition: background-color var(--state-duration), color var(--state-duration);
   }
+  .page-about :is(.about-strengths li,.about-tools li,.about-methods__card):hover { background: var(--about-card-hover); }
 }
-
-/* Non-interactive copy responds without moving or changing its hit area. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .about-page :is(.about-hero__intro p, .about-hero__bio > p, .about-strengths p, .about-tools p, .about-work > p) { transition: color var(--state-duration) var(--interaction-ease); }
-  .about-page :is(.about-hero__intro p, .about-hero__bio > p, .about-strengths p, .about-tools p, .about-work > p):hover { color: var(--ink); }
+@media (max-width: 64rem) {
+  .page-about .about-strengths li {
+    grid-template-columns: minmax(0,5rem) minmax(0,1fr); padding: var(--space-16);
+  }
+  .page-about .about-strengths__number { font-size: clamp(2.5rem,6.6vw,4.5rem); }
+  .page-about .about-page .section-heading__title { font-size: clamp(2rem,4.6vw,3rem); line-height: 1.25; }
+  .page-about .about-tools { padding-inline: 0; }
+  .page-about .about-tools li { padding: var(--space-16); gap: 1rem; }
+}
+@media (max-width: 45.3125rem) {
+  .page-about { --about-title-size: clamp(2.5rem,10.8vw,5rem); }
+  .page-about .about-hero { padding-block: 2rem 2.5rem; gap: 1.5rem; }
+  .page-about .about-hero__intro { gap: 1.5rem; }
+  .page-about .about-hero__portrait { inline-size: clamp(10rem,40vw,17rem); }
+  .page-about .about-page__sections { padding-block-end: 2.5rem; }
+  .page-about .about-page .section-heading__meta { gap: .375rem; }
+  .page-about .about-strengths, .page-about .about-tools {
+    grid-template-columns: minmax(0,1fr); margin-block-start: 1.5rem; gap: .75rem;
+  }
+  .page-about .about-strengths li { min-block-size: 0; padding: 1.25rem; }
+  .page-about .about-experience, .page-about .about-methods__list { margin-block-start: 1.5rem; }
+  .page-about .about-experience__row { padding-inline: 0; gap: .75rem; }
+  .page-about .about-experience__detail, .page-about .about-methods__detail { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .page-about .about-methods__card { min-block-size: 0; padding: 1.25rem; }
+  .page-about .about-methods__tags li { white-space: normal; overflow-wrap: anywhere; }
+  .page-about .about-work__avatar { margin-block: 1.25rem; }
+  .page-about .about-work__heading, .page-about .about-work > p { font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.4; }
 }
