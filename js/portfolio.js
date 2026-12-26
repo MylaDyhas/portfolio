@@ -27,19 +27,19 @@ function setPanel(button, panel, open) {
   panel.classList.toggle('is-open', open);
 }
 
-function setMenu(open, restoreFocus = false) {
+function setMenu(open, restoreFocus = false, focusInside = true) {
   if (open) setLanguage(false);
   setPanel(menuButton, menu, open);
   menuButton.setAttribute('aria-label', messages[open ? 'menu_close' : 'menu_open'] || (open ? 'Close navigation' : 'Open navigation'));
-  if (open) menu.querySelector('a').focus({ preventScroll: true });
+  if (open && focusInside) menu.querySelector('a').focus({ preventScroll: true });
   else if (restoreFocus) menuButton.focus({ preventScroll: true });
 }
 
-function setLanguage(open, restoreFocus = false) {
+function setLanguage(open, restoreFocus = false, focusInside = true) {
   if (open) {
     setMenu(false);
     setPanel(languageButton, languageList, true);
-    languageList.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    if (focusInside) languageList.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
   } else {
     setPanel(languageButton, languageList, false);
     if (restoreFocus) languageButton.focus({ preventScroll: true });
@@ -67,8 +67,9 @@ function syncCurrentLink() {
   }
 }
 
-menuButton.addEventListener('click', () => setMenu(!isOpen(menuButton), true));
-languageButton.addEventListener('click', () => setLanguage(!isOpen(languageButton), true));
+const keyboardOrOtherPage = event => !document.body.classList.contains('page-home') || event.detail === 0;
+menuButton.addEventListener('click', event => setMenu(!isOpen(menuButton), true, keyboardOrOtherPage(event)));
+languageButton.addEventListener('click', event => setLanguage(!isOpen(languageButton), true, keyboardOrOtherPage(event)));
 window.addEventListener('hashchange', syncCurrentLink);
 menu.addEventListener('click', event => {
   const link = event.target.closest('a');
@@ -108,6 +109,34 @@ document.addEventListener('pointerdown', event => {
 language.addEventListener('focusout', event => {
   if (event.relatedTarget && !language.contains(event.relatedTarget) && isOpen(languageButton)) setLanguage(false);
 });
+
+// Desktop pointer dismissal: the trigger and its panel are one interactive region.
+// A brief grace period bridges the gap and the slide animation; touch and keyboard stay click-driven.
+if (document.body.classList.contains('page-home')) {
+  const desktopPointer = window.matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)');
+  function dismissOnPointerExit(button, panel, close) {
+    let timer = null;
+    const cancel = () => { if (timer !== null) window.clearTimeout(timer); timer = null; };
+    const keyboardActive = () => document.body.classList.contains('home-keyboard-nav');
+    const inside = target => target instanceof Node && (button.contains(target) || panel.contains(target));
+    const handleExit = event => {
+      if (!desktopPointer.matches || event.pointerType !== 'mouse' || !isOpen(button) || keyboardActive() || inside(event.relatedTarget)) return;
+      if (timer !== null) return;
+      timer = window.setTimeout(() => {
+        timer = null;
+        if (desktopPointer.matches && isOpen(button) && !keyboardActive() && !button.matches(':hover') && !panel.matches(':hover')) close(false);
+      }, 300);
+    };
+    for (const region of [button, panel]) {
+      region.addEventListener('pointerenter', cancel);
+      region.addEventListener('pointerleave', handleExit);
+    }
+    new MutationObserver(cancel).observe(button, { attributes: true, attributeFilter: ['aria-expanded'] });
+    desktopPointer.addEventListener('change', cancel);
+  }
+  dismissOnPointerExit(menuButton, menu, setMenu);
+  dismissOnPointerExit(languageButton, languageList, setLanguage);
+}
 
 for (const control of document.querySelectorAll('.marquee__control')) {
   control.addEventListener('click', () => {

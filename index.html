@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,49 +12,60 @@
   <link rel="stylesheet" href="css/interactive.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/home-stage01.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch {}</script>
   <script defer src="js/portfolio.js"></script>
   <script defer src="js/cursor.js"></script>
+  <script defer src="js/home-stage01.js"></script>
 </head>
-<body>
+<body class="page-home">
   <div class="site" id="home">
-    <header class="site-header layout">
-      <a class="pill pill--brand" href="#home"><span class="pill__body"><img src="assets/icons/brand.svg" alt="">Dyhas</span></a>
-      <div class="site-header__controls">
-        <div class="language">
-          <button type="button" class="pill language__toggle" aria-expanded="false" aria-controls="language-list" data-i18n-label="language" aria-label="Language: EN"><span class="pill__body"><span class="language__current">EN</span><img src="assets/icons/chevron.svg" alt=""></span></button>
-          <div class="language__list" id="language-list" inert>
+    <header class="site-header layout header">
+      <a class="pill pill--brand header__logo" href="#home" data-i18n-label="home" aria-label="Home"><span class="pill__body"><img src="assets/icons/brand.svg" alt="">Dyhas</span></a>
+      <div class="site-header__controls header__controls">
+        <div class="theme-switcher" role="group" data-i18n-label="theme_label" aria-label="Color theme">
+          <button type="button" class="theme-switcher__button" data-theme-choice="light" data-i18n-label="theme_light" aria-label="Light theme" aria-pressed="false"><span class="theme-switcher__icon theme-switcher__icon--sun" aria-hidden="true"></span></button>
+          <button type="button" class="theme-switcher__button" data-theme-choice="dark" data-i18n-label="theme_dark" aria-label="Dark theme" aria-pressed="true"><span class="theme-switcher__icon theme-switcher__icon--moon" aria-hidden="true"></span></button>
+        </div>
+        <div class="language language-switcher">
+          <button type="button" class="pill language__toggle language-switcher__toggle" aria-expanded="false" aria-controls="language-list" data-i18n-label="language" aria-label="Language: EN"><span class="pill__body"><span class="language__current">EN</span><img src="assets/icons/chevron.svg" alt=""></span></button>
+          <div class="language__list language-switcher__dropdown" id="language-list" inert>
             <button type="button" lang="en" data-lang="en" aria-pressed="true">EN <span>English</span></button>
             <button type="button" lang="de" data-lang="de" aria-pressed="false">DE <span>Deutsch</span></button>
-            <button type="button" lang="uk" data-lang="uk" aria-pressed="false">UA <span>Українська</span></button>
             <button type="button" lang="ru" data-lang="ru" aria-pressed="false">RU <span>Русский</span></button>
+            <button type="button" lang="uk" data-lang="uk" aria-pressed="false">UA <span>Українська</span></button>
           </div>
         </div>
-        <button type="button" class="menu-link menu-link--with-icon" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines" aria-hidden="true"><span></span><span></span></span></button>
+        <button type="button" class="menu-link menu-link--with-icon burger-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines burger-menu__icon" aria-hidden="true"><span></span><span></span></span></button>
       </div>
     </header>
-    <nav id="main-menu" class="main-menu" aria-label="Portfolio navigation" data-i18n-label="nav" inert>
-      <a href="about.html" data-i18n="about">About me</a>
-      <a href="#projects" data-i18n="projects">Projects</a>
-      <a href="#contact" data-i18n="contact">Contact</a>
+    <nav id="main-menu" class="main-menu header__navigation" aria-label="Portfolio navigation" data-i18n-label="nav" inert>
+      <a href="about.html"><span class="main-menu__label" data-i18n="nav_about">About</span></a>
+      <a href="#contact"><span class="main-menu__label" data-i18n="contact">Contact</span></a>
+      <a href="#projects"><span class="main-menu__label" data-i18n="projects">Projects</span></a>
     </nav>
     <main>
       <section class="hero layout" aria-labelledby="hero-title">
-        <a class="pill pill--availability" href="#contact"><span class="pill__body"><img src="assets/icons/opportunities.svg" alt=""><span data-i18n="availability">Open to Opportunities</span></span></a>
+        <a class="pill pill--availability hero__availability" href="#contact"><span class="pill__body"><img src="assets/icons/opportunities.svg" alt=""><span data-i18n="availability">Open to Opportunities</span></span></a>
         <div class="hero__copy">
-          <h1 class="hero__title" id="hero-title" data-i18n="hero">From user needs to intuitive digital solutions.</h1>
-          <p class="hero__description" data-i18n="lead">UX/UI and Web Designer with a focus on user research, intuitive interfaces and thoughtful visual design. I also bring foundational frontend skills to my design process.</p>
+          <p class="hero__description" data-i18n="hero_services">Web &amp; Mobile Interfaces · E-Commerce · Landing Pages · AI-Assisted Design</p>
+          <p class="hero__description hero__description--secondary" data-i18n="hero_disciplines">UX Research · Visual Design · Data Analysis · Web Technologies</p>
+          <ul class="social hero__social" aria-label="Social links" data-i18n-label="social">
+            <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
+            <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
+            <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""></a></li>
+          </ul>
         </div>
-        <ul class="social" aria-label="Social links" data-i18n-label="social">
-  <li><a class="social__item" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt=""></a></li>
-  <li><a class="social__item" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img src="assets/icons/email.svg" alt=""></a></li>
-  <li><a class="social__item" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img src="assets/icons/telegram.svg" alt=""></a></li>
-</ul>
+        <div class="hero__identity">
+          <p class="hero__eyebrow" data-i18n="hero_location">UX/UI &amp; Web Designer based in Germany.</p>
+          <h1 class="hero__title" id="hero-title"><span class="hero__name">Liudmyla Dyhas</span><canvas class="hero__particles" aria-hidden="true"></canvas></h1>
+        </div>
       </section>
       <div class="layout main-layout">
         <section class="projects" id="projects">
           <header class="section-heading">
   <div class="section-heading__meta">
-    <p class="section-heading__index" data-i18n="projects_index">01 selected works</p>
+    <p class="section-heading__index" data-i18n="home_projects_index">01 / selected works</p>
     <div class="marquee">
       <button type="button" class="marquee__control" data-i18n-label="pause" aria-label="Pause scrolling text" aria-pressed="false"><span class="visually-hidden" data-i18n="marquee_projects">UX/UI Design　•　UX Research　•　Web Design　•　Webflow　•　Prototyping　•　HTML &amp; CSS</span></button>
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
@@ -70,13 +81,13 @@
             <article class="project-card project-card--linked" data-tags="web uxui">
   <figure class="project-card__visual"><div class="project-card__media"><img src="assets/images/infocus.png" alt="Photography Basics course landing page on a laptop" data-i18n-alt="alt_infocus" loading="lazy"></div></figure>
   <div class="project-card__caption"><h3 class="project-card__title"><a class="project-card__link" href="https://www.behance.net/gallery/259919673/Infocus">In focus</a></h3>
-    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="web" aria-pressed="false" data-i18n="tag_web">Web Design</button></li><li><button type="button" class="project-card__tag" data-tag="uxui" aria-pressed="false" data-i18n="tag_uxui">UX/UI Design</button></li></ul>
+    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="web" aria-pressed="false" data-i18n="tag_web">Web Design</button></li><li><button type="button" class="project-card__tag" data-tag="uxui" aria-pressed="false" ><span class="project-card__tag-full" data-i18n="tag_uxui">UX/UI Design</span><span class="project-card__tag-short">UX/UI</span></button></li></ul>
   </div>
 </article>
             <article class="project-card project-card--linked" data-tags="product uxui">
   <figure class="project-card__visual project-card__visual--layered"><div class="project-card__media"><img src="assets/images/sencillo-base.png" alt="Sencillo psychologist search concept on a laptop" data-i18n-alt="alt_sencillo" loading="lazy"><img class="project-card__overlay" src="assets/images/sencillo-overlay.png" alt="" loading="lazy"></div></figure>
   <div class="project-card__caption"><h3 class="project-card__title"><a class="project-card__link" href="https://www.behance.net/gallery/259629143/Sencillo">Sencillo</a></h3>
-    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="product" aria-pressed="false" data-i18n="tag_product">Product design</button></li><li><button type="button" class="project-card__tag" data-tag="uxui" aria-pressed="false" data-i18n="tag_uxui">UX/UI Design</button></li></ul>
+    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="product" aria-pressed="false" data-i18n="tag_product">Product design</button></li><li><button type="button" class="project-card__tag" data-tag="uxui" aria-pressed="false" ><span class="project-card__tag-full" data-i18n="tag_uxui">UX/UI Design</span><span class="project-card__tag-short">UX/UI</span></button></li></ul>
   </div>
 </article>
             <article class="project-card project-card--linked" data-tags="web nocode">
@@ -92,21 +103,21 @@
   </div>
 </article>
             <article class="project-card project-card--linked" data-tags="mvp research ui">
-  <figure class="project-card__visual project-card__visual--contain"><div class="project-card__media"><img src="assets/images/altercode.png" alt="Altercode fashion assistant on three phone screens" data-i18n-alt="alt_altercode" loading="lazy"></div></figure>
+  <figure class="project-card__visual project-card__visual--contain"><div class="project-card__media"><img src="assets/images/altercode.png" alt="Altercode fashion assistant on two phone screens on a dark pedestal" data-i18n-alt="alt_altercode" loading="lazy"></div></figure>
   <div class="project-card__caption"><h3 class="project-card__title"><a class="project-card__link" href="https://www.behance.net/gallery/260183387/Altercode">Altercode</a></h3>
-    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="mvp" aria-pressed="false" data-i18n="tag_mvp">MVP</button></li><li><button type="button" class="project-card__tag" data-tag="research" aria-pressed="false" data-i18n="tag_research">UX research</button></li><li><button type="button" class="project-card__tag" data-tag="ui" aria-pressed="false" data-i18n="tag_ui">UI</button></li></ul>
+    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="mvp" aria-pressed="false" data-i18n="tag_mvp">MVP</button></li><li><button type="button" class="project-card__tag" data-tag="ui" aria-pressed="false" data-i18n="tag_ui">UI</button></li><li><button type="button" class="project-card__tag" data-tag="research" aria-pressed="false" data-i18n="tag_research">UX research</button></li></ul>
   </div>
 </article>
             <article class="project-card project-card--zoom" data-tags="research uxui">
   <figure class="project-card__visual"><div class="project-card__media"><img src="assets/images/zalando.png" width="1200" height="696" alt="Zalando UX research and optimization project on a laptop" data-i18n-alt="alt_zalando" loading="lazy"></div></figure>
   <div class="project-card__caption"><h3 class="project-card__title">Zalando</h3>
-    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="research" aria-pressed="false" data-i18n="tag_research">UX research</button></li><li><button type="button" class="project-card__tag" data-tag="uxui" aria-pressed="false" data-i18n="tag_uxui">UX/UI Design</button></li></ul>
+    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="research" aria-pressed="false" data-i18n="tag_research">UX research</button></li><li><button type="button" class="project-card__tag" data-tag="uxui" aria-pressed="false" ><span class="project-card__tag-full" data-i18n="tag_uxui">UX/UI Design</span><span class="project-card__tag-short">UX/UI</span></button></li></ul>
   </div>
 </article>
             <article class="project-card project-card--linked" data-tags="product uxui">
   <figure class="project-card__visual"><div class="project-card__media"><img src="assets/images/sencillo-landing.png" alt="Sencillo promotional landing page on a laptop" data-i18n-alt="alt_landing" loading="lazy"></div></figure>
   <div class="project-card__caption"><h3 class="project-card__title"><a class="project-card__link" href="https://liudmylas-dyhas-0512-uxm-final-project.webflow.io/">Sencillo</a></h3>
-    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="product" aria-pressed="false" data-i18n="tag_product">Product design</button></li><li><button type="button" class="project-card__tag" data-tag="uxui" aria-pressed="false" data-i18n="tag_uxui">UX/UI Design</button></li></ul>
+    <ul class="project-card__tags" aria-label="Project disciplines" data-i18n-label="disciplines"><li><button type="button" class="project-card__tag" data-tag="product" aria-pressed="false" data-i18n="tag_product">Product design</button></li><li><button type="button" class="project-card__tag" data-tag="uxui" aria-pressed="false" ><span class="project-card__tag-full" data-i18n="tag_uxui">UX/UI Design</span><span class="project-card__tag-short">UX/UI</span></button></li></ul>
   </div>
 </article>
             <article class="project-card project-card--linked" data-tags="web front">
@@ -116,16 +127,16 @@
   </div>
 </article>
           </div>
-        </section>
         <aside class="projects-note">
           <h3 class="projects-note__title" data-i18n="curious">Curious to See More?</h3>
           <p data-i18n="collection">Discover the full collection of my UX/UI and web design projects.</p>
           <a class="text-action" href="#projects" data-i18n="view_projects">View Projects</a>
         </aside>
+        </section>
         <section class="about" id="about">
           <header class="section-heading">
   <div class="section-heading__meta">
-    <p class="section-heading__index" data-i18n="about_index">02 / About me</p>
+    <p class="section-heading__index" data-i18n="home_about_index">02/ About</p>
     <div class="marquee">
       <button type="button" class="marquee__control" data-i18n-label="pause" aria-label="Pause scrolling text" aria-pressed="false"><span class="visually-hidden" data-i18n="marquee_about">Human-Centered Design　•　Design Thinking　•　Problem Solving</span></button>
       <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
@@ -140,69 +151,16 @@
           <p data-i18n="about_second">My experience in caring for others shapes the way I translate their needs into clear, intuitive and thoughtful digital solutions.</p></div>
           <a class="text-action text-action--about" href="about.html" data-i18n="more_about">More about me</a>
         </section>
-        <section class="skills" id="skills">
-          <header class="section-heading">
-  <div class="section-heading__meta">
-    <p class="section-heading__index" data-i18n="skills_index">03 / What I do</p>
-    <div class="marquee marquee--skills">
-      <button type="button" class="marquee__control" data-i18n-label="pause" aria-label="Pause scrolling text" aria-pressed="false"><span class="visually-hidden" data-i18n="marquee_skills">Research　•　Analysis　•　Design　•　Prototyping　•　Implementation</span></button>
-      <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
-        <span class="marquee__cycle"><span data-i18n="marquee_skills">Research　•　Analysis　•　Design　•　Prototyping　•　Implementation</span><span class="marquee__separator">•</span><span data-i18n="marquee_skills">Research　•　Analysis　•　Design　•　Prototyping　•　Implementation</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="marquee_skills">Research　•　Analysis　•　Design　•　Prototyping　•　Implementation</span><span class="marquee__separator">•</span><span data-i18n="marquee_skills">Research　•　Analysis　•　Design　•　Prototyping　•　Implementation</span><span class="marquee__separator">•</span></span>
-      </div></div>
-      <p class="marquee__static" aria-hidden="true" data-i18n="marquee_skills">Research　•　Analysis　•　Design　•　Prototyping　•　Implementation</p>
-    </div>
-  </div>
-  <h2 class="section-heading__title" data-i18n="skills_title">Skills.</h2>
-</header>
-          <p class="skills__intro" data-i18n="skills_intro">My skills, from UX research to web implementation.</p>
-          <div class="skills__list">
-            <details class="skill" name="portfolio-skills">
-              <summary class="skill__row"><span data-i18n="research">UX Research</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-              <div class="skill__details">
-                <p data-i18n="research_copy">I use interviews, surveys and competitor analysis to understand what users need.</p>
-                <ul><li data-i18n="skill_interviews">User interviews</li><li data-i18n="skill_surveys">Surveys</li><li data-i18n="skill_competitors">Competitor analysis</li></ul>
-              </div>
-            </details>
-            <details class="skill" name="portfolio-skills">
-              <summary class="skill__row"><span data-i18n="analysis">UX Analysis &amp; Design</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-              <div class="skill__details">
-                <p data-i18n="analysis_copy">I turn research findings into journey maps, user flows and priorities for the MVP.</p>
-                <ul><li data-i18n="skill_journey">Customer journey maps</li><li data-i18n="skill_flows">User flows</li><li data-i18n="skill_mvp">MVP prioritization</li></ul>
-              </div>
-            </details>
-            <details class="skill" name="portfolio-skills">
-              <summary class="skill__row"><span data-i18n="web">UI &amp; Web Design</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-              <div class="skill__details">
-                <p data-i18n="web_copy">I design responsive interfaces, define typography and build component systems.</p>
-                <ul><li data-i18n="skill_layout">Responsive interfaces</li><li data-i18n="skill_typography">Typography</li><li data-i18n="skill_system">Component systems</li></ul>
-              </div>
-            </details>
-            <details class="skill" name="portfolio-skills">
-              <summary class="skill__row"><span data-i18n="prototype">Prototyping &amp; Animation</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-              <div class="skill__details">
-                <p data-i18n="prototype_copy">I build clickable Figma prototypes that show interaction states and transitions.</p>
-                <ul><li data-i18n="skill_clickable">Clickable prototypes</li><li data-i18n="skill_states">Interactive states</li><li data-i18n="skill_transitions">Transitions</li></ul>
-              </div>
-            </details>
-            <details class="skill" name="portfolio-skills">
-              <summary class="skill__row"><span data-i18n="implementation">Web Implementation</span><span class="text-action" data-i18n="view_all">View all</span></summary>
-              <div class="skill__details">
-                <p data-i18n="implementation_copy">I build pages in Webflow and use HTML, CSS and basic JavaScript for layouts and interactions.</p>
-                <ul><li data-i18n="skill_webflow">Webflow</li><li data-i18n="skill_html">HTML and CSS</li><li data-i18n="skill_js">JavaScript basics</li></ul>
-              </div>
-            </details>
-          </div>
-        </section>
       </div>
     </main>
     <footer class="footer" id="contact">
       <div class="layout footer__inner">
-        <p class="footer__index" data-i18n="contact_index">04 / Contact</p>
+        <p class="footer__index" data-i18n="home_contact_index">03 / Contact</p>
         <div class="footer__cta"><h2 data-i18n="work_together">Let’s work together</h2><a class="pill pill--outline" href="mailto:dygas11@gmail.com"><span class="pill__body"><span data-i18n="contact_me">Contact me</span></span></a></div>
         <ul class="social" aria-label="Social links" data-i18n-label="social">
-  <li><a class="social__item" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" alt=""></a></li>
-  <li><a class="social__item" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img src="assets/icons/email.svg" alt=""></a></li>
-  <li><a class="social__item" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img src="assets/icons/telegram.svg" alt=""></a></li>
+  <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
+  <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
+  <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""></a></li>
 </ul>
         <nav class="footer__nav" id="navigation" aria-label="Portfolio navigation" data-i18n-label="nav">
           <a class="pill" href="#home"><span class="pill__body" data-i18n="home">Home</span></a>
@@ -214,7 +172,7 @@
     </footer>
   </div>
   <div class="morph-cursor" data-state="default" aria-hidden="true">
-    <span class="morph-cursor__shape"><span class="morph-cursor__label" lang="en">Explore ↗</span></span>
+    <span class="morph-cursor__shape"></span>
   </div>
 </body>
 </html>

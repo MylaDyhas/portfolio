@@ -39,7 +39,7 @@
   "alt_sencillo": "Sencillo-Konzept zur Psychologensuche auf einem Laptop",
   "alt_homi": "Website zur saisonalen Hauspflege auf einem Laptop",
   "alt_uber": "Mock-up des Uber-Designsystems auf einem Laptop",
-  "alt_altercode": "Modeassistent Altercode auf drei Smartphone-Bildschirmen",
+  "alt_altercode": "Modeassistent Altercode auf zwei Smartphones auf einem dunklen Podest",
   "alt_landing": "Sencillo-Promo-Landingpage auf einem Laptop",
   "alt_build": "Website für Bauleistungen auf einem Laptop",
   "curious": "Neugierig auf mehr?",
@@ -163,5 +163,15 @@
   "work_themes": "Menschenzentriertes Design • Design Thinking • Problemlösung",
   "about_work_heading": "Entdecke meine Arbeit",
   "about_work_copy": "und sieh, wie ich Designaufgaben angehe, Ideen erkunde und digitale Lösungen entwickle.",
-  "about_work_link": "Projekte ansehen"
+  "about_work_link": "Projekte ansehen",
+  "nav_about": "Über mich",
+  "hero_services": "Web- & Mobile-Interfaces · E-Commerce · Landingpages · KI-gestütztes Design",
+  "hero_disciplines": "UX Research · Visuelles Design · Datenanalyse · Webtechnologien",
+  "hero_location": "UX/UI- & Webdesignerin mit Sitz in Deutschland.",
+  "theme_label": "Farbschema",
+  "theme_light": "Helles Farbschema",
+  "theme_dark": "Dunkles Farbschema",
+  "home_projects_index": "01 / Ausgewählte Projekte",
+  "home_about_index": "02/ Über mich",
+  "home_contact_index": "03/ Kontakt"
 }
