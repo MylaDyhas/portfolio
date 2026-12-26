@@ -197,7 +197,7 @@
     for (const { group, texts } of revealGroups) {
       texts.forEach((text, index) => {
         text.classList.add('home-text-reveal', 'is-reveal-pending');
-        text.style.setProperty('--home-reveal-delay', `${index * 100}ms`);
+        text.style.setProperty('--home-reveal-delay', `${index * 140}ms`);
         if (!text.dataset.revealListener) {
           text.dataset.revealListener = 'true';
           text.addEventListener('animationend', event => {
