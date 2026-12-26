@@ -69,7 +69,7 @@
 .language__toggle img { transition: transform var(--panel-duration) var(--interaction-ease); }
 .language__toggle[aria-expanded="true"] img { transform: rotate(180deg); }
 .language__list {
-  z-index: 2; position: absolute; min-inline-size: max-content;
+  z-index: 2; position: absolute; min-inline-size: 100%;
   inset-block-start: calc(100% + var(--space-8)); inset-inline-end: 0;
   display: grid; gap: .25rem; padding: var(--space-8);
   color: var(--ink-soft); background: var(--footer); border: .0625rem solid var(--divider);
@@ -77,7 +77,7 @@
   transition: opacity var(--state-duration), transform var(--state-duration) var(--interaction-ease), visibility 0s var(--state-duration);
 }
 .language__list.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.language__list button { display: flex; justify-content: space-between; gap: 1rem; text-align: start; padding: .5rem .75rem; border-radius: .5rem; }
+.language__list button { display: flex; justify-content: center; text-align: center; white-space: nowrap; padding: .5rem .75rem; border-radius: .5rem; }
 
 .section-heading__meta { grid-template-columns: auto minmax(0, 1fr) min(60%, var(--marquee-width)); }
 .skills .section-heading__meta { grid-template-columns: auto minmax(0, 1fr) min(60%, var(--marquee-skills-width)); }

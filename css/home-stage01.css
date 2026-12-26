@@ -265,9 +265,20 @@
   .page-home .menu-link { width: 3.125rem; height: 3.125rem; }
   .page-home .menu-link::before { width: 2.5rem; height: 2.5rem; }
   .page-home .menu-link__lines { width: 2rem; }
-  .page-home .hero { padding-block-start: .5rem; }
+  /* Mobile Figma composition: centered intro near the top, flexible space before the name. */
+  .page-home .hero {
+    padding-block-start: .5rem;
+    padding-block-end: clamp(1.5rem, calc(34svh - 9.5rem), 10rem);
+    justify-content: flex-start;
+  }
   .page-home .hero__availability { min-inline-size: min(13.6875rem,100%); }
-  .page-home .hero__copy { width: min(88%, 31.8125rem); align-self: flex-end; padding: 0; }
+  .page-home .hero__copy {
+    width: min(100%, 31.8125rem); align-self: center; padding: 0;
+    margin-block-start: clamp(1.5rem, 4.5svh, 2.5rem);
+  }
+  .page-home .hero__description { text-align: center; }
+  .page-home .hero__social { align-self: center; }
+  .page-home .hero__identity { margin-block-start: auto; }
   .page-home .hero__eyebrow { text-transform: uppercase; }
   .page-home .main-menu { position: fixed; top: 4.4375rem; width: 100%; height: calc(100dvh - 4.4375rem); max-height: none; font-size: 2rem; padding-block-start: 3.75rem; }
   .page-home .main-menu a { padding: 0 2.625rem; line-height: 6rem; }
