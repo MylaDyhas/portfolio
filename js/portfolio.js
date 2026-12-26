@@ -6,7 +6,7 @@ const languageButton = language.querySelector('.language__toggle');
 const languageList = document.getElementById('language-list');
 const languageChoices = [...languageList.querySelectorAll('[data-lang]')];
 const selectedLanguage = language.querySelector('.language__current');
-const ids = { en: 'EN', de: 'DE', uk: 'UA', ru: 'RU' };
+const ids = { en: 'EN', de: 'DE', uk: 'UA', ru: 'RU', es: 'ES' };
 const cardGrid = document.querySelector('.projects__grid');
 const cards = [...(cardGrid?.querySelectorAll('[data-tags]') ?? [])];
 const tags = [...(cardGrid?.querySelectorAll('button[data-tag]') ?? [])];
@@ -113,7 +113,7 @@ language.addEventListener('focusout', event => {
 // Desktop pointer dismissal: the trigger and its panel are one interactive region.
 // A brief grace period bridges the gap and the slide animation; touch and keyboard stay click-driven.
 if (document.body.classList.contains('page-home')) {
-  const desktopPointer = window.matchMedia('(min-width: 1025px) and (hover: hover) and (pointer: fine)');
+  const desktopPointer = window.matchMedia('(min-width: 64.0625rem) and (hover: hover) and (pointer: fine)');
   function dismissOnPointerExit(button, panel, close) {
     let timer = null;
     const cancel = () => { if (timer !== null) window.clearTimeout(timer); timer = null; };
@@ -245,7 +245,7 @@ async function setLocale(code, persist = true) {
   const revision = ++localeRevision;
   try {
     if (!localeCache.has(code)) {
-      const response = await fetch('assets/locales/' + code + '.json');
+      const response = await fetch('assets/locales/' + code + '.json?v=20261226-0728');
       if (!response.ok) throw new Error('Language file could not be loaded: ' + code);
       localeCache.set(code, await response.json());
     }

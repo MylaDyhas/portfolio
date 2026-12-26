@@ -16,7 +16,7 @@
 
   const button = document.querySelector('.burger-menu');
   const menu = document.getElementById('main-menu');
-  const mobile = matchMedia('(max-width: 725px)');
+  const mobile = matchMedia('(max-width: 45.3125rem)');
   const main = document.querySelector('main');
   const footer = document.querySelector('footer');
   const isMobileMenu = () => mobile.matches && button.getAttribute('aria-expanded') === 'true';
@@ -72,7 +72,7 @@
   const fitTitle = document.querySelector('.hero__title');
   const fitName = fitTitle.querySelector('.hero__name');
   const fitGrid = document.querySelector('.projects__grid');
-  const desktopTags = matchMedia('(min-width: 1025px)');
+  const desktopTags = matchMedia('(min-width: 64.0625rem)');
   let fitFrame = 0;
   function fitLayoutText() {
     fitFrame = 0;
@@ -86,6 +86,29 @@
       if (next > 0) fitTitle.style.setProperty('--home-fitted-name-size', `${next}rem`);
     }
     document.body.style.removeProperty('--home-desktop-tag-fit');
+    const uber = fitGrid?.querySelector('[data-tags="system research"] .project-card__caption');
+    if (uber) {
+      uber.classList.remove('is-uber-stacked');
+      uber.style.removeProperty('--home-uber-tag-fit');
+      if (mobile.matches) {
+        const list = uber.querySelector('.project-card__tags');
+        const tags = [...list.querySelectorAll('.project-card__tag')];
+        const size = () => {
+          const font = parseFloat(getComputedStyle(tags[0]).fontSize);
+          const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+          let fixed = (tags.length - 1) * gap + 1, text = 0;
+          for (const tag of tags) {
+            const style = getComputedStyle(tag);
+            const padding = ['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth'].reduce((sum, key) => sum + (parseFloat(style[key]) || 0), 0);
+            fixed += padding; text += Math.max(0, tag.getBoundingClientRect().width - padding);
+          }
+          return text > 0 ? Math.min(font, font * Math.max(0, list.clientWidth - fixed) / text) / rem : font / rem;
+        };
+        let fitted = size();
+        if (fitted < .75) { uber.classList.add('is-uber-stacked'); fitted = size(); }
+        if (fitted > 0) uber.style.setProperty('--home-uber-tag-fit', `${Math.floor(fitted * 10000) / 10000}rem`);
+      }
+    }
     if (!desktopTags.matches || !fitGrid) return;
     let targetSize = Infinity;
     for (const list of fitGrid.querySelectorAll('.project-card__tags')) {
@@ -127,7 +150,7 @@
   let motionOptIn = false;
   try { motionOptIn = localStorage.getItem('portfolio-motion') === 'on'; } catch {}
   const motionControls = [...document.querySelectorAll('.marquee__control')];
-  const motionLabels = { en: ['Enable animations', 'Disable animations'], de: ['Animationen aktivieren', 'Animationen deaktivieren'], ru: ['Включить анимацию', 'Отключить анимацию'], uk: ['Увімкнути анімацію', 'Вимкнути анімацію'] };
+  const motionLabels = { en: ['Enable animations', 'Disable animations'], de: ['Animationen aktivieren', 'Animationen deaktivieren'], ru: ['Включить анимацию', 'Отключить анимацию'], uk: ['Увімкнути анімацію', 'Вимкнути анімацію'], es: ['Activar animaciones', 'Desactivar animaciones'] };
   function syncMotionControls() {
     if (motionOptIn) root.dataset.homeMotion = 'on'; else delete root.dataset.homeMotion;
     if (!revealMotion.matches) {

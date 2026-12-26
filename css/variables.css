@@ -12,7 +12,7 @@
   --button-border: #39393d4d;
   --underline-start: #fafafa;
   --underline-end: #363302;
-  --card-shadow: 0 4px 12px #00000014;
+  --card-shadow: 0 .25rem .75rem #00000014;
   --font-display: "DM Sans", sans-serif;
   --font-body: "EB Garamond", Georgia, serif;
   --frame-max: 120rem; /* 1920px */

@@ -28,8 +28,8 @@ body {
 
 .pill {
   display: inline-flex;
-  border: 2px solid var(--button);
-  padding: 4px;
+  border: .125rem solid var(--button);
+  padding: .25rem;
   border-radius: var(--radius-pill);
   color: var(--ink-soft);
   text-decoration: none;
@@ -78,7 +78,7 @@ body {
   display: grid;
   place-items: center;
   isolation: isolate;
-  border: 1px solid var(--button-border);
+  border: .0625rem solid var(--button-border);
   border-radius: 50%;
   background: transparent;
 }
@@ -131,8 +131,8 @@ body {
 .text-action::after {
   content: "";
   width: 100%;
-  height: 2px;
-  margin-block-start: -2px;
+  height: .125rem;
+  margin-block-start: -.125rem;
   background: linear-gradient(90deg, var(--underline-start), var(--underline-end));
   border-radius: .5rem;
   transform: scaleX(0);
@@ -222,13 +222,13 @@ a.text-action {
   align-items: center;
   gap: var(--space-12);
   min-block-size: 5.5625rem;
-  border-block-start: 1px dashed var(--caption);
+  border-block-start: .0625rem dashed var(--caption);
   padding-block-start: var(--space-16);
 }
 
 .section-heading__meta::before {
   content: "";
-  block-size: 1px;
+  block-size: .0625rem;
   background: var(--ink-muted);
   grid-column: 2;
   grid-row: 1;
@@ -338,7 +338,7 @@ a.text-action {
 }
 
 .project-card__tag {
-  border: 1px solid var(--caption);
+  border: .0625rem solid var(--caption);
   border-radius: var(--radius-pill);
   padding: .1875rem var(--space-16);
   color: var(--caption);
@@ -410,7 +410,7 @@ a.text-action {
 }
 
 .skill {
-  border-block-end: 1px dashed var(--divider);
+  border-block-end: .0625rem dashed var(--divider);
 }
 
 summary.skill__row {
@@ -426,7 +426,7 @@ summary.skill__row {
 }
 
 summary.skill__row:focus-visible {
-  outline-offset: -3px;
+  outline-offset: -.1875rem;
 }
 
 summary.skill__row::-webkit-details-marker {
@@ -465,7 +465,7 @@ summary.skill__row::-webkit-details-marker {
 .footer__index {
   width: min(100%, 74.5625rem);
   padding-block: var(--space-16);
-  border-block-start: 1px dashed var(--ink-muted);
+  border-block-start: .0625rem dashed var(--ink-muted);
   color: var(--ink-muted);
   font-size: var(--fs-caption);
   text-transform: uppercase;
@@ -481,7 +481,7 @@ summary.skill__row::-webkit-details-marker {
   grid-column: 2;
   grid-row: 1;
   content: "";
-  block-size: 1px;
+  block-size: .0625rem;
   background: var(--ink-muted);
 }
 

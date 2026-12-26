@@ -22,7 +22,7 @@
 }
 [hidden] { display: none !important; }
 .visually-hidden {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  position: absolute; width: .0625rem; height: .0625rem; padding: 0; margin: -.0625rem;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 .site { position: relative; overflow-x: clip; }
@@ -40,11 +40,11 @@
 }
 :where(button.pill, .project-card__tag, .language__list button, .main-menu a):active { opacity: .72; }
 .project-card__tag[aria-pressed="true"], .language__list button[aria-pressed="true"] { color: var(--surface); background: var(--ink-soft); }
-.project-card__tag:focus-visible { outline-offset: 3px; }
+.project-card__tag:focus-visible { outline-offset: .1875rem; }
 
 /* One overlay, one two-line icon; the hero never moves. */
 .menu-link__lines { display: grid; align-items: center; position: relative; inline-size: 2.125rem; block-size: .875rem; }
-.menu-link__lines span { position: absolute; inset-inline: 0; block-size: 2px; border-radius: 2px; background: var(--ink-soft); transition: transform var(--panel-duration) var(--interaction-ease); }
+.menu-link__lines span { position: absolute; inset-inline: 0; block-size: .125rem; border-radius: .125rem; background: var(--ink-soft); transition: transform var(--panel-duration) var(--interaction-ease); }
 .menu-link__lines span:first-child { transform: translateY(-.33rem); }
 .menu-link__lines span:last-child { transform: translateY(.33rem); }
 .menu-link[aria-expanded="true"] .menu-link__lines span:first-child { transform: rotate(45deg); }
@@ -60,7 +60,7 @@
 }
 .main-menu.is-open { transform: translateX(0); visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .main-menu a { text-transform: uppercase; text-decoration: none; padding: var(--menu-row-space) var(--menu-inset); }
-.main-menu a:focus-visible { outline-offset: -5px; }
+.main-menu a:focus-visible { outline-offset: -.3125rem; }
 .main-menu a[aria-current="location"] { text-decoration: underline; text-decoration-thickness: .015em; text-underline-offset: .15em; }
 
 /* Language menu: closed state is the original EN pill. */
@@ -72,8 +72,8 @@
   z-index: 2; position: absolute; min-inline-size: max-content;
   inset-block-start: calc(100% + var(--space-8)); inset-inline-end: 0;
   display: grid; gap: .25rem; padding: var(--space-8);
-  color: var(--ink-soft); background: var(--footer); border: 1px solid var(--divider);
-  border-radius: var(--radius-panel); opacity: 0; transform: translateY(-8px); visibility: hidden;
+  color: var(--ink-soft); background: var(--footer); border: .0625rem solid var(--divider);
+  border-radius: var(--radius-panel); opacity: 0; transform: translateY(-.5rem); visibility: hidden;
   transition: opacity var(--state-duration), transform var(--state-duration) var(--interaction-ease), visibility 0s var(--state-duration);
 }
 .language__list.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
@@ -100,7 +100,7 @@
 .project-card.is-exiting, .project-card.is-entering { opacity: 0; }
 .project-card__link::after { position: absolute; inset: 0; content: ""; z-index: 1; }
 .project-card__link:focus-visible { outline: none; }
-.project-card__link:focus-visible::after { outline: 2px solid currentColor; outline-offset: -3px; }
+.project-card__link:focus-visible::after { outline: .125rem solid currentColor; outline-offset: -.1875rem; }
 .project-card__tag { position: relative; z-index: 2; }
 .project-card__media { display: grid; grid-area: 1 / 1; position: relative; min-block-size: 0; transition: transform var(--state-duration) var(--interaction-ease); }
 .project-card--zoom .project-card__media { transition-duration: 420ms; }
@@ -119,7 +119,7 @@
 /* The soft edge effect is local to the moving strip. */
 .marquee__viewport::before, .marquee__viewport::after {
   content: ""; position: absolute; inset-block: 0; inline-size: var(--marquee-fade);
-  z-index: 1; pointer-events: none; backdrop-filter: blur(2px);
+  z-index: 1; pointer-events: none; backdrop-filter: blur(.125rem);
 }
 .marquee__viewport::before { inset-inline-start: 0; mask-image: linear-gradient(90deg, #000, transparent); }
 .marquee__viewport::after { inset-inline-end: 0; mask-image: linear-gradient(270deg, #000, transparent); }

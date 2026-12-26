@@ -22,7 +22,7 @@ From this folder, run `python3 -m http.server 8765 --bind 127.0.0.1`, then open 
 
 ## Current limits
 
-EN is the default language; DE, UA (`uk`) and RU are available. The saved preference is local to the browser. Serve the project over HTTP so the four dictionaries in `assets/locales/` can load. [Read the translation review](Portfolio-Translations.md).
+EN is the default language; DE, UA (`uk`), RU and ES are available. The saved preference is local to the browser. Serve the project over HTTP so the five dictionaries in `assets/locales/` can load. [Read the translation review](Portfolio-Translations.md).
 
 ## Interactive components
 
@@ -30,7 +30,7 @@ EN is the default language; DE, UA (`uk`) and RU are available. The saved prefer
 - Both Home frames describe one page. Closed dimensions are unchanged. The open panel from Figma measures 503 × 822 at Y=84 on the 1440 base, with `#FAFAFA` fill, `#1C1C1F` text, 42 px side inset and EB Garamond Medium, 72/96 px. The panel and icon move together for 300 ms. Escape and a menu selection close it.
 - Projects/About lanes are 626 × 72 px, Skills is 645 × 72 px at the base size. Only the text moves (30 s linear; faded edges). Hover, focus or clicking pauses; reduced-motion mode shows stationary text.
 - The language dropdown, 3.5% project image hover, 1.5% pressed contraction and tag color inversion are proposed states using the existing palette. Filter grid transitions use 180 ms. No Show all element was added.
-- More about me links to the About page. Uber has no confirmed destination. All five skill rows use native details/summary. Skills has the approved portfolio-specific introduction and five distinct descriptions, each translated into all four languages. The native accordion opens at most one panel at a time; rows and expanded content share a 16 px horizontal inset. No publishing or tablet/mobile layouts.
+- More about me links to the About page. Uber has no confirmed destination. All five skill rows use native details/summary. Skills has the approved portfolio-specific introduction and five distinct descriptions, each translated into all five languages. The native accordion opens at most one panel at a time; rows and expanded content share a 16 px horizontal inset. No publishing or tablet/mobile layouts.
 
 ## Desktop verification
 
@@ -43,7 +43,11 @@ Chromium passed all 24 viewport/language combinations (1024, 1280, 1440, 1600, 1
 ## About page
 
 - [Figma: confirmed About, 1440 × 5911](https://www.figma.com/design/x2yoYZ5HhFOyXCisE4a6N3/Home?node-id=14-780), with the white-shirt portrait. The six accordion answers are shown expanded in Figma; the website starts them closed. The menu starts closed on the site.
-- Open `/about.html` or use **More about me** on Home. All four locales stay selected when navigating.
+- Open `/about.html` or use **More about me** on Home. All five locales stay selected when navigating.
 - Home remains the source for the shared header, navigation, availability pill, social links, footer and cursor markup. After changing one of those shared pieces in `index.html`, run `python3 scripts/sync_about_shell.py`. Use `--check` to check for drift. The checked-in HTML is directly served without a build and works without JavaScript for page navigation.
 - `css/about.css` holds About-only layout and responsive styles. Both pages use the same controls, menu easing, accordion, cursor and navigation; no dependencies were added. When reduced motion is enabled, view reveals, cross-page transitions and the custom cursor are disabled.
 - The Figma source is desktop-only. Tablet and phone reflow the same content without adding components. Employer and university names follow the supplied source; the combined Tsarsky Spa / “Dygas” label in the 2003–2009 entry is kept as shown, not interpreted as a verified employer relationship.
+
+### Responsive units
+
+Use `rem` for fixed CSS lengths and breakpoints (base 16px), unitless line heights, and percentages/viewport units for fluid layouts. Keep font-relative `em` for optical letter spacing, underline positioning and list indentation; canvas and pointer coordinates are measured in CSS pixels.
