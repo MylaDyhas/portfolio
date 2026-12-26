@@ -49,7 +49,8 @@
 
   // Fit the real rendered text (including locale and font changes) to the shared layout width.
   // Sizes are stored in rem; measured pixel values only determine the ratio.
-  if (document.body.classList.contains('page-home')) {
+  if (document.body.matches('.page-home, .page-projects')) {
+  const fitHomeName = document.body.classList.contains('page-home');
   const fitTitle = document.querySelector('.hero__title');
   const fitName = fitTitle.querySelector('.hero__name');
   const fitGrid = document.querySelector('.projects__grid');
@@ -59,7 +60,7 @@
     fitFrame = 0;
     const rem = parseFloat(getComputedStyle(root).fontSize) || 16;
     const available = fitTitle.clientWidth - 1;
-    for (let pass = 0; pass < 3 && available > 0; pass++) {
+    for (let pass = 0; fitHomeName && pass < 3 && available > 0; pass++) {
       const measured = fitName.getBoundingClientRect().width;
       if (!measured || Math.abs(available - measured) < .6) break;
       const fontSize = parseFloat(getComputedStyle(fitTitle).fontSize);
@@ -133,28 +134,20 @@
   const revealMotion = matchMedia('(prefers-reduced-motion: no-preference)');
   let motionOptIn = false;
   try { motionOptIn = localStorage.getItem('portfolio-motion') === 'on'; } catch {}
+  // Only editorial text in the hero and bio may reveal. Keep section headers,
+  // dividers, media, navigation, social links and footer fixed in place.
+  // The explicitly selected About cards have their own whole-card reveal below.
   const revealGroups = [
-    ['.hero__copy', '.hero__description, .hero__social'],
+    ['.hero__copy', '.hero__description'],
     ['.hero__identity', '.hero__eyebrow, .hero__title'],
-    ['.projects .section-heading', '.section-heading__index, .section-heading__title'],
-    ['.projects-note', '.projects-note__title, p'],
-    ['.about .section-heading', '.section-heading__index, .section-heading__title'],
     ['.about__copy', 'p'],
+    ['.projects-hero__body', '.hero__title, .projects-hero__lead'],
     ['.about-hero__intro', '.hero__title'],
-    ['.about-hero__portrait', 'img'],
-    ['.about-hero__bio', 'p, .social'],
-    ['.about-page .section-heading', '.section-heading__index, .section-heading__title'],
-    ['.about-strengths > li', '.about-strengths__number, h3, p'],
-    ['.about-experience__row', 'h3, .about-experience__meta, .about-experience__copy'],
-    ['.about-tools > li', 'img, div'],
-    ['.about-methods__card', 'h3, .about-methods__detail'],
-    ['.about-work', '.about-work__avatar, .about-work__heading, p[data-i18n="about_work_copy"], .text-action']
+    ['.about-hero__bio', 'p'],
+    ['.about-work', '.about-work__heading, p[data-i18n="about_work_copy"]']
   ].flatMap(([groupSelector, textSelector]) => {
     return [...document.querySelectorAll(groupSelector)].map(group => ({group, texts: [...group.querySelectorAll(textSelector)]}));
   });
-  for (const card of document.querySelectorAll('.projects__grid .project-card')) {
-    revealGroups.push({ group: card, texts: [...card.querySelectorAll('.project-card__visual, .project-card__caption')] });
-  }
   let revealObserver;
   function syncTextReveal() {
     revealObserver?.disconnect();
@@ -201,6 +194,51 @@
   }
   revealMotion.addEventListener('change', syncTextReveal);
   syncTextReveal();
+
+  // Reveal the selected About and Projects cards, including their full contents.
+  // Observe their resting layout bounds; pause observation while the card moves.
+  const portfolioCards = [...document.querySelectorAll(
+    '.about-strengths > li, .about-experience__row, .about-tools > li, .about-methods__card, .page-projects .projects__grid > .project-card'
+  )];
+  let portfolioCardObserver;
+  function syncPortfolioCardReveal() {
+    portfolioCardObserver?.disconnect();
+    for (const card of portfolioCards) {
+      card.classList.remove('portfolio-card-reveal', 'is-card-pending', 'is-card-revealing');
+    }
+    if ((!revealMotion.matches && !motionOptIn) || !('IntersectionObserver' in window)) return;
+    portfolioCardObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const card = entry.target;
+        if (entry.isIntersecting && card.classList.contains('is-card-pending')) {
+          portfolioCardObserver.unobserve(card);
+          card.classList.remove('is-card-pending');
+          card.classList.add('is-card-revealing');
+        } else if (!entry.isIntersecting) {
+          card.classList.add('is-card-pending');
+        }
+      }
+    }, { threshold: 0, rootMargin: '0px 0px -3% 0px' });
+    for (const card of portfolioCards) {
+      card.classList.add('portfolio-card-reveal', 'is-card-pending');
+      portfolioCardObserver.observe(card);
+    }
+  }
+  for (const card of portfolioCards) {
+    const finishReveal = event => {
+      if (event.target !== card || event.animationName !== 'home-text-reveal-in') return;
+      card.classList.remove('is-card-revealing');
+      if (card.classList.contains('portfolio-card-reveal')) portfolioCardObserver?.observe(card);
+    };
+    card.addEventListener('animationend', finishReveal);
+    card.addEventListener('animationcancel', finishReveal);
+    card.addEventListener('focusin', () => {
+      card.classList.remove('is-card-pending', 'is-card-revealing');
+      if (card.classList.contains('portfolio-card-reveal')) portfolioCardObserver?.observe(card);
+    });
+  }
+  revealMotion.addEventListener('change', syncPortfolioCardReveal);
+  syncPortfolioCardReveal();
 
   // Independent, local text distortion: the real h1 remains accessible and unchanged at rest.
   const title = document.querySelector('.hero__title');

@@ -145,8 +145,8 @@
 }
 .page-portfolio .hero {
   width: var(--home-content);
-  padding-block-start: var(--home-hero-top);
-  padding-block-end: var(--home-hero-after);
+  padding-block-start: min(var(--home-hero-top), 7svh);
+  padding-block-end: min(var(--home-hero-after), clamp(1.5rem, 8svh, 7.5rem));
   /* Fill the visible viewport, but let long translations and short screens grow naturally. */
   min-block-size: calc(100vh - var(--home-header-height));
   min-block-size: calc(100svh - var(--home-header-height));
@@ -268,7 +268,7 @@
   /* Mobile Figma composition: centered intro near the top, flexible space before the name. */
   .page-portfolio .hero {
     padding-block-start: .5rem;
-    padding-block-end: clamp(1.5rem, calc(34svh - 9.5rem), 10rem);
+    padding-block-end: clamp(1.5rem, 5svh, 3.75rem);
     justify-content: flex-start;
   }
   .page-portfolio .hero__availability { min-inline-size: min(13.6875rem,100%); }
@@ -627,4 +627,15 @@
   .page-portfolio .project-card__caption.is-mobile-tags-stacked { grid-template-columns: 1fr; }
   .page-portfolio .project-card__caption.is-mobile-tags-stacked .project-card__tags { justify-content: flex-start; }
   .page-portfolio .project-card__caption.is-mobile-tags-wrap .project-card__tags { flex-wrap: wrap; }
+}
+
+/* Whole-card scroll reveal; the grid, gaps and section headings never move. */
+.page-portfolio .portfolio-card-reveal { --home-reveal-distance: clamp(1.5rem, 3.2vw, 3rem); }
+.page-portfolio .portfolio-card-reveal.is-card-pending { opacity: 0; }
+.page-portfolio .portfolio-card-reveal.is-card-revealing:not(.is-exiting):not(.is-entering) {
+  animation: home-text-reveal-in 880ms cubic-bezier(.22,.75,.22,1) var(--portfolio-card-delay, 0ms) backwards;
+}
+@media (min-width: 45.375rem) {
+  .page-about :is(.about-strengths, .about-tools) > li:nth-child(even),
+  .page-projects .projects__grid > .project-card:nth-child(even) { --portfolio-card-delay: 110ms; }
 }
