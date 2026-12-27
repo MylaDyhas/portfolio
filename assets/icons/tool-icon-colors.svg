@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Theme-specific colors applied to the original icon alpha and tonal values. -->
+  <filter id="design-dark" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#f2a262" result="tint"/>
+    <feComposite in="tint" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="design-light" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#b64d16" result="tint"/>
+    <feComposite in="tint" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="research-dark" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.3294 0.3317 0.3340 0.3363 0.3386 0.3409 0.3432 0.3455 0.3478 0.3501 0.3524 0.3547 0.3570 0.3593 0.3616 0.3640 0.3663 0.3686 0.3709 0.3732 0.3755 0.3778 0.3801 0.3824 0.3889 0.4183 0.4477 0.4770 0.5064 0.5358 0.5652 0.5686 0.5686"/>
+      <feFuncG type="table" tableValues="0.5373 0.5405 0.5438 0.5471 0.5504 0.5537 0.5570 0.5603 0.5636 0.5669 0.5701 0.5734 0.5767 0.5800 0.5833 0.5866 0.5899 0.5932 0.5965 0.5998 0.6030 0.6063 0.6096 0.6129 0.6205 0.6511 0.6817 0.7124 0.7430 0.7736 0.8042 0.8078 0.8078"/>
+      <feFuncB type="table" tableValues="0.7137 0.7169 0.7200 0.7231 0.7262 0.7294 0.7325 0.7356 0.7387 0.7419 0.7450 0.7481 0.7512 0.7544 0.7575 0.7606 0.7637 0.7669 0.7700 0.7731 0.7762 0.7794 0.7825 0.7856 0.7935 0.8273 0.8610 0.8948 0.9285 0.9623 0.9960 1.0000 1.0000"/>
+      <feFuncA type="identity"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="research-light" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3373 0.3316 0.2953 0.2591 0.2228 0.1866 0.1503 0.1141 0.1098 0.1098"/>
+      <feFuncG type="table" tableValues="0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4941 0.4898 0.4623 0.4348 0.4073 0.3798 0.3523 0.3248 0.3216 0.3216"/>
+      <feFuncB type="table" tableValues="0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6196 0.6164 0.5957 0.5751 0.5545 0.5339 0.5132 0.4926 0.4902 0.4902"/>
+      <feFuncA type="identity"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="ai-dark" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#65c9be" result="tint"/>
+    <feComposite in="tint" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="ai-light" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#127b72" result="tint"/>
+    <feComposite in="tint" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="workflow-dark" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.7255 0.7291 0.7327 0.7363 0.7399 0.7435 0.7472 0.7508 0.7544 0.7580 0.7616 0.7652 0.7688 0.7724 0.7760 0.7797 0.7833 0.7869 0.7905 0.7941 0.7977 0.8013 0.8049 0.8085 0.8122 0.8158 0.8194 0.8230 0.8266 0.8625 0.9083 0.9339 0.9569"/>
+      <feFuncG type="table" tableValues="0.1216 0.1227 0.1238 0.1249 0.1260 0.1271 0.1282 0.1293 0.1305 0.1316 0.1327 0.1338 0.1349 0.1360 0.1371 0.1382 0.1393 0.1405 0.1416 0.1427 0.1438 0.1449 0.1460 0.1471 0.1482 0.1493 0.1505 0.1516 0.1527 0.1498 0.1456 0.2260 0.3176"/>
+      <feFuncB type="table" tableValues="0.2824 0.2835 0.2846 0.2857 0.2868 0.2879 0.2890 0.2901 0.2912 0.2924 0.2935 0.2946 0.2957 0.2968 0.2979 0.2990 0.3001 0.3012 0.3024 0.3035 0.3046 0.3057 0.3068 0.3079 0.3090 0.3101 0.3112 0.3124 0.3135 0.3137 0.3137 0.3762 0.4471"/>
+      <feFuncA type="identity"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="workflow-light" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.6078 0.6103 0.6128 0.6153 0.6178 0.6203 0.6228 0.6253 0.6278 0.6303 0.6328 0.6353 0.6378 0.6403 0.6428 0.6453 0.6478 0.6503 0.6528 0.6553 0.6578 0.6603 0.6628 0.6653 0.6678 0.6703 0.6728 0.6753 0.6778 0.7199 0.7740 0.8061 0.8353"/>
+      <feFuncG type="table" tableValues="0.1137 0.1143 0.1148 0.1154 0.1159 0.1165 0.1171 0.1176 0.1182 0.1187 0.1193 0.1198 0.1204 0.1209 0.1215 0.1221 0.1226 0.1232 0.1237 0.1243 0.1248 0.1254 0.1259 0.1265 0.1271 0.1276 0.1282 0.1287 0.1293 0.1246 0.1184 0.1250 0.1333"/>
+      <feFuncB type="table" tableValues="0.2392 0.2402 0.2412 0.2421 0.2431 0.2441 0.2450 0.2460 0.2470 0.2480 0.2489 0.2499 0.2509 0.2519 0.2528 0.2538 0.2548 0.2557 0.2567 0.2577 0.2587 0.2596 0.2606 0.2616 0.2625 0.2635 0.2645 0.2655 0.2664 0.2730 0.2814 0.2897 0.2980"/>
+      <feFuncA type="identity"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="code-dark" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#83cf83" result="tint"/>
+    <feComposite in="tint" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="code-light" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#327b45" result="tint"/>
+    <feComposite in="tint" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="nocode-dark" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.4706 0.4721 0.4736 0.4751 0.4766 0.4782 0.4797 0.4812 0.4827 0.4842 0.4857 0.4873 0.4888 0.4903 0.4918 0.4933 0.4948 0.4963 0.4979 0.4994 0.5009 0.5240 0.5990 0.6537 0.6795 0.7052 0.7309 0.7602 0.8102 0.8602 0.8784 0.8784 0.8784"/>
+      <feFuncG type="table" tableValues="0.3176 0.3186 0.3195 0.3205 0.3214 0.3224 0.3233 0.3243 0.3252 0.3262 0.3271 0.3281 0.3290 0.3300 0.3309 0.3319 0.3328 0.3337 0.3347 0.3356 0.3366 0.3587 0.4316 0.4896 0.5264 0.5632 0.5999 0.6418 0.7137 0.7856 0.8118 0.8118 0.8118"/>
+      <feFuncB type="table" tableValues="0.7294 0.7315 0.7336 0.7357 0.7377 0.7398 0.7419 0.7440 0.7461 0.7482 0.7502 0.7523 0.7544 0.7565 0.7586 0.7607 0.7627 0.7648 0.7669 0.7690 0.7711 0.7952 0.8723 0.9226 0.9345 0.9465 0.9584 0.9704 0.9829 0.9954 1.0000 1.0000 1.0000"/>
+      <feFuncA type="identity"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="nocode-light" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5333 0.5192 0.4713 0.4314 0.4029 0.3744 0.3459 0.3139 0.2607 0.2076 0.1882 0.1882 0.1882"/>
+      <feFuncG type="table" tableValues="0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4471 0.4232 0.3419 0.2858 0.2656 0.2454 0.2251 0.2031 0.1703 0.1375 0.1255 0.1255 0.1255"/>
+      <feFuncB type="table" tableValues="0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7137 0.7045 0.6733 0.6409 0.6069 0.5729 0.5389 0.5012 0.4418 0.3824 0.3608 0.3608 0.3608"/>
+      <feFuncA type="identity"/>
+    </feComponentTransfer>
+  </filter>
+</svg>

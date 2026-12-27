@@ -128,3 +128,21 @@
   --tool-icon-tone: url("../assets/icons/tool-icon-palette.svg#light");
   --tool-nocode-tone: url("../assets/icons/tool-icon-palette.svg#light-nocode");
 }
+
+/* Tools accent palette: category-specific, accessible in each color theme. */
+:root {
+  --tool-design-accent: url("../assets/icons/tool-icon-colors.svg#design-dark");
+  --tool-research-accent: url("../assets/icons/tool-icon-colors.svg#research-dark");
+  --tool-ai-accent: url("../assets/icons/tool-icon-colors.svg#ai-dark");
+  --tool-workflow-accent: url("../assets/icons/tool-icon-colors.svg#workflow-dark");
+  --tool-code-accent: url("../assets/icons/tool-icon-colors.svg#code-dark");
+  --tool-nocode-accent: url("../assets/icons/tool-icon-colors.svg#nocode-dark");
+}
+:root[data-theme="light"] {
+  --tool-design-accent: url("../assets/icons/tool-icon-colors.svg#design-light");
+  --tool-research-accent: url("../assets/icons/tool-icon-colors.svg#research-light");
+  --tool-ai-accent: url("../assets/icons/tool-icon-colors.svg#ai-light");
+  --tool-workflow-accent: url("../assets/icons/tool-icon-colors.svg#workflow-light");
+  --tool-code-accent: url("../assets/icons/tool-icon-colors.svg#code-light");
+  --tool-nocode-accent: url("../assets/icons/tool-icon-colors.svg#nocode-light");
+}
