@@ -475,6 +475,7 @@
   --ink: #fbfaf8;
   --ink-soft: #f5f3ef;
   --ink-muted: #e0e0e0;
+  --caption: #b3b3b3;
   --divider: #677163;
   --home-pill: #0e0e0f;
   --home-border: #0e0e0f;
@@ -503,7 +504,7 @@
 .page-portfolio .footer__nav .pill:is(:active,:focus-visible) { color: var(--surface); border-color: var(--ink-soft); opacity: 1; }
 .page-portfolio .footer__nav .pill:is(:active,:focus-visible) .pill__body::before { transform: scaleY(1); }
 .page-portfolio .footer__nav .pill:active { transform: scale(.98); }
-.page-portfolio .footer__credit { padding-block: 1rem; font-size: 1.5rem; line-height: 1.9375rem; min-height: 3.9375rem; }
+.page-portfolio .footer__credit { padding-block: 1rem; font: 400 .75rem/1.4 var(--font-body); color: var(--caption); min-height: 3.9375rem; }
 .page-portfolio:lang(en) .footer__credit p:first-child, .page-portfolio:lang(en) .projects-note>p { text-transform: capitalize; }
 .page-portfolio .footer__cta .pill {
   position: relative; isolation: isolate; overflow: hidden;
@@ -561,7 +562,7 @@
   .page-portfolio .footer__nav { padding: .5rem 0; min-height: 4.25rem; }
   .page-portfolio .footer__nav .pill { padding: .25rem; min-height: 3.25rem; }
   .page-portfolio .footer__nav .pill__body { height: 2.5rem; padding: 0 .75rem; font-size: 1rem; }
-  .page-portfolio .footer__credit { flex-direction: column; gap: 0; font-size: .75rem; line-height: 1rem; padding-block: .5rem; min-height: 3rem; }
+  .page-portfolio .footer__credit { flex-direction: column; gap: 0; font-size: .75rem; line-height: 1.4; padding-block: .5rem; min-height: 3rem; }
 }
 @media (max-width: 22.8125rem) {
   .page-portfolio .project-card__caption { padding-inline-start: 0; }
@@ -636,4 +637,20 @@
 @media (min-width: 45.375rem) {
   .page-about :is(.about-strengths, .about-tools) > li:nth-child(even),
   .page-projects .projects__grid > .project-card:nth-child(even) { --portfolio-card-delay: 110ms; }
+}
+
+/* Original D glyph exported from PORTPHOLIO header (54×36 design bounds).
+   Its alpha is used as a mask so both existing themes retain the same shape. */
+.page-portfolio .header__logo .header__brand-mark {
+  display: inline-block; flex: none; inline-size: 3.375rem; block-size: 2.25rem;
+  background-color: var(--ink-soft);
+  -webkit-mask: url("../assets/icons/logo-mark.png") center / contain no-repeat;
+  mask: url("../assets/icons/logo-mark.png") center / contain no-repeat;
+}
+@media (min-width: 64rem) {
+  .page-portfolio .header__logo { width: 7.875rem; }
+  .page-portfolio .header__logo .pill__body { width: 7.125rem; justify-content: center; }
+}
+@media (max-width: 45.3125rem) {
+  .page-portfolio .header__logo .header__brand-mark { inline-size: 2.625rem; block-size: 1.75rem; }
 }

@@ -39,3 +39,29 @@
   --transition: 150ms ease-out;
 }
 
+
+/* Figma Portpholio, 27 Dec: existing shared primitives kept unchanged.
+   Case-specific aliases retain semantic intent and do not alter other pages. */
+:root {
+  --case-primitive-page: #0e0e0f;
+  --case-primitive-surface: #08080a;
+  --case-primitive-footer: #1c1c1f;
+  --case-primitive-card: #0f0e0d;
+  --case-primitive-body: #39393d;
+  --case-primitive-accent: #df3800;
+  --case-primitive-hover: #bc6b5280;
+  --case-system: #0dbe0d;
+  --case-tag-size: .875rem;
+  --case-marker-size: 1.25rem;
+  --case-copy-size: 1.25rem;
+  --case-body-leading: 2rem;
+  --case-subhead-size: 2.25rem;
+  --case-major-size: 4rem;
+  --case-primary-size: 6rem;
+  --case-hero-size: 8rem;
+  --case-grid-max: var(--content-max);
+  --case-rail-width: clamp(7.5rem,15vw,13.5rem);
+  --case-rail-gap: var(--space-8);
+  --case-carousel-gap: .5rem;
+  --case-motion: 260ms ease;
+}

@@ -63,3 +63,10 @@ Use `rem` for fixed CSS lengths and breakpoints (base 16px), unitless line heigh
 
 - Open `contact.html` through the Contact menu or the availability pill on Home, About and Projects. Contact links use the same verified email, LinkedIn and Telegram destinations.
 - `css/inner-hero.css` is the shared rubber-layout Hero for Projects and Contact; `css/contact.css` only positions the portrait-led collaboration statement. The same theme tokens, marquee, localized content, buttons, cursor and text reveal are reused from the portfolio.
+
+## Altercode case study
+
+- Open `altercode.html` through the Altercode project card on Home or Projects. [Original Behance case](https://www.behance.net/gallery/260183387/Altercode).
+- The case follows the provided Figma desktop export with live localized text, original source diagrams, persona images, design system samples, and preserved 15 mobile screens. Mobile uses 1rem gutters (361px content at 393px); the full-sized UI screen gallery has native horizontal swipe and snap. No source PDF or unredacted checkout image is included. Demonstration addresses and email replace personal details in the exported copies only.
+
+System icons: original Figma collection Hugeicons Pro V3, Stroke Rounded (1.5). Existing Figma-exported custom and social glyphs preserved. Theme and carousel icons use static MIT Hugeicons Core Free Icons 4.2.1 SVG paths, no runtime dependency. Source: https://github.com/hugeicons/hugeicons.

@@ -148,7 +148,7 @@ function syncMarqueeSpeed() {
     if (width > 0) strip.style.setProperty('--marquee-duration', `${(width / (rem * 1.1)).toFixed(3)}s`);
   }
 }
-for (const strip of marqueeStrips) {
+for (const strip of marqueeStrips.filter(node => node.getAttribute('role') === 'button')) {
   const toggle = () => strip.setAttribute('aria-pressed', String(strip.getAttribute('aria-pressed') !== 'true'));
   strip.addEventListener('click', toggle);
   strip.addEventListener('keydown', event => {
@@ -263,7 +263,7 @@ async function setLocale(code, persist = true) {
   const revision = ++localeRevision;
   try {
     if (!localeCache.has(code)) {
-      const response = await fetch('assets/locales/' + code + '.json?v=20261226-0945');
+      const response = await fetch('assets/locales/' + code + '.json?v=20261227-refine');
       if (!response.ok) throw new Error('Language file could not be loaded: ' + code);
       localeCache.set(code, await response.json());
     }

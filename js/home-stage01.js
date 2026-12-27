@@ -49,11 +49,11 @@
 
   // Fit the real rendered text (including locale and font changes) to the shared layout width.
   // Sizes are stored in rem; measured pixel values only determine the ratio.
-  if (document.body.matches('.page-home, .page-projects')) {
+  if (document.body.matches('.page-home, .page-projects, .page-case')) {
   const fitHomeName = document.body.classList.contains('page-home');
   const fitTitle = document.querySelector('.hero__title');
   const fitName = fitTitle.querySelector('.hero__name');
-  const fitGrid = document.querySelector('.projects__grid');
+  const fitGrid = document.querySelector('.projects__grid, .case-more-strip');
   const desktopTags = matchMedia('(min-width: 64.0625rem)');
   let fitFrame = 0;
   function fitLayoutText() {
@@ -142,6 +142,9 @@
     ['.hero__identity', '.hero__eyebrow, .hero__title'],
     ['.about__copy', 'p'],
     ['.inner-hero__body', '.hero__title, .inner-hero__lead'],
+    ['.case-hero__copy', '.hero__title, .case-hero__lead'],
+    ['.case-row', '.case-subtitle, .case-copy'],
+    ['.case-reflection article', '.case-subtitle, .case-copy'],
     ['.about-hero__intro', '.hero__title'],
     ['.about-hero__bio', 'p'],
     ['.about-work', '.about-work__heading, p[data-i18n="about_work_copy"]']
@@ -198,7 +201,7 @@
   // Reveal the selected About and Projects cards, including their full contents.
   // Observe their resting layout bounds; pause observation while the card moves.
   const portfolioCards = [...document.querySelectorAll(
-    '.about-strengths > li, .about-experience__row, .about-tools > li, .about-methods__card, .page-projects .projects__grid > .project-card'
+    '.about-strengths > li, .about-experience__row, .about-tools > li, .about-methods__card, .page-projects .projects__grid > .project-card, .page-case .case-card'
   )];
   let portfolioCardObserver;
   function syncPortfolioCardReveal() {
