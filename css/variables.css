@@ -136,7 +136,7 @@
   --tool-ai-accent: url("../assets/icons/tool-icon-colors.svg#ai-dark");
   --tool-workflow-accent: url("../assets/icons/tool-icon-colors.svg#workflow-dark");
   --tool-code-accent: url("../assets/icons/tool-icon-colors.svg#code-dark");
-  --tool-nocode-accent: url("../assets/icons/tool-icon-colors.svg#nocode-dark");
+  --tool-nocode-accent: url("../assets/icons/tool-icon-colors.svg#nocode-two-tone");
 }
 :root[data-theme="light"] {
   --tool-design-accent: url("../assets/icons/tool-icon-colors.svg#design-light");
@@ -144,5 +144,5 @@
   --tool-ai-accent: url("../assets/icons/tool-icon-colors.svg#ai-light");
   --tool-workflow-accent: url("../assets/icons/tool-icon-colors.svg#workflow-light");
   --tool-code-accent: url("../assets/icons/tool-icon-colors.svg#code-light");
-  --tool-nocode-accent: url("../assets/icons/tool-icon-colors.svg#nocode-light");
+  --tool-nocode-accent: url("../assets/icons/tool-icon-colors.svg#nocode-two-tone");
 }
