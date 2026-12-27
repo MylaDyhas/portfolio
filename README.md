@@ -72,3 +72,5 @@ Use `rem` for fixed CSS lengths and breakpoints (base 16px), unitless line heigh
 System icons: original Figma collection Hugeicons Pro V3, Stroke Rounded (1.5). Existing Figma-exported custom and social glyphs preserved. Theme and carousel icons use static MIT Hugeicons Core Free Icons 4.2.1 SVG paths, no runtime dependency. Source: https://github.com/hugeicons/hugeicons.
 
 Altercode UI gallery: manual group navigation, three complete screenshots on desktop, no autoplay or pagination. Keyboard, swipe and drag remain available.
+
+Altercode footer experiment: More Projects is placed above the existing contact footer; the narrative rail ends at Reflection. The heading and link follow the shared 1280px grid.
