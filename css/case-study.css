@@ -275,8 +275,10 @@
 .page-case .case-findings__row { display:grid; grid-template-columns:minmax(0, 1fr) 1.5rem minmax(0, 1.25fr); gap:var(--space-16); align-items:center; padding-block:var(--space-16); border-block-end:.0625rem solid var(--divider); }
 .page-case .case-findings__row > :last-child { grid-column:3; text-align:start; }
 .page-case .case-findings__row:not(:first-child)::after { content:""; grid-column:2; grid-row:1; justify-self:center; inline-size:1.125rem; block-size:1.125rem; background:var(--caption); mask:url("../assets/icons/arrow-right.svg") center/contain no-repeat; }
-.page-case .case-competitors { display:grid; grid-template-columns:minmax(0,225fr) minmax(0,650fr); gap:clamp(.5rem,1.3vw,1.5rem); align-items:stretch; min-inline-size:0; }
+.page-case .case-competitors { display:grid; grid-template-columns:minmax(0,218fr) minmax(0,644fr); gap:clamp(.5rem,1.3vw,1.5rem); align-items:stretch; min-inline-size:0; }
 .page-case .case-competitors__logo { display:block; width:100%; height:auto; overflow:hidden; border:0; outline:0; box-shadow:none; background:transparent; }
+.page-case .case-competitors__logo:nth-child(odd) { aspect-ratio:1; }
+.page-case .case-competitors__logo:nth-child(even) { aspect-ratio:644/218; }
 .page-case .case-findings__row:first-child { text-transform:uppercase; }
 .page-case .case-findings__row:first-child p { color:var(--ink); }
 .page-case .case-story-card { min-block-size: clamp(13rem,23.5vw,21.25rem); }
@@ -290,24 +292,26 @@
 .page-case .case-journey { --case-diagram-width:100%; }
 .page-case .case-journey > img { inline-size:100%; }
 .page-case .case-journey img { height:auto; }
-.page-case .case-accordion { display:grid; gap:var(--space-8); }
-.page-case .case-app-row { display:block; padding:0; border-top:.0625rem solid var(--button-border); }
+.page-case .case-accordion { display:grid; gap:var(--case-accordion-gap); }
+.page-case .case-app-row { display:block; padding:0; border:0; border-block-end:.0625rem dotted transparent; }
+.page-case .case-app-row:has(.case-accordion__trigger[aria-expanded="false"]) { border-block-end-color:var(--case-accordion-divider); }
 .page-case .case-app-row__heading { display:block; }
 .page-case .case-accordion__trigger {
   display:flex; align-items:center; justify-content:space-between; gap:1rem;
-  inline-size:100%; min-block-size:4.5rem; border:0; padding:var(--space-16) .5rem; text-align:start;
+  inline-size:100%; min-block-size:4rem; border:0; padding:var(--space-16) var(--space-12); text-align:start;
   font:500 clamp(1.125rem,1.667vw,1.5rem)/1.3 var(--font-body); color:var(--ink);
   text-transform:uppercase; background:transparent; cursor:pointer;
   transition:color var(--case-motion);
 }
-.page-case .case-accordion__action { flex:none; white-space:nowrap; text-transform:none; font:400 clamp(1rem, 1.25vw, 1.125rem)/1.4 var(--font-display); color:var(--ink-muted); position:relative; transition:color var(--case-motion); }
+.page-case .case-accordion__action { flex:none; white-space:nowrap; text-transform:none; font:400 clamp(1rem,1.25vw,1.125rem)/1.4 var(--font-body); color:var(--ink-muted); position:relative; transition:color var(--case-motion); }
 .page-case .case-accordion__trigger:is(:hover,:active,:focus-visible) .case-accordion__action { color:var(--ink); }
 .page-case .case-accordion__panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--case-motion); }
 .page-case .case-accordion__panel.is-open { grid-template-rows:1fr; }
 .page-case .case-accordion__inner { min-height:0; overflow:hidden; }
-.page-case .case-accordion__inner > .case-columns { padding:var(--case-related-space) .5rem var(--case-block-space); grid-template-columns:minmax(0, 1fr) minmax(0, .85fr); gap:var(--case-block-space); }
+.page-case .case-accordion__inner > .case-columns { padding:var(--case-accordion-panel-space) var(--space-8) var(--case-accordion-panel-space); grid-template-columns:minmax(0,42%) minmax(0,24%); justify-content:space-between; gap:var(--case-related-space); }
 .page-case .case-accordion__inner .case-copy { max-width:29rem; }
-.page-case .case-accordion__inner .case-list { justify-self:start; width:auto; }
+.page-case .case-accordion__inner .case-list { justify-self:end; inline-size:min(100%,14.5rem); }
+.page-case .case-accordion__inner :is(.case-copy,.case-list) { font:400 clamp(1rem,1.25vw,1.125rem)/1.35 var(--font-body); }
 .page-case .case-accordion__trigger:focus,.page-case .case-carousel__viewport:focus,.page-case .case-carousel button:focus,.page-case .case-nav a:focus { outline:none; }
 .page-case .case-carousel__viewport:focus-visible { outline:.0625rem solid var(--caption); outline-offset:.25rem; }
 .page-case .case-carousel__dots button:focus-visible::before { opacity:1; background:var(--ink); transform:scale(1.5); }
@@ -381,6 +385,7 @@
   .page-case .case-findings__row p { font-size:1rem; }
   .page-case .case-findings__row { gap:.375rem; grid-template-columns:minmax(0,1fr) 1rem minmax(0,1fr); }
   .page-case .case-accordion__inner > .case-columns { grid-template-columns:minmax(0,1fr); gap:var(--case-related-space); }
+  .page-case .case-accordion__inner .case-list { justify-self:start; inline-size:100%; }
 }
 @media(prefers-reduced-motion:reduce) {
   .page-case .case-accordion__panel,.page-case .case-accordion__action,.page-case .case-carousel__arrow,.page-case .case-nav ul::before,.page-case .case-nav a { transition:none; }
@@ -523,8 +528,9 @@
 .page-case .case-nav a:not([aria-current="location"]),
 .page-case .case-section .section-heading__index,
 .page-case .case-carousel__count,
-.page-case .case-accordion__action,
 .page-case .case-findings__row:not(:first-child) > p:first-child { color:var(--case-text-support); }
+.page-case .case-accordion__action { color:var(--case-accordion-action); }
+.page-case .case-accordion__inner .case-list { color:var(--case-text-body); }
 .page-case .case-section .section-heading__index,.page-case .case-carousel__count { color:var(--case-text-caption); }
 .page-case .case-nav a:not([aria-current="location"]) { color:var(--case-text-inactive); }
 .page-case .case-findings__row:first-child p,

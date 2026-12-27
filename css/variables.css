@@ -70,6 +70,10 @@
   --case-heading-space: clamp(1.75rem,2.78vw,2.5rem);
   --case-related-space: clamp(1.25rem,2.22vw,2rem);
   --case-block-separation: calc(var(--case-block-space) - var(--case-heading-space));
+  --case-accordion-gap: clamp(1.5rem,2.78vw,2.5rem);
+  --case-accordion-panel-space: clamp(1.25rem,2.5vw,2rem);
+  --case-accordion-divider: color-mix(in srgb,var(--case-text-support) 52%,transparent);
+  --case-accordion-action: var(--case-text-primary);
 }
 
 
@@ -91,6 +95,7 @@
   --case-text-support: #6b6b68;
   --case-text-caption: #676863;
   --case-text-inactive: #70716d;
+  --case-accordion-action: var(--case-text-body);
 }
 
 /* Shared glass controls: soft depth and readable ink in both themes. */

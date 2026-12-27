@@ -677,5 +677,5 @@
 @media (hover:hover) and (pointer:fine) {
   .page-portfolio .case-accordion__trigger:hover .case-accordion__action::after { transform:scaleX(1); opacity:1; }
 }
-.page-portfolio .case-accordion__trigger:is(:focus-visible,:active,[aria-expanded=true]) .case-accordion__action::after { transform:scaleX(1); opacity:1; }
+.page-portfolio .case-accordion__trigger:is(:focus-visible,:active) .case-accordion__action::after { transform:scaleX(1); opacity:1; }
 @media (prefers-reduced-motion:reduce) { .page-portfolio .case-accordion__action::after { transition:none; } }
