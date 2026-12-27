@@ -135,7 +135,9 @@
     geometry();
   }
 
-  // The footer is an independent projected ellipse; no duplicated DOM or links.
+
+  // A single closed sequence of real project cards. Calculate every projected edge
+  // before laying out its neighbour; the same screen-space gap survives perspective.
   const orbit=page.querySelector('[data-ellipse-carousel]');
   if(orbit){
     const stage=orbit.querySelector('.case-more__stage');
@@ -143,37 +145,68 @@
     const cards=[...stage.querySelectorAll(':scope > .project-card')];
     const desktop=matchMedia('(min-width:75rem)');
     const manualPreview=new URLSearchParams(location.search).get('more')==='manual';
-    const count=cards.length, angleStep=Math.PI/count;
-    const mod=(x,n)=>((x%n)+n)%n;
-    let active=false, phase=.5, width=0, frame=0,last=0;
-    let paused=false, visible=false, hover=false, focus=false, drag=null,squelch=false,holdUntil=0,tween=null;
-    const speed=.10;
-    const wrap=x=>mod(x+count/2,count)-count/2;
+    const count=cards.length, mod=(x,n)=>((x%n)+n)%n;
+    let active=false,anchor=0,anchorX=0,width=0,cardWidth=0,perspective=1,gap=12,frame=0,last=0;
+    let paused=false,visible=false,hover=false,focus=false,drag=null,squelch=false,holdUntil=0,tween=null;
+    let positions=new Map();
+    const speed=34; // CSS pixels per second.
     const labels=toggle.querySelectorAll('.visually-hidden');
     function updateToggle(){
       toggle.hidden=!active;toggle.dataset.paused=String(paused);
       labels[0].hidden=paused;labels[1].hidden=!paused;
     }
-    function render(){
-      if(!active||!width)return;
-      const radius=width, depth=width*.35;
-      for(let i=0;i<count;i++){
-        const a=wrap(i-phase)*angleStep;
-        const x=radius*Math.sin(a),z=-depth*(1-Math.cos(a)),turn=-a*.52;
-        const edge=Math.min(1,Math.max(0,(1.48-Math.abs(a))/.16));
-        const opacity=edge*edge*(3-2*edge);
-        const card=cards[i];
-        // Real perspective produces the scale change; no second scale multiplier.
-        card.style.transform='translate3d(calc(-50% + '+x.toFixed(2)+'px),var(--orbit-y, -50%),'+z.toFixed(2)+'px) rotateY('+turn.toFixed(4)+'rad)';
-        card.style.opacity=opacity.toFixed(3);
-        card.dataset.orbitHidden=String(opacity<.05);
+    function poseAt(x){
+      // Front faces are flat at the centre, outer edges approach the viewer:
+      // mirrored, gently concave arc as in the visual reference.
+      const a=Math.asin(Math.max(-.84,Math.min(.84,x/(width*.90))));
+      const z=width*.48*(1-Math.cos(a)),turn=-a*.52;
+      // x is the desired projected centre, not the pre-perspective translation.
+      const worldX=x*(perspective-z)/perspective;
+      const half=cardWidth/2,c=Math.cos(turn),s=Math.sin(turn);
+      const project=u=>(worldX+u*c)*perspective/(perspective-z+u*s);
+      const l=project(-half),r=project(half);
+      return {x,worldX,z,turn,left:Math.min(l,r),right:Math.max(l,r)};
+    }
+    function solve(edge,target){
+      // Strictly monotone projected edge: bounded bisection does not measure DOM
+      // or depend on a CSS gap after transforms. Error < 0.02 CSS px.
+      let lo=target-cardWidth*2-gap,hi=target+cardWidth*2+gap;
+      for(let i=0;i<20;i++){const m=(lo+hi)/2;if(poseAt(m)[edge]<target)lo=m;else hi=m;}
+      return poseAt((lo+hi)/2);
+    }
+    function normalise(){
+      for(let i=0;i<64;i++){
+        const a=poseAt(anchorX),next=solve('left',a.right+gap),prev=solve('right',a.left-gap);
+        if(Math.abs(next.x)+.01<Math.abs(anchorX)){anchor=mod(anchor+1,count);anchorX=next.x;}
+        else if(Math.abs(prev.x)+.01<Math.abs(anchorX)){anchor=mod(anchor-1,count);anchorX=prev.x;}
+        else break;
       }
+    }
+    function render(recenter=true){
+      if(!active||!width||!cardWidth)return;
+      if(recenter)normalise();
+      const poses=new Map([[anchor,poseAt(anchorX)]]);
+      let prev=poses.get(anchor),next=prev;
+      for(let i=1;i<=Math.floor((count-1)/2);i++){prev=solve('right',prev.left-gap);poses.set(mod(anchor-i,count),prev);}
+      for(let i=1;i<=Math.floor(count/2);i++){next=solve('left',next.right+gap);poses.set(mod(anchor+i,count),next);}
+      positions=poses;
+      cards.forEach((card,i)=>{
+        const q=poses.get(i),outside=q.right<-width/2||q.left>width/2;
+        // Real CSS perspective handles scale and mirrored tilt. Image, title and
+        // tags are one card and share this exact transform.
+        card.style.transform='translate3d(calc(-50% + '+q.worldX.toFixed(3)+'px),var(--orbit-y, -50%),'+q.z.toFixed(3)+'px) rotateY('+q.turn.toFixed(6)+'rad)';
+        card.style.opacity=outside?'0':'1';card.dataset.orbitHidden=String(outside);
+      });
     }
     function geometry(){
       if(!active)return;
-      const w=orbit.clientWidth;if(!w)return;width=w;
-      stage.style.setProperty('--orbit-card-width',Math.min(540,w*.275)+'px');
-      stage.style.setProperty('--orbit-perspective',Math.max(900,w*1.35)+'px');
+      const w=orbit.clientWidth;if(!w)return;
+      if(width)anchorX*=w/width;width=w;
+      stage.style.setProperty('--orbit-card-width',Math.min(600,w*.30)+'px');
+      perspective=Math.max(1000,w*1.65);
+      stage.style.setProperty('--orbit-perspective',perspective+'px');
+      cardWidth=parseFloat(getComputedStyle(cards[0]).width)||cards[0].offsetWidth;
+      gap=parseFloat(getComputedStyle(stage).columnGap)||12;
       const height=Math.max(...cards.map(c=>c.offsetHeight));
       const image=cards[0].querySelector('.project-card__visual');
       const mediaCenter=image.offsetTop+image.offsetHeight/2;
@@ -186,19 +219,21 @@
     function tick(now){
       frame=0;if(!active){last=0;return;}
       if(tween){
-        const t=Math.min(1,(now-tween.start)/420), eased=1-Math.pow(1-t,3);
-        phase=mod(tween.from+tween.delta*eased,count);render();
-        if(t===1)tween=null;last=now;schedule();return;
+        const t=Math.min(1,(now-tween.start)/420),eased=1-Math.pow(1-t,3);
+        anchorX=tween.from*(1-eased);render(false);
+        if(t===1){tween=null;render();}last=now;schedule();return;
       }
       if(!eligible()){last=0;return;}
       const dt=last?Math.min(50,now-last):0;last=now;
-      if(now>=holdUntil){phase=mod(phase+speed*dt/1000,count);render();}schedule();
+      if(now>=holdUntil){anchorX-=speed*dt/1000;render();}schedule();
     }
     function stopForManual(){tween=null;last=0;holdUntil=performance.now()+1200;}
-    function move(delta,smooth=true){
-      if(!active)return;stopForManual();
-      if(smooth){tween={from:phase,delta,start:performance.now()};schedule();}
-      else {phase=mod(phase+delta,count);render();}
+    function advance(dx){anchorX+=Math.max(-width*2,Math.min(width*2,dx));render();}
+    function center(index,smooth=false){
+      stopForManual();const q=positions.get(index);
+      anchor=index;
+      if(smooth&&q&&Math.abs(q.x)<width*.65){anchorX=q.x;tween={from:anchorX,start:performance.now()};schedule();}
+      else {anchorX=0;render();}
     }
     function mode(){
       const next=desktop.matches&&!reduced.matches&&!manualPreview;
@@ -207,7 +242,7 @@
       if(active){stage.scrollLeft=0;orbit.dataset.ellipse='active';geometry();}
       else{
         delete orbit.dataset.ellipse;
-        stage.style.removeProperty('--orbit-card-width');stage.style.removeProperty('--orbit-height');stage.style.removeProperty('--orbit-perspective');stage.style.removeProperty('--orbit-y');stage.style.removeProperty('--orbit-center');
+        ['--orbit-card-width','--orbit-height','--orbit-perspective','--orbit-y','--orbit-center'].forEach(key=>stage.style.removeProperty(key));
         cards.forEach(c=>{c.style.removeProperty('transform');c.style.removeProperty('opacity');delete c.dataset.orbitHidden;});
       }
       updateToggle();schedule();
@@ -215,31 +250,30 @@
     toggle.addEventListener('click',()=>{paused=!paused;last=0;updateToggle();schedule();});
     orbit.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;last=0;}});
     orbit.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;last=0;schedule();}});
-    const footerSection=orbit.closest('.case-more');
-    footerSection.addEventListener('focusin',e=>{
-      focus=true;last=0;
-      const card=e.target.closest('.project-card');
-      if(active&&card&&e.target.matches(':focus-visible')){stopForManual();phase=cards.indexOf(card);render();}
+    const section=orbit.closest('.case-more');
+    section.addEventListener('focusin',e=>{
+      focus=true;last=0;const card=e.target.closest('.project-card');
+      if(active&&card&&e.target.matches(':focus-visible'))center(cards.indexOf(card));
     });
-    footerSection.addEventListener('focusout',()=>queueMicrotask(()=>{focus=footerSection.contains(document.activeElement);last=0;schedule();}));
+    section.addEventListener('focusout',()=>queueMicrotask(()=>{focus=section.contains(document.activeElement);last=0;schedule();}));
     stage.addEventListener('keydown',e=>{
       if(e.target!==stage||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
       if(active){
-        if(e.key==='Home')move(wrap(-phase));
-        else if(e.key==='End')move(wrap(count-1-phase));
-        else move(e.key==='ArrowRight'?1:-1);
+        if(e.key==='Home')center(0);
+        else if(e.key==='End')center(count-1);
+        else center(mod(anchor+(e.key==='ArrowRight'?1:-1),count),true);
       }else{
-        const left=e.key==='Home'?0:e.key==='End'?stage.scrollWidth:stage.scrollLeft+(e.key==='ArrowRight'?1:-1)*(cards[0].offsetWidth+16);
+        const left=e.key==='Home'?0:e.key==='End'?stage.scrollWidth:stage.scrollLeft+(e.key==='ArrowRight'?1:-1)*(cards[0].offsetWidth+(parseFloat(getComputedStyle(stage).columnGap)||12));
         stage.scrollTo({left,behavior:reduced.matches?'instant':'smooth'});
       }
     });
     stage.addEventListener('wheel',e=>{
       if(!active||(!e.shiftKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)))return;
-      e.preventDefault();move((e.deltaX||e.deltaY)/(width*.32),false);schedule();
+      e.preventDefault();stopForManual();advance(-(e.deltaX||e.deltaY));schedule();
     },{passive:false});
     stage.addEventListener('pointerdown',e=>{
       if((!active&&e.pointerType!=='mouse')||e.button!==0)return;stopForManual();squelch=false;
-      drag={x:e.clientX,y:e.clientY,id:e.pointerId,phase,scroll:stage.scrollLeft,moved:false};
+      drag={x:e.clientX,lastX:e.clientX,y:e.clientY,id:e.pointerId,scroll:stage.scrollLeft,moved:false};
     });
     stage.addEventListener('pointermove',e=>{
       if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
@@ -248,7 +282,7 @@
         drag.moved=true;stage.setPointerCapture(e.pointerId);stage.classList.add('is-dragging');
       }
       e.preventDefault();
-      if(active){phase=mod(drag.phase-dx/(width*.32),count);render();}
+      if(active){advance(e.clientX-drag.lastX);drag.lastX=e.clientX;}
       else stage.scrollLeft=drag.scroll-dx;
     });
     function end(e){
