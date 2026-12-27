@@ -89,9 +89,32 @@
     let starts=[],groupIndices=[],active=0,raf=0,drag=null,squelch=false,settleTimer=0;
     const positionNumber=wrapper.querySelector('[data-gallery-position]');
     const motion=()=>reduced.matches?'instant':'smooth';
+    let sizing=null;
     function geometry(){
+      // Fit the real content container, not the device breakpoint. The
+      // visible width and card width interpolate independently, with 8px
+      // between the original images at every size.
+      const screens=wrapper.classList.contains('case-carousel--screens');
       const style=getComputedStyle(wrapper);
-      const step=Math.max(1,Number(style.getPropertyValue('--carousel-step'))||3);
+      let step=Math.max(1,Number(style.getPropertyValue('--carousel-step'))||3);
+      let saved=null;
+      if(screens){
+        const w=wrapper.clientWidth, arrow=parseFloat(getComputedStyle(before).width)||44;
+        const available=Math.max(1,w-arrow), ratio=788/1712, gap=8;
+        const natural=Math.min(available,360,.06*Math.min(innerWidth,w+200)+255,Math.max(160,(window.innerHeight-128)*ratio+Math.max(0,(w-400)*.5)));
+        const t=Math.max(0,Math.min(1,(w-730)/110))*Math.max(0,Math.min(1,(innerWidth-1050)/150));
+        const full=(available-2*gap)/3;
+        const card=natural+(full-natural)*t;
+        const viewport=Math.min(available,card+Math.max(0,w-410)*1.3);
+        step=t>=1?3:1;
+        const next=[w,viewport,card,step];
+        if(!sizing||next.some((value,i)=>Math.abs(value-sizing[i])>.1)){
+          if(sizing&&starts.length)saved={index:groupIndices[active]||0,end:active===starts.length-1};
+          sizing=next;
+          wrapper.style.setProperty('--gallery-width',viewport+'px');
+          wrapper.style.setProperty('--gallery-screen-width',card+'px');
+        }
+      }
       const maximum=Math.max(0,view.scrollWidth-view.clientWidth);
       const first=items[0]?.offsetLeft||0;
       const candidates=Array.from({length:Math.ceil(items.length/step)},(_,i)=>Math.min(i*step,items.length-1));
@@ -106,10 +129,16 @@
       const media=items[0]?.querySelector('.case-screen__img')||items[0];
       if(media){
         const m=media.getBoundingClientRect(),frame=wrapper.getBoundingClientRect();
-        const inset=matchMedia('(width < 768px)').matches?Math.max(0,(view.clientWidth-media.offsetWidth)/2):0;
+        const track=view.getBoundingClientRect();
+        const insetStart=Math.max(0,track.left-frame.left), insetEnd=Math.max(0,frame.right-track.right);
         wrapper.style.setProperty('--arrow-y',(m.top-frame.top+m.height/2)+'px');
-        wrapper.style.setProperty('--arrow-inset-start',inset+'px');
-        wrapper.style.setProperty('--arrow-inset-end',inset+'px');
+        wrapper.style.setProperty('--arrow-inset-start',insetStart+'px');
+        wrapper.style.setProperty('--arrow-inset-end',insetEnd+'px');
+      }
+      if(saved&&starts.length){
+        let target=saved.end?starts.length-1:0;
+        if(!saved.end)for(let i=1;i<groupIndices.length;i++)if(Math.abs(groupIndices[i]-saved.index)<Math.abs(groupIndices[target]-saved.index))target=i;
+        view.scrollTo({left:starts[target],behavior:'instant'});
       }
       sync();
     }
@@ -137,8 +166,9 @@
     view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);view.addEventListener('lostpointercapture',end);
     view.addEventListener('click',e=>{if(squelch){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
     view.addEventListener('dragstart',e=>e.preventDefault());
-    const resize=new ResizeObserver(geometry);resize.observe(view);if(items[0])resize.observe(items[0]);
+    const resize=new ResizeObserver(geometry);resize.observe(wrapper);resize.observe(view);if(items[0])resize.observe(items[0]);
     view.querySelectorAll('img').forEach(im=>im.addEventListener('load',geometry,{once:true}));
+    addEventListener('resize',geometry,{passive:true});
     geometry();
   }
 

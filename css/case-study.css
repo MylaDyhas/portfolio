@@ -419,8 +419,8 @@
 }
 @media (min-width:56.25rem) {
   .page-case .case-layout { grid-template-columns:minmax(0,1fr); }
-  .page-case .case-narrative { grid-column:1; grid-template-columns:max-content minmax(0,1fr); column-gap:var(--case-rail-gap); }
-  .page-case .case-nav { inline-size:max-content; max-inline-size:12rem; min-inline-size:0; }
+  .page-case .case-narrative { grid-column:1; grid-template-columns:var(--case-rail-width) minmax(0,1fr); column-gap:var(--case-rail-gap); }
+  .page-case .case-nav { inline-size:100%; max-inline-size:none; min-inline-size:0; }
 }
 /* One original card per project; the visible front arc is projected in 3D.
    The back of the ellipse returns out of sight. Manual fallback has no motion. */
@@ -635,4 +635,171 @@
 }
 @media (width < 48rem) {
   .page-case .case-methods + .case-columns { margin-block-start:var(--space-16); }
+}
+
+/* Figma final composition: 20/80 rail, chapter rhythm and fluid media sizing.
+   The case's values remain scoped to this page, not the global portfolio. */
+.page-case {
+  --case-section-gap: var(--case-section-space);
+  --case-gap:var(--case-block-space);
+}
+.page-case .case-layout,.page-case .case-narrative,.page-case .case-content {
+  row-gap:var(--case-section-space);
+}
+.page-case .case-section { gap:var(--case-heading-space); }
+.page-case .case-section > .section-heading:not(.case-concept-heading) {
+  display:grid; gap:var(--case-heading-space);
+}
+.page-case .case-section > .section-heading:not(.case-concept-heading) .section-heading__meta {
+  min-block-size:clamp(3.5rem,5.6vw,5.5625rem);
+}
+.page-case .case-section > .section-heading:not(.case-concept-heading) .section-heading__title {
+  margin:0;
+}
+.page-case .case-section > :is(.case-major-heading,.case-subtitle):not(:nth-child(2)) {
+  margin-block-start:max(0rem,calc(var(--case-block-space) - var(--case-heading-space)));
+}
+.page-case .case-section > :is(.case-editorial,.case-accordion,.case-carousel):not(:nth-child(2)),
+.page-case .case-section > .case-subtitle + :is(.case-row,.case-accordion,.case-carousel) {
+  margin-block-start:0;
+}
+.page-case .case-editorial { gap:var(--case-block-space); }
+.page-case .case-editorial .case-editorial__block { gap:var(--case-related-space); }
+.page-case .case-row { align-items:start; }
+.page-case .case-row + .case-row { margin-block-start:var(--space-8); }
+.page-case .case-concept-heading {
+  position:absolute; inline-size:1px; block-size:1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap; padding:0; margin:-1px;
+}
+/* Research and concept share the same visible Figma chapter, but the
+   concept anchor remains available to scrollspy and assistive technology. */
+.page-case #concept { margin-block-start:calc(var(--case-block-space) - var(--case-section-space)); }
+.page-case .case-finding-label,.page-case .case-finding-mobile { display:none; }
+.page-case .case-competitors { gap:var(--space-8); }
+.page-case .case-flow { overflow:visible; }
+.page-case .case-flow picture { min-inline-size:0; }
+.page-case .case-flow picture > img { aspect-ratio:auto; }
+.page-case .case-journey-takeaway { gap:var(--space-12); }
+.page-case .case-journey-takeaway .case-subtitle { font-size:clamp(1.125rem,1.67vw,1.5rem); }
+.page-case .case-visual-pair { gap:var(--space-8); }
+.page-case .case-accordion + .case-subtitle { margin-block-start:var(--case-related-space); }
+.page-case .case-carousel--screens {
+  margin-inline:0; --case-arrow-size:clamp(2.75rem,4vw,3.125rem);
+  --carousel-gap:var(--case-carousel-gap);
+}
+.page-case .case-carousel--screens .case-carousel__viewport {
+  width:var(--gallery-width,calc(100% - var(--case-arrow-size)));
+  margin-inline:auto; padding-inline:0; scroll-padding-inline:0;
+  align-items:flex-start; gap:var(--case-carousel-gap);
+}
+.page-case .case-carousel--screens .case-carousel__viewport > .case-screen {
+  flex:0 0 var(--gallery-screen-width,calc((100% - 2 * var(--carousel-gap))/3));
+  inline-size:var(--gallery-screen-width,calc((100% - 2 * var(--carousel-gap))/3));
+  scroll-snap-align:none;
+}
+.page-case .case-carousel--screens .case-carousel__viewport > .case-screen.is-group-start {
+  scroll-snap-align:start;
+}
+.page-case .case-carousel--screens .case-screen__img {
+  width:100%; margin-inline:0; aspect-ratio:788/1712;
+}
+.page-case .case-carousel--screens .case-carousel__arrow {
+  color:var(--case-glass-ink); background:var(--case-glass-fill);
+  box-shadow:var(--case-glass-shadow); backdrop-filter:blur(var(--case-glass-blur)) saturate(1.15);
+  -webkit-backdrop-filter:blur(var(--case-glass-blur)) saturate(1.15);
+  transition:background var(--case-motion),opacity var(--case-motion),box-shadow var(--case-motion),transform var(--case-motion);
+}
+:root[data-theme="light"] .page-case .case-carousel--screens .case-carousel__arrow { color:var(--case-glass-ink); background:var(--case-glass-fill); }
+.page-case .case-carousel--screens .case-carousel__arrow:is(:hover,:focus-visible):not(:disabled),
+:root[data-theme="light"] .page-case .case-carousel--screens .case-carousel__arrow:is(:hover,:focus-visible):not(:disabled) {
+  background:var(--case-glass-fill-hover);
+}
+.page-case .case-carousel--screens .case-carousel__arrow:focus-visible { outline:.0625rem solid var(--case-text-heading); outline-offset:.25rem; }
+.page-case .case-carousel--screens .case-carousel__arrow:disabled { opacity:.42; }
+.page-case .case-carousel__count { min-inline-size:7ch; font-variant-numeric:tabular-nums; }
+@media (width < 64rem) {
+  .page-case .case-journey-intro .case-copy { display:none; }
+}
+@media (width < 48rem) {
+  .page-case .case-section { gap:var(--case-heading-space); }
+  .page-case .case-editorial .case-editorial__block,.page-case .case-row { gap:var(--case-related-space); }
+  /* Figma's mobile diamonds are side by side, with the four labels near
+     their entry/exit tips rather than four equally sized stacked cells. */
+  .page-case .case-diamond {
+    display:block; min-block-size:0; aspect-ratio:6.4;
+    font-size:clamp(.5rem,2.2vw,.875rem);
+  }
+  .page-case .case-diamond::before,.page-case .case-diamond::after {
+    inline-size:50%; block-size:100%; inset-block:0;
+    background-image:repeating-linear-gradient(to bottom,transparent 0 .1875rem,var(--button-border) .1875rem .25rem);
+    background-size:.0625rem 100%; background-position:center; background-repeat:no-repeat;
+  }
+  .page-case .case-diamond::before { inset-inline:0 auto; }
+  .page-case .case-diamond::after { inset-inline:auto 0; }
+  .page-case .case-diamond span {
+    position:absolute; top:50%; transform:translate(-50%,-50%); padding:0;
+    white-space:nowrap; overflow-wrap:normal;
+  }
+  .page-case .case-diamond span:nth-child(1) { left:8%; }
+  .page-case .case-diamond span:nth-child(2) { left:43%; }
+  .page-case .case-diamond span:nth-child(3) { left:57%; }
+  .page-case .case-diamond span:nth-child(4) { left:92%; }
+  .page-case .case-personas__tabs { justify-content:flex-start; gap:var(--space-8); }
+  .page-case .case-personas__tabs > button {
+    min-block-size:2.75rem; padding:.5rem 1rem; font-family:var(--font-body);
+  }
+  .page-case .case-personas__tabs > button[aria-selected="true"] { background:var(--ink); color:var(--surface); }
+  .page-case .case-findings { gap:var(--case-related-space); max-inline-size:none; }
+  .page-case .case-findings__row:first-child { display:none; }
+  .page-case .case-findings__row:not(:first-child) {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:.5rem;
+    padding:0; border:0;
+  }
+  .page-case .case-findings__row:not(:first-child)::after { display:none; }
+  .page-case .case-findings__row > :last-child { grid-column:auto; }
+  .page-case .case-findings__row > p { display:grid; gap:.25rem; font-size:var(--fs-body); }
+  .page-case .case-findings__row:not(:first-child) > p:first-child { color:var(--case-text-body); }
+  .page-case .case-finding-label {
+    display:block; font-size:.875em; text-transform:uppercase; color:var(--case-text-support);
+  }
+  .page-case .case-findings__row > p:last-child .case-finding-label { color:var(--case-text-heading); }
+  .page-case .case-finding-desktop { display:none; }
+  .page-case .case-finding-mobile { display:block; }
+  .page-case .case-story-card { grid-template-columns:minmax(0,3.5rem) minmax(0,1fr); min-block-size:10rem; }
+  .page-case .case-story-card__number { font-size:2.5rem; }
+  .page-case .case-story-card h4 { font-size:clamp(.875rem,3.65vw,1.125rem); }
+  .page-case .case-major-heading[data-i18n="case_title_audience"] { font:500 clamp(1.5rem,2.5vw,var(--case-subhead-size))/1.2 var(--font-body); }
+  .page-case .case-competitors { gap:.25rem; }
+  .page-case .case-visual-mobile { gap:var(--space-8); }
+  .page-case .case-visual-mobile + .case-subtitle { margin-block-start:var(--case-related-space); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .page-case .case-carousel--screens .case-carousel__arrow { transition:none; }
+}
+
+/* The diagram export is transparent. Preserve the dark Figma canvas in Light
+   as well, so its original grey labels and connecting lines remain legible. */
+:root[data-theme="light"] .page-case .case-flow picture { background:var(--case-primitive-surface); }
+.page-case .case-carousel--screens .case-screen__img { clip-path:none; }
+@media (width < 48rem) {
+  /* Translated Cyrillic labels are wider than the original English set.
+     Keep their centers mirrored with clearance instead of splitting words. */
+  :root:is(:lang(ru),:lang(uk)) .page-case .case-diamond span:nth-child(1) { left:10%; }
+  :root:is(:lang(ru),:lang(uk)) .page-case .case-diamond span:nth-child(2) { left:39.5%; }
+  :root:is(:lang(ru),:lang(uk)) .page-case .case-diamond span:nth-child(3) { left:60.5%; }
+  :root:is(:lang(ru),:lang(uk)) .page-case .case-diamond span:nth-child(4) { left:90%; }
+}
+
+@media (width < 48rem) {
+  .page-case .case-persona {
+    --persona-portrait:clamp(5rem,25.45vw,6.25rem);
+    padding:clamp(1.25rem,8.15vw,2rem);
+  }
+  .page-case .case-persona__portrait { inline-size:var(--persona-portrait); }
+  .page-case .case-persona h4 { inline-size:var(--persona-portrait); text-align:center; font-weight:400; }
+  .page-case #overview .case-major-heading[data-i18n="case_title_process"] { font-size:clamp(2rem,8.15vw,2.4rem); }
+  .page-case #reflection .section-heading__title { font-size:clamp(1.5rem,6.1vw,1.875rem); }
+  .page-case .case-reflection article { padding:var(--space-16); }
+  .page-case .case-reflection .case-subtitle { font-size:clamp(1.375rem,7.125vw,1.75rem); }
+  .page-case .case-reflection .case-copy { font-size:clamp(1.25rem,6.1vw,1.5rem); line-height:1.3; }
 }

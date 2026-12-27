@@ -60,12 +60,12 @@
   --case-primary-size: 6rem;
   --case-hero-size: 8rem;
   --case-grid-max: var(--content-max);
-  --case-rail-width: clamp(7.5rem,15vw,13.5rem);
-  --case-rail-gap: var(--space-8); /* latest responsive spec: intrinsic rail + 8px */
+  --case-rail-width: 20%;
+  --case-rail-gap: 0rem; /* 20/80 grid; no additional separation */
   --case-carousel-gap: .5rem;
   --case-motion: 260ms ease;
-  --case-section-space: clamp(4rem,8.333vw,7.5rem);
-  --case-block-space: clamp(2.5rem,4.445vw,4rem);
+  --case-section-space: clamp(3.75rem,8.333vw,7.5rem);
+  --case-block-space: clamp(2rem,4.445vw,4rem);
   --case-heading-space: clamp(1.5rem,2.222vw,2rem);
   --case-related-space: clamp(1rem,1.667vw,1.5rem);
   --case-block-separation: calc(var(--case-block-space) - var(--case-heading-space));
@@ -86,4 +86,20 @@
   --case-text-heading: #242424;
   --case-text-body: #50514f;
   --case-text-support: #6b6b68;
+}
+
+/* Shared glass controls: soft depth and readable ink in both themes. */
+:root {
+  --case-glass-fill: rgba(245,243,239,.76);
+  --case-glass-fill-hover: rgba(255,255,255,.92);
+  --case-glass-highlight: rgba(255,255,255,.4);
+  --case-glass-ink: #242424;
+  --case-glass-blur: 1.125rem;
+  --case-glass-shadow: 0 .25rem .55rem #00000020, 0 .65rem 1.4rem #00000036, inset 0 .0625rem .125rem var(--case-glass-highlight);
+}
+:root[data-theme="light"] {
+  --case-glass-fill: rgba(255,255,255,.78);
+  --case-glass-fill-hover: rgba(255,255,255,.96);
+  --case-glass-highlight: rgba(255,255,255,.85);
+  --case-glass-shadow: 0 .25rem .55rem #00000012, 0 .6rem 1.4rem #00000022, inset 0 .0625rem .125rem var(--case-glass-highlight);
 }
