@@ -492,3 +492,54 @@
 .page-case .case-carousel__pagination { display:grid; justify-items:center; gap:var(--space-8); margin-block-start:var(--space-24); }
 .page-case .case-carousel__pagination .case-carousel__dots { margin-block-start:0; }
 .page-case .case-carousel__count { margin:0; color:var(--caption); font:400 .875rem/1.4 var(--font-body); text-align:center; }
+
+
+/* Editorial hierarchy: strong chapter headings, a distinct secondary heading,
+   readable body copy, quieter supporting details and metadata. */
+.page-case .case-section .section-heading__title,
+.page-case .case-major-heading { color:var(--case-text-primary); }
+.page-case .case-subtitle,
+.page-case .case-reflection .case-subtitle,
+.page-case .case-persona h4,
+.page-case .case-persona__body h5,
+.page-case .case-story-card h4,
+.page-case .case-kicker,
+.page-case .case-feature-heading,
+.page-case .case-accordion__trigger { color:var(--case-text-heading); }
+.page-case .case-copy,
+.page-case .case-hero__lead,
+.page-case .case-persona__body,
+.page-case .case-persona__story p,
+.page-case .case-findings__row > p:last-child { color:var(--case-text-body); }
+.page-case .case-list,
+.page-case .case-persona__meta,
+.page-case .case-story-card__number,
+.page-case .case-nav a:not([aria-current="location"]),
+.page-case .case-section .section-heading__index,
+.page-case .case-carousel__count,
+.page-case .case-accordion__action,
+.page-case .case-findings__row:not(:first-child) > p:first-child { color:var(--case-text-support); }
+.page-case .case-findings__row:first-child p,
+.page-case .case-nav a[aria-current="location"],
+.page-case .case-nav a:is(:hover,:focus-visible),
+.page-case .case-accordion__trigger:is(:hover,:active,:focus-visible) .case-accordion__action { color:var(--case-text-primary); }
+/* Related headings and artifacts stay together; reserve larger gaps for
+   changes of subject, not every consecutive grid child. */
+.page-case .case-section > :is(.case-card-grid,.case-tags,.case-findings,.case-visual-pair,.case-accordion) + :is(.case-row,.case-columns,.case-major-heading,.case-subtitle) {
+  margin-block-start:calc(var(--case-transition-space) - var(--case-heading-space));
+}
+.page-case .case-section > .case-subtitle + :is(.case-accordion,.case-carousel) { margin-block-start:0; }
+.page-case .case-persona__body { row-gap:var(--space-12); }
+.page-case .case-persona__body h5:not(:first-child) { margin-block-start:var(--space-16); }
+.page-case .case-persona__story { margin-block-start:var(--space-16); padding-block-start:var(--case-related-space); }
+/* Subtle tonal transition alongside the existing theme-switch microinteraction. */
+.page-case :is(.case-copy,.case-subtitle,.case-major-heading,.case-hero__lead,.case-persona__meta,.case-list,.case-persona__body h5,.case-persona__story p) { transition:color var(--case-motion); }
+@media (max-width:56.1875rem) {
+  .page-case .case-section > :is(.case-card-grid,.case-tags,.case-findings,.case-visual-pair,.case-accordion) + :is(.case-row,.case-columns,.case-major-heading,.case-subtitle) {
+    margin-block-start:var(--space-16);
+  }
+  .page-case .case-persona__body h5:not(:first-child) { margin-block-start:var(--space-8); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .page-case :is(.case-copy,.case-subtitle,.case-major-heading,.case-hero__lead,.case-persona__meta,.case-list,.case-persona__body h5,.case-persona__story p) { transition:none; }
+}

@@ -70,3 +70,20 @@
   --case-related-space: clamp(1rem,1.667vw,1.5rem);
   --case-block-separation: calc(var(--case-block-space) - var(--case-heading-space));
 }
+
+
+/* Editorial text roles for the case-study UI kit. Reuse shared greys where
+   they already provide the required contrast; add a neutral supporting shade
+   for dark mode. These roles keep hierarchy independent of typography. */
+:root {
+  --case-text-primary: var(--ink);
+  --case-text-heading: #e0e0e0;
+  --case-text-body: #b3b3b3;
+  --case-text-support: #929292;
+  --case-transition-space: clamp(2.5rem,5.555vw,5rem);
+}
+:root[data-theme="light"] {
+  --case-text-heading: #242424;
+  --case-text-body: #50514f;
+  --case-text-support: #6b6b68;
+}

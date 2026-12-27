@@ -76,3 +76,5 @@ Altercode UI gallery: manual group navigation, three complete screenshots on des
 Altercode projects: standalone, untitled carousel after Reflection and before the original footer. The sticky sidebar fits its navigation text, with the original 8px column gap.
 
 More Projects carousel: mirrored perspective with a constant 12px projected gap. altercode.html?more=manual disables the spatial animation; reduced motion and smaller viewports retain manual browsing. One original card per project; no cloned controls or pagination.
+
+Editorial UI-kit tokens for the case study: primary (existing ink), secondary heading (#E0E0E0 / #242424), body (#B3B3B3 / #50514F), and support (#929292 / #6B6B68), in dark/light order. Chapter intervals retain the existing 120px rhythm; independent transitions approach 80px at the 1440px design width, related heading-to-content gaps remain 32px. Other portfolio pages retain their approved styling.
