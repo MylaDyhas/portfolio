@@ -438,5 +438,7 @@
   "case_nav_concept": "Konzept",
   "case_nav_design": "Design",
   "case_nav_reflection": "Ergebnis",
-  "case_view_all_projects": "Alle Projekte"
+  "case_view_all_projects": "Alle Projekte",
+  "case_pause_motion": "Animation pausieren",
+  "case_resume_motion": "Animation fortsetzen"
 }

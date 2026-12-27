@@ -70,3 +70,5 @@ Use `rem` for fixed CSS lengths and breakpoints (base 16px), unitless line heigh
 - The case follows the provided Figma desktop export with live localized text, original source diagrams, persona images, design system samples, and preserved 15 mobile screens. Mobile uses 1rem gutters (361px content at 393px); the full-sized UI screen gallery has native horizontal swipe and snap. No source PDF or unredacted checkout image is included. Demonstration addresses and email replace personal details in the exported copies only.
 
 System icons: original Figma collection Hugeicons Pro V3, Stroke Rounded (1.5). Existing Figma-exported custom and social glyphs preserved. Theme and carousel icons use static MIT Hugeicons Core Free Icons 4.2.1 SVG paths, no runtime dependency. Source: https://github.com/hugeicons/hugeicons.
+
+Desktop experiment: the Altercode UI carousel loops slowly with pause/resume, pointer/keyboard pause, manual arrows and drag. More Projects stays manual. The original paging carousel is always available at `altercode.html?carousel=manual` and below 1200px. The previous commit contains the working manual version.

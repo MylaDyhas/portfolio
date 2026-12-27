@@ -392,3 +392,11 @@
 .page-case .case-app-row__heading { margin:0; padding:0; }
 .page-case .case-accordion__trigger { font-weight:400; }
 .page-case .case-story-card__number { font-weight:500; }
+
+/* Experimental infinite UI lane; the ordinary carousel remains intact for smaller widths and ?carousel=manual. */
+.page-case .case-carousel[data-carousel-mode="loop"] .case-carousel__viewport { scroll-snap-type:none; scroll-behavior:auto; }
+.page-case .case-carousel[data-carousel-mode="loop"] .case-carousel__dots { display:none; }
+.page-case .case-carousel[data-carousel-mode="loop"]:has(.case-carousel__viewport:focus-visible) .case-carousel__motion-toggle { color:var(--ink); text-decoration:underline; }
+.page-case .case-carousel__motion-toggle { display:block; margin:var(--space-16) auto 0; padding:.25rem .5rem; border:0; background:transparent; color:var(--caption); font:400 .875rem/1.4 var(--font-body); cursor:pointer; text-underline-offset:.2em; }
+.page-case .case-carousel__motion-toggle:is(:hover,:focus-visible) { color:var(--ink); text-decoration:underline; }
+.page-case .case-carousel__motion-toggle[hidden], .page-case .case-carousel__motion-toggle span[hidden] { display:none; }

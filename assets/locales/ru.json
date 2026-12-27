@@ -438,5 +438,7 @@
   "case_nav_concept": "Концепция",
   "case_nav_design": "Дизайн",
   "case_nav_reflection": "Результат",
-  "case_view_all_projects": "Все проекты"
+  "case_view_all_projects": "Все проекты",
+  "case_pause_motion": "Приостановить анимацию",
+  "case_resume_motion": "Продолжить анимацию"
 }
