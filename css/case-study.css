@@ -445,8 +445,25 @@
 }
 .page-case .case-more__stage { padding-inline:var(--space-16); scroll-padding-inline:var(--space-16); scroll-snap-type:x proximity; }
 .page-case .case-more__stage > .project-card { scroll-snap-align:start; min-width:0; padding:0; gap:var(--space-8); }
-.page-case .case-more__stage .project-card__caption { min-block-size:0; align-content:start; align-items:center; }
-.page-case .case-more__stage .project-card__tags { justify-content:flex-start; }
+/* Both Sencillo cards and the rest of the strip use the same one-line caption.
+   Container-relative tags fit the actual card width, preserving the original type family. */
+.page-case .case-more__stage .project-card__caption {
+  container-type:inline-size; display:grid; grid-template-columns:max-content minmax(0,1fr);
+  min-block-size:0; align-content:start; align-items:center; gap:var(--space-8);
+}
+.page-case .case-more__stage .project-card__title { white-space:nowrap; }
+.page-case .case-more__stage .project-card__tags {
+  width:100%; min-width:0; flex-wrap:nowrap; justify-content:flex-end; gap:.25rem;
+}
+.page-case .case-more__stage .project-card__tags li { flex:0 0 auto; max-width:none; }
+.page-case .case-more__stage .project-card__tag {
+  font-size:clamp(.75rem,3.8cqi,1.25rem); padding-inline:clamp(.25rem,1.1cqi,.625rem);
+  white-space:nowrap; max-width:none; overflow-wrap:normal;
+}
+@container (max-width:19rem) {
+  .page-case .case-more__stage .project-card__tags { flex-wrap:wrap; }
+}
+
 .page-case .case-more__stage:focus-visible { outline-offset:-.125rem; }
 .page-case .case-more__carousel[data-ellipse="active"] .case-more__stage {
   position:relative; display:block; height:var(--orbit-height,26rem);
@@ -468,3 +485,10 @@
   .page-case .case-more__motion { display:none; }
   .page-case .case-more__stage { scroll-behavior:auto; }
 }
+
+/* The export includes a 1–2px baked stroke on top/right; clip only those
+   outer pixels, leaving the original type specimen and color swatches intact. */
+.page-case .case-visual-pair > img { border:0; outline:0; box-shadow:none; clip-path:inset(.25% .32% 0 0); }
+.page-case .case-carousel__pagination { display:grid; justify-items:center; gap:var(--space-8); margin-block-start:var(--space-24); }
+.page-case .case-carousel__pagination .case-carousel__dots { margin-block-start:0; }
+.page-case .case-carousel__count { margin:0; color:var(--caption); font:400 .875rem/1.4 var(--font-body); text-align:center; }

@@ -440,5 +440,8 @@
   "case_nav_reflection": "Outcome",
   "case_view_all_projects": "View all Projects",
   "case_pause_motion": "Pause animation",
-  "case_resume_motion": "Resume animation"
+  "case_resume_motion": "Resume animation",
+  "case_gallery_step": "Step",
+  "case_gallery_screens": "Screens",
+  "case_gallery_pages": "Page selection"
 }

@@ -440,5 +440,8 @@
   "case_nav_reflection": "Результат",
   "case_view_all_projects": "Усі проєкти",
   "case_pause_motion": "Призупинити анімацію",
-  "case_resume_motion": "Продовжити анімацію"
+  "case_resume_motion": "Продовжити анімацію",
+  "case_gallery_step": "Крок",
+  "case_gallery_screens": "Екрани",
+  "case_gallery_pages": "Вибір сторінки"
 }

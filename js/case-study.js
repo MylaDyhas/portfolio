@@ -86,13 +86,14 @@
     const view=wrapper.querySelector('.case-carousel__viewport'),dots=wrapper.querySelector('.case-carousel__dots');
     const before=wrapper.querySelector('.case-carousel__arrow--prev'),after=wrapper.querySelector('.case-carousel__arrow--next');
     const items=[...view.children];
-    let starts=[],groupSize=0,active=0,raf=0,drag=null,squelch=false,settleTimer=0;
+    let starts=[],groupIndices=[],groupSize=0,active=0,raf=0,drag=null,squelch=false,settleTimer=0;
+    const stepNumber=wrapper.querySelector("[data-gallery-step]"), screenNumber=wrapper.querySelector("[data-gallery-screens]");
     const motion=()=>reduced.matches?'instant':'smooth';
     function geometry(){
       const n=Math.max(1,Number(getComputedStyle(wrapper).getPropertyValue('--visible'))||1);
       const maximum=Math.max(0,view.scrollWidth-view.clientWidth);
       const first=items[0]?.offsetLeft||0;
-      const groupIndices=Array.from({length:Math.ceil(items.length/n)},(_,i)=>Math.min(i*n,Math.max(0,items.length-n)));
+      groupIndices=Array.from({length:Math.ceil(items.length/n)},(_,i)=>Math.min(i*n,Math.max(0,items.length-n)));
       starts=groupIndices.map(i=>Math.min(maximum,Math.max(0,items[i].offsetLeft-first)));
       items.forEach((item,i)=>item.classList.toggle("is-group-start",groupIndices.includes(i)));
       const media=items[0]?.querySelector('.project-card__visual, .case-screen__img')||items[0];
@@ -117,6 +118,13 @@
       active=best;
       before.disabled=x<2;after.disabled=x>=view.scrollWidth-view.clientWidth-2;
       [...(dots?.children||[])].forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
+      if(stepNumber && screenNumber){
+        const first=(groupIndices[active]||0)+1,last=Math.min(items.length,first+groupSize-1);
+        const step=(active+1)+' / '+starts.length;
+        const range=(first===last?String(first):first+'–'+last)+' / '+items.length;
+        if(stepNumber.textContent!==step)stepNumber.textContent=step;
+        if(screenNumber.textContent!==range)screenNumber.textContent=range;
+      }
     }
     function go(i){const target=Math.max(0,Math.min(starts.length-1,i));view.scrollTo({left:starts[target]||0,behavior:motion()});}
     before.addEventListener('click',()=>go(active-1));after.addEventListener('click',()=>go(active+1));
