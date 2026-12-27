@@ -101,7 +101,7 @@
       if(screens){
         const w=wrapper.clientWidth, arrow=parseFloat(getComputedStyle(before).width)||44;
         const available=Math.max(1,w-arrow), ratio=788/1712, gap=8;
-        const natural=Math.min(available,360,.06*Math.min(innerWidth,w+200)+255,Math.max(160,(window.innerHeight-128)*ratio+Math.max(0,(w-400)*.5)));
+        const natural=Math.min(available,360,.19*innerWidth+174,Math.max(160,(window.innerHeight-172)*ratio+Math.max(0,(w-400)*.5)));
         const t=Math.max(0,Math.min(1,(w-730)/110))*Math.max(0,Math.min(1,(innerWidth-1050)/150));
         const full=(available-2*gap)/3;
         const card=natural+(full-natural)*t;
@@ -128,7 +128,7 @@
       items.forEach((item,i)=>item.classList.toggle('is-group-start',candidates.includes(i)));
       const media=items[0]?.querySelector('.case-screen__img')||items[0];
       if(media){
-        const m=media.getBoundingClientRect(),frame=wrapper.getBoundingClientRect();
+        const m=(screens?items[0]:media).getBoundingClientRect(),frame=wrapper.getBoundingClientRect();
         const track=view.getBoundingClientRect();
         const insetStart=Math.max(0,track.left-frame.left), insetEnd=Math.max(0,frame.right-track.right);
         wrapper.style.setProperty('--arrow-y',(m.top-frame.top+m.height/2)+'px');
@@ -205,7 +205,7 @@
     function toggleState(){control.hidden=!overflow||reduced.matches;control.dataset.paused=String(paused);labels[0].hidden=paused;labels[1].hidden=!paused;}
     function geometry(){
       const gap=parseFloat(getComputedStyle(track).columnGap)||8,needed=originals.reduce((sum,c)=>sum+c.getBoundingClientRect().width,0)+(originals.length-1)*gap;
-      const next=needed>methods.clientWidth+1,repeat=next&&!reduced.matches;
+      const next=needed>track.clientWidth+1,repeat=next&&!reduced.matches;
       const phase=cycle?mod(track.scrollLeft-cycle,cycle)/cycle:0;
       overflow=next;methods.dataset.overflow=String(next);track.tabIndex=next?0:-1;
       clones.forEach(c=>c.remove());clones=[];cycle=0;
@@ -226,7 +226,9 @@
       schedule();
     }
     function manual(){last=0;position=track.scrollLeft;expected=position;holdUntil=performance.now()+1500;schedule();}
-    control.addEventListener('click',()=>{paused=!paused;last=0;toggleState();schedule();});
+    function togglePause(){paused=!paused;last=0;toggleState();schedule();}
+    control.addEventListener('click',togglePause);
+    track.addEventListener('keydown',e=>{if(overflow&&!reduced.matches&&[' ','Enter'].includes(e.key)){e.preventDefault();togglePause();}});
     methods.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;last=0;}});
     methods.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;last=0;schedule();}});
     methods.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');last=0;});
@@ -235,7 +237,7 @@
     track.addEventListener('wheel',e=>{if(e.deltaX||e.shiftKey)manual();},{passive:true});
     track.addEventListener('pointerdown',e=>{manual();drag={id:e.pointerId,x:e.clientX,scroll:track.scrollLeft,mouse:e.pointerType==='mouse',moved:false};});
     track.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||!drag.mouse)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5&&!drag.moved){drag.moved=true;track.setPointerCapture(e.pointerId);track.classList.add('is-dragging');}if(drag.moved){e.preventDefault();track.scrollLeft=drag.scroll-dx;}});
-    function end(e){if(!drag||drag.id!==e.pointerId)return;drag=null;track.classList.remove('is-dragging');manual();}
+    function end(e){if(!drag||drag.id!==e.pointerId)return;const tapped=e.type==='pointerup'&&Math.abs(e.clientX-drag.x)<5&&Math.abs(track.scrollLeft-drag.scroll)<3;drag=null;track.classList.remove('is-dragging');manual();if(tapped&&overflow&&!reduced.matches&&e.pointerType!=='mouse')togglePause();}
     track.addEventListener('pointerup',end);track.addEventListener('pointercancel',end);track.addEventListener('lostpointercapture',end);
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=0;schedule();},{threshold:.05}).observe(methods);
     const resize=new ResizeObserver(geometry);resize.observe(methods);originals.forEach(c=>resize.observe(c));

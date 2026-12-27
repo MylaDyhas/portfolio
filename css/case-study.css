@@ -129,10 +129,10 @@
   padding: .1875rem .75rem; white-space: nowrap; max-inline-size: 100%;
 }
 .page-case .case-story-card {
-  display: grid; grid-template-columns: minmax(0,7.625rem) minmax(0,1fr); align-items: center;
+  display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: center;
   gap: clamp(1rem,2.22vw,2rem); min-block-size: clamp(13rem,23vw,20.75rem);
 }
-.page-case .case-story-card__number { font: 600 clamp(2.5rem,6.667vw,6rem)/1.1 var(--font-body); color: var(--ink-muted); }
+.page-case .case-story-card__number { font: 600 clamp(2.25rem,5.6vw,5.25rem)/1.1 var(--font-body); color: var(--ink-muted); white-space:nowrap; overflow-wrap:normal; }
 .page-case .case-story-card h4 { font: 500 clamp(1.0625rem,1.67vw,1.5rem)/1.3 var(--font-display); color: var(--ink); text-transform: uppercase; margin: 0 0 .375rem; }
 .page-case .case-persona { display: flex; flex-direction: column; align-items: start; gap: .75rem; }
 .page-case .case-persona__portrait { inline-size: clamp(4rem,6.944vw,6.25rem); block-size: auto; border-radius: 50%; }
@@ -190,7 +190,7 @@
   .page-case .case-card-grid > .case-card:nth-child(even) { --portfolio-card-delay: 110ms; }
 }
 @media (max-width: 64rem) {
-  .page-case .case-story-card { grid-template-columns: minmax(0,5rem) minmax(0,1fr); }
+  .page-case .case-story-card { grid-template-columns: max-content minmax(0,1fr); }
 }
 @media (width < 48rem) {
   .page-case .case-hero { padding-block-start: 1.5rem; }
@@ -203,8 +203,8 @@
   .page-case .case-diamond::before { inset-block: 0 auto; }
   .page-case .case-diamond::after { inset-block: auto 0; }
   .page-case .case-tags li { white-space: normal; }
-  .page-case .case-story-card { grid-template-columns: minmax(0,4.5rem) minmax(0,1fr); min-block-size: 0; padding: 1.25rem; }
-  .page-case .case-story-card__number { font-size: 3rem; }
+  .page-case .case-story-card { grid-template-columns: max-content minmax(0,1fr); min-block-size: 0; padding: 1.25rem; }
+  .page-case .case-story-card__number { font-size: clamp(2rem,6vw,3rem); }
   .page-case .case-persona { padding: 1.25rem; }
   .page-case .case-app-row .case-list { justify-self: start; }
   .page-case .case-app-row__heading { align-items: start; }
@@ -305,7 +305,7 @@
 .page-case .case-accordion__panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--case-motion); }
 .page-case .case-accordion__panel.is-open { grid-template-rows:1fr; }
 .page-case .case-accordion__inner { min-height:0; overflow:hidden; }
-.page-case .case-accordion__inner > .case-columns { padding:var(--space-16) .5rem var(--space-32); grid-template-columns:minmax(0, 1fr) minmax(0, .85fr); gap:clamp(2rem,4vw,4rem); }
+.page-case .case-accordion__inner > .case-columns { padding:var(--case-related-space) .5rem var(--case-block-space); grid-template-columns:minmax(0, 1fr) minmax(0, .85fr); gap:var(--case-block-space); }
 .page-case .case-accordion__inner .case-copy { max-width:29rem; }
 .page-case .case-accordion__inner .case-list { justify-self:start; width:auto; }
 .page-case .case-accordion__trigger:focus,.page-case .case-carousel__viewport:focus,.page-case .case-carousel button:focus,.page-case .case-nav a:focus { outline:none; }
@@ -380,7 +380,7 @@
   .page-case .case-carousel--screens,.page-case .case-carousel--projects { margin-inline:calc(var(--case-arrow-size)/2); }
   .page-case .case-findings__row p { font-size:1rem; }
   .page-case .case-findings__row { gap:.375rem; grid-template-columns:minmax(0,1fr) 1rem minmax(0,1fr); }
-  .page-case .case-accordion__inner > .case-columns { grid-template-columns:minmax(0,1fr); gap:var(--space-16); }
+  .page-case .case-accordion__inner > .case-columns { grid-template-columns:minmax(0,1fr); gap:var(--case-related-space); }
 }
 @media(prefers-reduced-motion:reduce) {
   .page-case .case-accordion__panel,.page-case .case-accordion__action,.page-case .case-carousel__arrow,.page-case .case-nav ul::before,.page-case .case-nav a { transition:none; }
@@ -460,10 +460,16 @@
   font-size:clamp(.75rem,3.8cqi,1.25rem); padding-inline:clamp(.25rem,1.1cqi,.625rem);
   white-space:nowrap; max-width:none; overflow-wrap:normal;
 }
-@container (max-width:19rem) {
-  .page-case .case-more__stage .project-card__tags { flex-wrap:wrap; }
+@container (max-width:25rem) {
+  /* The title may occupy its own row; the tag strip itself never wraps. */
+  .page-case .case-more__stage .project-card__title,
+  .page-case .case-more__stage .project-card__caption .project-card__tags { grid-column:1/-1; }
+  .page-case .case-more__stage .project-card__caption .project-card__tags { flex-wrap:nowrap; justify-content:flex-start; }
 }
 
+@container (max-width:16rem) {
+  .page-case .case-more__stage .project-card__tag { font-size:clamp(.65rem,4.5cqi,.75rem); padding-inline:.2rem; }
+}
 .page-case .case-more__stage:focus-visible { outline-offset:-.125rem; }
 .page-case .case-more__carousel[data-ellipse="active"] .case-more__stage {
   position:relative; display:block; height:var(--orbit-height,26rem);
@@ -519,6 +525,8 @@
 .page-case .case-carousel__count,
 .page-case .case-accordion__action,
 .page-case .case-findings__row:not(:first-child) > p:first-child { color:var(--case-text-support); }
+.page-case .case-section .section-heading__index,.page-case .case-carousel__count { color:var(--case-text-caption); }
+.page-case .case-nav a:not([aria-current="location"]) { color:var(--case-text-inactive); }
 .page-case .case-findings__row:first-child p,
 .page-case .case-nav a[aria-current="location"],
 .page-case .case-nav a:is(:hover,:focus-visible),
@@ -552,7 +560,7 @@
 .page-case .case-flow picture,.page-case .case-flow picture > img { display:block; inline-size:100%; block-size:auto; }
 .page-case .case-carousel--screens { --carousel-step:3; --visible:3; }
 .page-case .case-carousel__count { font-variant-numeric:tabular-nums; min-inline-size:6ch; font-size:clamp(.875rem,1.15vw,1.0625rem); }
-.page-case .case-methods { position:relative; min-width:0; max-width:100%; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--space-8); }
+.page-case .case-methods { position:relative; min-width:0; max-width:100%; display:grid; grid-template-columns:minmax(0,1fr); align-items:center; }
 .page-case .case-methods__track {
   display:flex; flex-wrap:nowrap; align-items:center; overflow-x:auto; scrollbar-width:none;
   overscroll-behavior-inline:contain; touch-action:pan-x pan-y; gap:var(--space-8);
@@ -561,7 +569,18 @@
 .page-case .case-methods__track::-webkit-scrollbar { display:none; }
 .page-case .case-methods__track > li { flex:0 0 auto; max-width:none; white-space:nowrap; }
 .page-case .case-methods[data-overflow=true] .case-methods__track { mask-image:linear-gradient(90deg,transparent,#000 .8rem,#000 calc(100% - .8rem),transparent); }
-.page-case .case-methods__motion { position:static; margin-inline-start:auto; }
+.page-case .case-methods__motion {
+  position:absolute; inset-inline-end:0; inset-block-start:100%; z-index:2;
+  inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%);
+  background:var(--case-glass-fill); border:0; color:var(--case-glass-ink);
+}
+.page-case .case-methods__motion:focus-visible {
+  inline-size:auto; block-size:auto; clip-path:none; padding:.5rem .75rem;
+  border-radius:var(--radius-panel); outline:.0625rem solid currentColor;
+}
+.page-case .case-methods__motion:focus-visible .visually-hidden:not([hidden]) {
+  position:static; clip-path:none; clip:auto; width:auto; height:auto; overflow:visible; white-space:nowrap; margin:0;
+}
 .page-case .case-methods__motion[hidden] { display:none!important; }
 .page-case .case-methods__track.is-dragging { cursor:grabbing; user-select:none; }
 .page-case .case-methods__track:focus-visible { outline:.0625rem solid var(--caption); outline-offset:.25rem; }
@@ -574,6 +593,25 @@
   }
   .page-case .case-section .section-heading__title { font-size:clamp(2.75rem,5.25vw,4rem); }
   .page-case #overview .section-heading__title,.page-case #challenge .section-heading__title { font-size:clamp(3rem,5.85vw,4.5rem); }
+}
+/* Tablet Figma keeps the two type specimens side by side, followed by
+   full-width light then dark swatches. Mobile retains its own original order. */
+@media (width < 75rem) {
+  .page-case .case-visual-pair { display:none; }
+  .page-case .case-visual-mobile { display:grid; gap:var(--space-8); min-width:0; }
+  .page-case .case-visual-mobile > figure { position:relative; overflow:hidden; margin:0; width:100%; }
+  .page-case .case-visual-mobile__type { aspect-ratio:960/900; }
+  .page-case .case-visual-mobile__palette { aspect-ratio:960/318; }
+  .page-case .case-visual-mobile > figure > img { position:absolute; width:100%; height:auto; max-width:none; clip-path:inset(.25% .32% 0 0); }
+  .page-case .case-visual-mobile__type img { top:0; }
+  .page-case .case-visual-mobile__palette img { bottom:0; }
+  .page-case .case-visual-mobile + .case-subtitle { margin-block-start:var(--case-block-space); }
+}
+@media (48rem <= width < 75rem) {
+  .page-case .case-visual-mobile { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; }
+  .page-case .case-visual-mobile__palette { grid-column:1/-1; }
+  .page-case .case-visual-mobile__palette:nth-child(3) { order:4; }
+  .page-case .case-visual-mobile__palette:nth-child(4) { order:3; margin-block-start:var(--space-8); }
 }
 @media (width < 48rem) {
   .page-case { --case-section-gap:clamp(2.5rem,8vw,3.75rem); --case-heading-space:clamp(1rem,3vw,1.5rem); }
@@ -592,15 +630,6 @@
   .page-case .case-personas__tabs > button[aria-selected="true"] { background:var(--home-pill); color:var(--ink); }
   .page-case .case-personas__tabs > button:focus-visible { outline:.0625rem solid var(--caption); outline-offset:.125rem; }
   .page-case .case-personas .case-persona:not([hidden]) { animation:case-persona-in 220ms ease both; }
-  .page-case .case-visual-pair { display:none; }
-  .page-case .case-visual-mobile { display:grid; gap:var(--space-8); min-width:0; }
-  .page-case .case-visual-mobile > figure { position:relative; overflow:hidden; margin:0; width:100%; }
-  .page-case .case-visual-mobile__type { aspect-ratio:960/900; }
-  .page-case .case-visual-mobile__palette { aspect-ratio:960/318; }
-  .page-case .case-visual-mobile > figure > img { position:absolute; width:100%; height:auto; max-width:none; clip-path:inset(.25% .32% 0 0); }
-  .page-case .case-visual-mobile__type img { top:0; }
-  .page-case .case-visual-mobile__palette img { bottom:0; }
-  .page-case .case-visual-mobile + .case-subtitle { margin-block-start:var(--case-related-space); }
   .page-case .case-carousel--screens {
     --visible:1; --carousel-step:1; --screen-fit:min(72vw,18rem,max(8rem,calc((100svh - 8rem) * .461)));
   }
@@ -615,9 +644,9 @@
   .page-case .case-flow picture > img { aspect-ratio:1541/6324; }
   .page-case .case-more__stage .project-card__caption { grid-template-columns:max-content minmax(0,1fr); }
   .page-case .case-more__stage .project-card__title { font-size:clamp(1rem,4.6vw,1.25rem); }
-  .page-case .case-more__stage .project-card__tags { flex-wrap:wrap; justify-content:flex-start; }
-  .page-case .case-more__stage .project-card__tag { white-space:normal; overflow-wrap:anywhere; }
-  .page-case .case-more__stage .project-card__tags li { min-width:0; max-width:100%; }
+  .page-case .case-more__stage .project-card__caption .project-card__tags { flex-wrap:nowrap; justify-content:flex-start; }
+  .page-case .case-more__stage .project-card__tag { white-space:nowrap; overflow-wrap:normal; }
+  .page-case .case-more__stage .project-card__tags li { flex:0 0 auto; max-width:none; }
 }
 @keyframes case-persona-in { from{opacity:.55}to{opacity:1} }
 @media (prefers-reduced-motion:reduce) {
@@ -682,7 +711,12 @@
 .page-case .case-journey-takeaway { gap:var(--space-12); }
 .page-case .case-journey-takeaway .case-subtitle { font-size:clamp(1.125rem,1.67vw,1.5rem); }
 .page-case .case-visual-pair { gap:var(--space-8); }
-.page-case .case-accordion + .case-subtitle { margin-block-start:var(--case-related-space); }
+.page-case .case-accordion + .case-subtitle { margin-block-start:var(--case-block-separation); }
+.page-case .case-visual-description { max-inline-size:42rem; }
+.page-case .case-section > [data-i18n="case_ui_heading"] { margin-block-start:var(--case-block-space); }
+.page-case .case-section > [data-i18n="case_ui_heading"] + .case-carousel--screens { margin-block-start:var(--case-related-space); }
+.page-case .case-flow { margin-block-start:var(--case-related-space); }
+.page-case .case-journey-takeaway + .case-row { margin-block-start:var(--case-block-separation); }
 .page-case .case-carousel--screens {
   margin-inline:0; --case-arrow-size:clamp(2.75rem,4vw,3.125rem);
   --carousel-gap:var(--case-carousel-gap);
@@ -765,8 +799,8 @@
   .page-case .case-findings__row > p:last-child .case-finding-label { color:var(--case-text-heading); }
   .page-case .case-finding-desktop { display:none; }
   .page-case .case-finding-mobile { display:block; }
-  .page-case .case-story-card { grid-template-columns:minmax(0,3.5rem) minmax(0,1fr); min-block-size:10rem; }
-  .page-case .case-story-card__number { font-size:2.5rem; }
+  .page-case .case-story-card { grid-template-columns:max-content minmax(0,1fr); min-block-size:10rem; }
+  .page-case .case-story-card__number { font-size:clamp(2rem,6.36vw,3rem); }
   .page-case .case-story-card h4 { font-size:clamp(.875rem,3.65vw,1.125rem); }
   .page-case .case-major-heading[data-i18n="case_title_audience"] { font:500 clamp(1.5rem,2.5vw,var(--case-subhead-size))/1.2 var(--font-body); }
   .page-case .case-competitors { gap:.25rem; }
@@ -780,7 +814,16 @@
 /* The diagram export is transparent. Preserve the dark Figma canvas in Light
    as well, so its original grey labels and connecting lines remain legible. */
 :root[data-theme="light"] .page-case .case-flow picture { background:var(--case-primitive-surface); }
-.page-case .case-carousel--screens .case-screen__img { clip-path:none; }
+/* The Figma screen images are raster layers without an editable stroke. Hide
+   only the baked outer antialias/outline, keeping the carousel cell and 8px gap fixed. */
+.page-case .case-carousel--screens .case-screen {
+  aspect-ratio:788/1712; border-radius:15% / 6.9%; overflow:hidden;
+  border:0; box-shadow:none; background:transparent;
+}
+.page-case .case-carousel--screens .case-screen__img {
+  clip-path:none; border-radius:0; display:block; transform:scale(1.018);
+  border:0; outline:0; box-shadow:none; filter:none;
+}
 @media (width < 48rem) {
   /* Translated Cyrillic labels are wider than the original English set.
      Keep their centers mirrored with clearance instead of splitting words. */

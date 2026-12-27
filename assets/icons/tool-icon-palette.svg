@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Preserve source alpha and tonal differences, with light artwork mapped
+       into a contrast-safe neutral range (about #797979 to #202020). -->
+  <filter id="light" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues=".47 .45 .40 .30 .12"/>
+      <feFuncG type="table" tableValues=".47 .45 .40 .30 .12"/>
+      <feFuncB type="table" tableValues=".47 .45 .40 .30 .12"/>
+      <feFuncA type="identity"/>
+    </feComponentTransfer>
+  </filter>
+</svg>

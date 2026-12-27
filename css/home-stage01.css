@@ -323,13 +323,13 @@
     mask: url("../assets/icons/cursor-hand.svg") center/contain no-repeat;
   }
 }
-.page-portfolio .language__list,
-.page-portfolio .language__list button { border-radius: 0; }
-.page-portfolio .language__list button, .page-portfolio .language__list button[aria-pressed=true], .page-portfolio .language__list button:is(:hover,:active) {
-  background: transparent; color: inherit; border: 0; opacity: 1;
+
+.page-portfolio .language__list button {
+  background: transparent; color: inherit; border: 0; opacity: 1; border-radius: calc(var(--radius-panel) * .67);
+  transition: background var(--case-motion), color var(--case-motion);
 }
-/* Both navigation surfaces use identical frosted glass; dark theme reverses the palette. */
-.page-portfolio :is(.language__list, .main-menu) {
+/* Navigation panel retains its approved geometry; the language popover shares glass tokens with carousel controls. */
+.page-portfolio .main-menu {
   background: var(--home-menu-surface);
   color: var(--home-menu-ink);
   border: .0625rem solid var(--home-menu-border);
@@ -338,6 +338,20 @@
   backdrop-filter: blur(1.125rem) saturate(1.12);
   box-shadow: 0 .5rem 1.625rem var(--home-menu-shadow);
 }
+.page-portfolio .language__list {
+  background: var(--glass-menu-fill); color: var(--glass-menu-ink);
+  border: 0; outline: 0; border-radius: var(--radius-panel);
+  -webkit-backdrop-filter: blur(var(--case-glass-blur)) saturate(1.15);
+  backdrop-filter: blur(var(--case-glass-blur)) saturate(1.15);
+  box-shadow: var(--glass-menu-shadow);
+}
+.page-portfolio .language__list button:is([aria-pressed=true],:active,:focus-visible) {
+  color: var(--glass-menu-ink); background: var(--glass-menu-active);
+}
+@media (hover:hover) and (pointer:fine) {
+  .page-portfolio .language__list button:hover { color:var(--glass-menu-ink); background:var(--glass-menu-active); }
+}
+.page-portfolio .language__list button:focus-visible { outline:.0625rem solid currentColor; outline-offset:-.125rem; }
 .page-portfolio:not(.home-keyboard-nav) :is(.language__toggle, .burger-menu, .language__list button, .main-menu a):focus { outline: none; }
 .page-portfolio .language__toggle .pill__body { transition: color 180ms ease, background-color 180ms ease; }
 .page-portfolio .burger-menu::after {
@@ -347,7 +361,6 @@
 }
 .page-portfolio .burger-menu .menu-link__lines span { transition: transform var(--panel-duration) var(--interaction-ease), width var(--panel-duration) var(--interaction-ease), background-color 180ms ease; }
 @media (min-width: 64.0625rem) and (hover: hover) and (pointer: fine) {
-  .page-portfolio .language__list button:hover { color: var(--caption); }
   .page-portfolio .language__toggle:hover { color: var(--caption); opacity: 1; }
   .page-portfolio .language__toggle:hover img { opacity: .65; }
   .page-portfolio .burger-menu:hover::after { transform: scaleX(1); }
@@ -355,7 +368,7 @@
 }
 .page-portfolio .language__toggle:is(:active,[aria-expanded=true]) { color: var(--caption); }
 .page-portfolio .language__toggle:is(:active,[aria-expanded=true]) img { opacity: .65; }
-.page-portfolio .language__list button:active { color: var(--caption); }
+
 .page-portfolio .main-menu a:active { color: var(--caption); }
 .page-portfolio .burger-menu:is(:active,[aria-expanded=true]) .menu-link__lines span { background: var(--caption); }
 .page-portfolio .burger-menu:active::after { transform: scaleX(1); }
