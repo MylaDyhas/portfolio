@@ -74,3 +74,5 @@ System icons: original Figma collection Hugeicons Pro V3, Stroke Rounded (1.5). 
 Altercode UI gallery: manual group navigation, three complete screenshots on desktop, no autoplay or pagination. Keyboard, swipe and drag remain available.
 
 Altercode footer experiment: More Projects is placed above the existing contact footer; the narrative rail ends at Reflection. The heading and link follow the shared 1280px grid.
+
+More Projects 3D experiment: altercode.html?more=manual disables the spatial animation, using a native horizontal gallery; reduced motion and smaller viewports also use manual browsing. Separate Git commits preserve the manual UI and footer placement independently. Pause/resume icons are from the same Hugeicons static icon set.
