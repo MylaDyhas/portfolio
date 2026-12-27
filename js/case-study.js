@@ -86,52 +86,51 @@
     const view=wrapper.querySelector('.case-carousel__viewport'),dots=wrapper.querySelector('.case-carousel__dots');
     const before=wrapper.querySelector('.case-carousel__arrow--prev'),after=wrapper.querySelector('.case-carousel__arrow--next');
     const items=[...view.children];
-    let starts=[],groupIndices=[],groupSize=0,active=0,raf=0,drag=null,squelch=false,settleTimer=0;
-    const stepNumber=wrapper.querySelector("[data-gallery-step]"), screenNumber=wrapper.querySelector("[data-gallery-screens]");
+    let starts=[],groupIndices=[],active=0,raf=0,drag=null,squelch=false,settleTimer=0;
+    const positionNumber=wrapper.querySelector('[data-gallery-position]');
     const motion=()=>reduced.matches?'instant':'smooth';
     function geometry(){
-      const n=Math.max(1,Number(getComputedStyle(wrapper).getPropertyValue('--visible'))||1);
+      const style=getComputedStyle(wrapper);
+      const step=Math.max(1,Number(style.getPropertyValue('--carousel-step'))||3);
       const maximum=Math.max(0,view.scrollWidth-view.clientWidth);
       const first=items[0]?.offsetLeft||0;
-      groupIndices=Array.from({length:Math.ceil(items.length/n)},(_,i)=>Math.min(i*n,Math.max(0,items.length-n)));
-      starts=groupIndices.map(i=>Math.min(maximum,Math.max(0,items[i].offsetLeft-first)));
-      items.forEach((item,i)=>item.classList.toggle("is-group-start",groupIndices.includes(i)));
-      const media=items[0]?.querySelector('.project-card__visual, .case-screen__img')||items[0];
+      const candidates=Array.from({length:Math.ceil(items.length/step)},(_,i)=>Math.min(i*step,items.length-1));
+      starts=[];groupIndices=[];
+      for(const i of candidates){
+        const x=Math.min(maximum,Math.max(0,items[i].offsetLeft-first));
+        if(starts.length&&Math.abs(x-starts.at(-1))<1){groupIndices[groupIndices.length-1]=i;continue;}
+        starts.push(x);groupIndices.push(i);
+      }
+      if(maximum>0&&Math.abs(starts.at(-1)-maximum)>1){starts.push(maximum);groupIndices.push(items.length-1);}
+      items.forEach((item,i)=>item.classList.toggle('is-group-start',candidates.includes(i)));
+      const media=items[0]?.querySelector('.case-screen__img')||items[0];
       if(media){
-        const m=media.getBoundingClientRect(), item=items[0].getBoundingClientRect(), frame=wrapper.getBoundingClientRect();
+        const m=media.getBoundingClientRect(),frame=wrapper.getBoundingClientRect();
+        const inset=matchMedia('(width < 768px)').matches?Math.max(0,(view.clientWidth-media.offsetWidth)/2):0;
         wrapper.style.setProperty('--arrow-y',(m.top-frame.top+m.height/2)+'px');
-        wrapper.style.setProperty('--arrow-inset-start',Math.max(0,m.left-item.left)+'px');
-        wrapper.style.setProperty('--arrow-inset-end',Math.max(0,item.right-m.right)+'px');
+        wrapper.style.setProperty('--arrow-inset-start',inset+'px');
+        wrapper.style.setProperty('--arrow-inset-end',inset+'px');
       }
-      if(dots && (groupSize!==n||dots.children.length!==starts.length)){
-        groupSize=n;
-        dots.replaceChildren(...starts.map((_,i)=>{
-          const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label',String(i+1)+' / '+String(starts.length));dot.addEventListener('click',()=>go(i));return dot;
-        }));
-      }
-      groupSize=n; sync();
+      sync();
     }
     function sync(){
-      const x=view.scrollLeft;
+      const x=view.scrollLeft,max=view.scrollWidth-view.clientWidth;
       let best=0;
       for(let i=1;i<starts.length;i++) if(Math.abs(x-starts[i])<Math.abs(x-starts[best]))best=i;
-      active=best;
-      before.disabled=x<2;after.disabled=x>=view.scrollWidth-view.clientWidth-2;
-      [...(dots?.children||[])].forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
-      if(stepNumber && screenNumber){
-        const first=(groupIndices[active]||0)+1,last=Math.min(items.length,first+groupSize-1);
-        const step=(active+1)+' / '+starts.length;
-        const range=(first===last?String(first):first+'–'+last)+' / '+items.length;
-        if(stepNumber.textContent!==step)stepNumber.textContent=step;
-        if(screenNumber.textContent!==range)screenNumber.textContent=range;
+      active=best;before.disabled=x<2;after.disabled=x>=max-2;
+      if(positionNumber){
+        const atEnd=max>2&&(x>=max-2||(active===starts.length-1&&Math.abs(x-starts[active])<=2));
+        const index=atEnd?items.length:(groupIndices[active]||0)+1;
+        const text=String(index).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
+        if(positionNumber.textContent!==text)positionNumber.textContent=text;
       }
     }
-    function go(i){const target=Math.max(0,Math.min(starts.length-1,i));view.scrollTo({left:starts[target]||0,behavior:motion()});}
+    function go(i,instant=false){const target=Math.max(0,Math.min(starts.length-1,i));view.scrollTo({left:starts[target]||0,behavior:instant?'instant':motion()});if(instant)sync();}
     before.addEventListener('click',()=>go(active-1));after.addEventListener('click',()=>go(active+1));
     function settle(){if(drag||!starts.length)return;sync();if(Math.abs(view.scrollLeft-starts[active])>2)go(active);}
     view.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync();});clearTimeout(settleTimer);settleTimer=setTimeout(settle,180);},{passive:true});
     view.addEventListener('scrollend',settle,{passive:true});
-    view.addEventListener('keydown',e=>{if(e.target!==view)return;let to;if(e.key==='ArrowRight')to=active+1;else if(e.key==='ArrowLeft')to=active-1;else if(e.key==='Home')to=0;else if(e.key==='End')to=starts.length-1;else return;e.preventDefault();go(to);});
+    view.addEventListener('keydown',e=>{if(e.target!==view)return;let to;if(e.key==='ArrowRight')to=active+1;else if(e.key==='ArrowLeft')to=active-1;else if(e.key==='Home')to=0;else if(e.key==='End')to=starts.length-1;else return;e.preventDefault();go(to,e.key==='Home'||e.key==='End');});
     view.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,scroll:view.scrollLeft,id:e.pointerId,moved:false};squelch=false;});
     view.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const delta=e.clientX-drag.x;if(Math.abs(delta)>5&&!drag.moved){drag.moved=true;view.setPointerCapture(e.pointerId);view.classList.add('is-dragging');}if(drag.moved){e.preventDefault();view.scrollLeft=drag.scroll-delta;}});
     function end(e){if(!drag)return;const moved=drag.moved;drag=null;if(moved){squelch=true;view.classList.remove('is-dragging');sync();go(active);setTimeout(()=>squelch=false,350);}}
@@ -144,6 +143,75 @@
   }
 
 
+
+  // Responsive persona tabs, without duplicate persona content.
+  const personas=page.querySelector('.case-personas');
+  if(personas){
+    const small=matchMedia('(width < 768px)'),tabs=[...personas.querySelectorAll('[role=tab]')],panels=[...personas.querySelectorAll('.case-persona')];
+    const tablist=personas.querySelector('[role=tablist]');let chosen=0;
+    function select(i,focusTab=false){
+      chosen=i;tabs.forEach((tab,j)=>{tab.setAttribute('aria-selected',String(j===i));tab.tabIndex=j===i?0:-1;});
+      panels.forEach((panel,j)=>{panel.hidden=small.matches&&i!==j;panel.inert=panel.hidden;if(small.matches){panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tabs[j].id);}else{panel.removeAttribute('role');panel.removeAttribute('aria-labelledby');}});
+      tablist.hidden=!small.matches;if(focusTab)tabs[i].focus();
+    }
+    tabs.forEach((tab,i)=>{
+      tab.addEventListener('click',()=>select(i));
+      tab.addEventListener('keydown',e=>{let j;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();select(j,true);});
+    });
+    small.addEventListener('change',()=>select(chosen));select(0);
+  }
+
+  // Research Methods overflow marquee, sharing the portfolio's native scroll
+  // and compact Hugeicons pause control. Clone only to cover a true overflow.
+  const methods=page.querySelector('.case-methods');
+  if(methods){
+    const track=methods.querySelector('.case-methods__track'),control=methods.querySelector('.case-methods__motion');
+    const originals=[...track.children],labels=control.querySelectorAll('.visually-hidden');
+    let clones=[],cycle=0,position=0,expected=0,overflow=false,paused=false,visible=false,hover=false,focus=false,drag=null,frame=0,last=0,holdUntil=0,settleTimer=0;
+    const mod=(a,n)=>((a%n)+n)%n;
+    function write(x){position=x;track.scrollLeft=x;expected=track.scrollLeft;}
+    function normalized(x){return cycle?cycle+mod(x-cycle,cycle):x;}
+    function clone(node){const c=node.cloneNode(true);c.setAttribute('aria-hidden','true');c.inert=true;c.dataset.marqueeClone='';c.removeAttribute('id');return c;}
+    function toggleState(){control.hidden=!overflow||reduced.matches;control.dataset.paused=String(paused);labels[0].hidden=paused;labels[1].hidden=!paused;}
+    function geometry(){
+      const gap=parseFloat(getComputedStyle(track).columnGap)||8,needed=originals.reduce((sum,c)=>sum+c.getBoundingClientRect().width,0)+(originals.length-1)*gap;
+      const next=needed>methods.clientWidth+1,repeat=next&&!reduced.matches;
+      const phase=cycle?mod(track.scrollLeft-cycle,cycle)/cycle:0;
+      overflow=next;methods.dataset.overflow=String(next);track.tabIndex=next?0:-1;
+      clones.forEach(c=>c.remove());clones=[];cycle=0;
+      if(repeat){
+        const leading=originals.map(clone),trailing=originals.map(clone);
+        clones=[...leading,...trailing];track.prepend(...leading);track.append(...trailing);
+        cycle=originals[0].offsetLeft-leading[0].offsetLeft;
+        if(cycle>0)write(cycle+phase*cycle);
+      }else write(0);
+      toggleState();last=0;schedule();
+    }
+    function eligible(){return overflow&&cycle>0&&!paused&&!reduced.matches&&visible&&!document.hidden&&!hover&&!focus&&!drag;}
+    function schedule(){if(!frame&&eligible())frame=requestAnimationFrame(tick);}
+    function tick(now){
+      frame=0;if(!eligible()){last=0;return;}
+      const dt=last?Math.min(50,now-last):0;last=now;
+      if(now>=holdUntil)write(normalized(position+24*dt/1000));
+      schedule();
+    }
+    function manual(){last=0;position=track.scrollLeft;expected=position;holdUntil=performance.now()+1500;schedule();}
+    control.addEventListener('click',()=>{paused=!paused;last=0;toggleState();schedule();});
+    methods.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;last=0;}});
+    methods.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;last=0;schedule();}});
+    methods.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible');last=0;});
+    methods.addEventListener('focusout',()=>queueMicrotask(()=>{focus=methods.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');last=0;schedule();}));
+    track.addEventListener('scroll',()=>{if(Math.abs(track.scrollLeft-expected)>1){manual();clearTimeout(settleTimer);settleTimer=setTimeout(()=>{if(cycle&&!drag)write(normalized(track.scrollLeft));manual();},160);}},{passive:true});
+    track.addEventListener('wheel',e=>{if(e.deltaX||e.shiftKey)manual();},{passive:true});
+    track.addEventListener('pointerdown',e=>{manual();drag={id:e.pointerId,x:e.clientX,scroll:track.scrollLeft,mouse:e.pointerType==='mouse',moved:false};});
+    track.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||!drag.mouse)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5&&!drag.moved){drag.moved=true;track.setPointerCapture(e.pointerId);track.classList.add('is-dragging');}if(drag.moved){e.preventDefault();track.scrollLeft=drag.scroll-dx;}});
+    function end(e){if(!drag||drag.id!==e.pointerId)return;drag=null;track.classList.remove('is-dragging');manual();}
+    track.addEventListener('pointerup',end);track.addEventListener('pointercancel',end);track.addEventListener('lostpointercapture',end);
+    new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=0;schedule();},{threshold:.05}).observe(methods);
+    const resize=new ResizeObserver(geometry);resize.observe(methods);originals.forEach(c=>resize.observe(c));
+    const language=new MutationObserver(geometry);originals.forEach(c=>language.observe(c,{childList:true,characterData:true,subtree:true}));
+    document.fonts.ready.then(geometry);reduced.addEventListener('change',geometry);document.addEventListener('visibilitychange',()=>{last=0;schedule();});geometry();
+  }
   // A single closed sequence of real project cards. Calculate every projected edge
   // before laying out its neighbour; the same screen-space gap survives perspective.
   const orbit=page.querySelector('[data-ellipse-carousel]');
@@ -152,6 +220,7 @@
     const toggle=page.querySelector('.case-more__motion');
     const cards=[...stage.querySelectorAll(':scope > .project-card')];
     const desktop=matchMedia('(min-width:75rem)');
+    const mobile=matchMedia('(width < 768px)');
     const manualPreview=new URLSearchParams(location.search).get('more')==='manual';
     const count=cards.length, mod=(x,n)=>((x%n)+n)%n;
     let active=false,anchor=0,anchorX=0,width=0,cardWidth=0,perspective=1,gap=12,frame=0,last=0;
@@ -166,8 +235,9 @@
     function poseAt(x){
       // Front faces are flat at the centre, outer edges approach the viewer:
       // mirrored, gently concave arc as in the visual reference.
+      const intensity=mobile.matches ? .38 : desktop.matches ? 1 : .75;
       const a=Math.asin(Math.max(-.84,Math.min(.84,x/(width*.90))));
-      const z=width*.48*(1-Math.cos(a)),turn=-a*.52;
+      const z=width*.48*intensity*(1-Math.cos(a)),turn=-a*.52*intensity;
       // x is the desired projected centre, not the pre-perspective translation.
       const worldX=x*(perspective-z)/perspective;
       const half=cardWidth/2,c=Math.cos(turn),s=Math.sin(turn);
@@ -210,7 +280,8 @@
       if(!active)return;
       const w=orbit.clientWidth;if(!w)return;
       if(width)anchorX*=w/width;width=w;
-      stage.style.setProperty('--orbit-card-width',Math.min(600,w*.30)+'px');
+      const size=mobile.matches?Math.min(320,w*.76):desktop.matches?Math.min(600,w*.30):Math.min(420,w*.39);
+      stage.style.setProperty('--orbit-card-width',size+'px');
       perspective=Math.max(1000,w*1.65);
       stage.style.setProperty('--orbit-perspective',perspective+'px');
       cardWidth=parseFloat(getComputedStyle(cards[0]).width)||cards[0].offsetWidth;
@@ -244,7 +315,7 @@
       else {anchorX=0;render();}
     }
     function mode(){
-      const next=desktop.matches&&!reduced.matches&&!manualPreview;
+      const next=!reduced.matches&&!manualPreview;
       if(next===active){updateToggle();return;}
       active=next;tween=null;last=0;drag=null;stage.classList.remove('is-dragging');
       if(active){stage.scrollLeft=0;orbit.dataset.ellipse='active';geometry();}
@@ -260,12 +331,12 @@
     orbit.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;last=0;schedule();}});
     const section=orbit.closest('.case-more');
     section.addEventListener('focusin',e=>{
-      focus=true;last=0;const card=e.target.closest('.project-card');
+      focus=e.target.matches(':focus-visible');last=0;const card=e.target.closest('.project-card');
       if(active&&card&&e.target.matches(':focus-visible'))center(cards.indexOf(card));
     });
-    section.addEventListener('focusout',()=>queueMicrotask(()=>{focus=section.contains(document.activeElement);last=0;schedule();}));
+    section.addEventListener('focusout',()=>queueMicrotask(()=>{focus=section.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');last=0;schedule();}));
     stage.addEventListener('keydown',e=>{
-      if(e.target!==stage||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
+      if(e.target!==stage||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();focus=true;
       if(active){
         if(e.key==='Home')center(0);
         else if(e.key==='End')center(count-1);
@@ -303,7 +374,7 @@
     stage.addEventListener('dragstart',e=>e.preventDefault());
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=0;schedule();},{threshold:.05}).observe(orbit);
     const resize=new ResizeObserver(geometry);resize.observe(orbit);cards.forEach(c=>resize.observe(c));
-    desktop.addEventListener('change',mode);reduced.addEventListener('change',mode);
+    desktop.addEventListener('change',geometry);mobile.addEventListener('change',geometry);reduced.addEventListener('change',mode);
     document.addEventListener('visibilitychange',()=>{last=0;schedule();});
     mode();
   }

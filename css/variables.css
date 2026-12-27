@@ -61,7 +61,7 @@
   --case-hero-size: 8rem;
   --case-grid-max: var(--content-max);
   --case-rail-width: clamp(7.5rem,15vw,13.5rem);
-  --case-rail-gap: 2rem; /* 32px, without widening the intrinsic navigation rail */
+  --case-rail-gap: var(--space-8); /* latest responsive spec: intrinsic rail + 8px */
   --case-carousel-gap: .5rem;
   --case-motion: 260ms ease;
   --case-section-space: clamp(4rem,8.333vw,7.5rem);
