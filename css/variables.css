@@ -38,6 +38,7 @@
   --fs-hero: clamp(3rem, 6.667vw, 6rem);
   --transition: 150ms ease-out;
   --tool-icon-tone: none;
+  --tool-nocode-tone: none;
 }
 
 
@@ -123,4 +124,7 @@
 }
 
 /* Map the original light artwork into a contrast-safe multitone light palette. */
-:root[data-theme="light"] { --tool-icon-tone: url("../assets/icons/tool-icon-palette.svg#light"); }
+:root[data-theme="light"] {
+  --tool-icon-tone: url("../assets/icons/tool-icon-palette.svg#light");
+  --tool-nocode-tone: url("../assets/icons/tool-icon-palette.svg#light-nocode");
+}
