@@ -368,8 +368,8 @@
 .page-portfolio .language__list button { position: relative; }
 .page-portfolio .main-menu__label::after, .page-portfolio .language__list button::after {
   content: ""; position: absolute; inset: auto 0 -.1875rem; height: .125rem;
-  border-radius: .5rem; background: var(--caption); transform: scaleX(0); transform-origin: left center;
-  transition: transform 280ms cubic-bezier(.22,.61,.36,1); pointer-events: none;
+  border-radius: .5rem; background: linear-gradient(90deg, var(--underline-start), var(--underline-end)); transform: scaleX(0); transform-origin: left center;
+  opacity:0; transition: transform 380ms cubic-bezier(.22,.61,.36,1), opacity 380ms ease; pointer-events: none;
 }
 .page-portfolio .language__list button::after { inset: auto .75rem .25rem; }
 @media (min-width: 64.0625rem) and (hover: hover) and (pointer: fine) {
@@ -438,16 +438,16 @@
 .page-portfolio .projects-note .text-action { margin-block-start: .5rem; }
 /* Keep each text link's line under the label, outside the anonymous grid row. */
 .page-portfolio a.text-action { position: relative; padding-block: .5rem; }
-.page-portfolio a.text-action::after {
+ .page-portfolio a.text-action::after {
   position: absolute; inset: auto var(--space-16) .25rem; width: auto; height: .125rem;
-  margin: 0; background: var(--caption); transform: scaleX(0); transform-origin: left center;
-  transition: transform 280ms cubic-bezier(.22,.61,.36,1);
+  margin: 0; background: linear-gradient(90deg, var(--underline-start), var(--underline-end)); transform: scaleX(0); transform-origin: left center;
+  opacity:0; transition: transform 380ms cubic-bezier(.22,.61,.36,1), opacity 380ms ease;
 }
 @media (min-width: 64.0625rem) and (hover: hover) and (pointer: fine) {
-  .page-portfolio a.text-action:hover::after { transform: scaleX(1); }
+  .page-portfolio a.text-action:hover::after { transform: scaleX(1); opacity:1; }
 }
-@media (max-width: 64rem) { .page-portfolio a.text-action:hover:not(:focus-visible)::after { transform: scaleX(0); } }
-.page-portfolio a.text-action:is(:focus-visible,:active)::after { transform: scaleX(1); }
+@media (max-width: 64rem) { .page-portfolio a.text-action:hover:not(:focus-visible)::after { transform: scaleX(0); opacity:0; } }
+.page-portfolio a.text-action:is(:focus-visible,:active)::after { transform: scaleX(1); opacity:1; }
 @media (prefers-reduced-motion: reduce) { .page-portfolio a.text-action::after { transition: none; } }
 .page-portfolio .about { margin-block-start: 7.5rem; gap: 3rem; }
 .page-portfolio .about__copy { font-size: 3rem; line-height: 5rem; }
@@ -654,3 +654,15 @@
 @media (max-width: 45.3125rem) {
   .page-portfolio .header__logo .header__brand-mark { inline-size: 2.625rem; block-size: 1.75rem; }
 }
+
+.page-portfolio .case-accordion__action::after {
+  content:""; position:absolute; inset-inline:0; bottom:-.2rem; height:.125rem;
+  background:linear-gradient(90deg,var(--underline-start),var(--underline-end));
+  border-radius:.5rem; transform:scaleX(0); transform-origin:left center; opacity:0;
+  transition:transform 380ms cubic-bezier(.22,.61,.36,1),opacity 380ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .page-portfolio .case-accordion__trigger:hover .case-accordion__action::after { transform:scaleX(1); opacity:1; }
+}
+.page-portfolio .case-accordion__trigger:is(:focus-visible,:active,[aria-expanded=true]) .case-accordion__action::after { transform:scaleX(1); opacity:1; }
+@media (prefers-reduced-motion:reduce) { .page-portfolio .case-accordion__action::after { transition:none; } }

@@ -64,4 +64,9 @@
   --case-rail-gap: var(--space-8);
   --case-carousel-gap: .5rem;
   --case-motion: 260ms ease;
+  --case-section-space: clamp(4rem,8.333vw,7.5rem);
+  --case-block-space: clamp(2.5rem,4.445vw,4rem);
+  --case-heading-space: clamp(1.5rem,2.222vw,2rem);
+  --case-related-space: clamp(1rem,1.667vw,1.5rem);
+  --case-block-separation: calc(var(--case-block-space) - var(--case-heading-space));
 }

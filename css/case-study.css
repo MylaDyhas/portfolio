@@ -218,8 +218,8 @@
 
 /* Altercode desktop refinement — Figma 549:25852, 1440 / 1280 grid. */
 .page-case {
-  --case-gap: var(--space-32);
-  --case-section-gap: var(--space-60);
+  --case-gap: var(--case-block-space);
+  --case-section-gap: var(--case-section-space);
   --case-card: var(--case-primitive-page);
   --case-card-hover: var(--case-primitive-surface);
   --case-story-final: var(--case-primitive-footer);
@@ -243,9 +243,9 @@
 .page-case .case-hero > .case-media { margin-block-start: var(--space-24); }
 .page-case .case-narrative, .page-case .case-content { min-inline-size: 0; display: grid; align-items:start; gap: var(--case-section-gap); }
 .page-case .case-nav { display:none; }
-.page-case .case-section { scroll-margin-block-start: calc(max(0rem, var(--home-header-height) - 4.75rem) + 1rem); gap: var(--case-gap); }
+.page-case .case-section { scroll-margin-block-start: calc(max(0rem, var(--home-header-height) - 4.75rem) + 1rem); gap: var(--case-heading-space); }
 .page-case .case-section > .section-heading {
-  padding-block-start: var(--space-24);
+  padding-block-start: 0;
 }
 .page-case .case-section .section-heading__title { font: 400 clamp(2.75rem,4.445vw,var(--case-major-size))/1 var(--font-display); letter-spacing:-.04em; }
 .page-case #overview .section-heading__title, .page-case #challenge .section-heading__title {
@@ -254,13 +254,13 @@
 .page-case .section-heading__index { font-size: clamp(.875rem,1.389vw,var(--case-marker-size)); color:var(--caption); }
 .page-case .case-major-heading {
   font:400 clamp(2.375rem,4.445vw,var(--case-major-size))/1.12 var(--font-display);
-  letter-spacing:-.04em; margin: var(--space-24) 0 0;
+  letter-spacing:-.04em; margin:0;
 }
 .page-case .case-subtitle { font:500 clamp(1.5rem,2.5vw,var(--case-subhead-size))/1.2 var(--font-body); color:var(--ink-soft); }
 .page-case .case-copy { font:400 clamp(1.0625rem,1.389vw,var(--case-copy-size))/1.6 var(--font-body); color:var(--ink-muted); }
 .page-case .case-row + .case-row { margin-block-start:0; }
-.page-case .case-editorial { display:grid; gap:var(--space-32); }
-.page-case .case-editorial .case-editorial__block { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-16); max-inline-size: 42rem; }
+.page-case .case-editorial { display:grid; gap:var(--case-block-space); }
+.page-case .case-editorial .case-editorial__block { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--case-related-space); max-inline-size: 42rem; }
 .page-case .case-diamond { min-block-size:clamp(8rem,18vw,16.25rem); }
 .page-case .case-diamond::before { background:var(--footer); }
 .page-case .case-diamond::after { background:var(--case-card); }
@@ -300,9 +300,8 @@
   text-transform:uppercase; background:transparent; cursor:pointer;
   transition:color var(--case-motion);
 }
-.page-case .case-accordion__action { flex:none; white-space:nowrap; text-transform:none; font:400 clamp(1rem, 1.25vw, 1.125rem)/1.4 var(--font-display); color:var(--ink-muted); text-underline-offset:.25em; transition:color var(--case-motion); }
-.page-case .case-accordion__trigger:is(:hover,:active,:focus-visible) .case-accordion__action { color:var(--ink); text-decoration:underline; }
-.page-case .case-accordion__trigger[aria-expanded=true] .case-accordion__action { text-decoration:underline; }
+.page-case .case-accordion__action { flex:none; white-space:nowrap; text-transform:none; font:400 clamp(1rem, 1.25vw, 1.125rem)/1.4 var(--font-display); color:var(--ink-muted); position:relative; transition:color var(--case-motion); }
+.page-case .case-accordion__trigger:is(:hover,:active,:focus-visible) .case-accordion__action { color:var(--ink); }
 .page-case .case-accordion__panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--case-motion); }
 .page-case .case-accordion__panel.is-open { grid-template-rows:1fr; }
 .page-case .case-accordion__inner { min-height:0; overflow:hidden; }
@@ -310,7 +309,7 @@
 .page-case .case-accordion__inner .case-copy { max-width:29rem; }
 .page-case .case-accordion__inner .case-list { justify-self:start; width:auto; }
 .page-case .case-accordion__trigger:focus,.page-case .case-carousel__viewport:focus,.page-case .case-carousel button:focus,.page-case .case-nav a:focus { outline:none; }
-.page-case .case-carousel:has(.case-carousel__viewport:focus-visible) .case-carousel__dots button[aria-current=true]::before { transform:scale(1.5); }
+.page-case .case-carousel__viewport:focus-visible { outline:.0625rem solid var(--caption); outline-offset:.25rem; }
 .page-case .case-carousel__dots button:focus-visible::before { opacity:1; background:var(--ink); transform:scale(1.5); }
 .page-case .case-nav a:focus-visible { color:var(--ink); text-decoration:underline; text-underline-offset:.2em; }
 .page-case .case-carousel { position:relative; min-width:0; --visible:3; --carousel-gap:var(--case-carousel-gap); }
@@ -324,8 +323,9 @@
 .page-case .case-carousel__viewport.is-dragging { cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; user-select:none; }
 .page-case .case-carousel__viewport > * {
   flex:0 0 calc((100% - (var(--visible) - 1) * var(--carousel-gap)) / var(--visible)); min-inline-size:0;
-  max-inline-size:none; scroll-snap-align:start;
+  max-inline-size:none; scroll-snap-align:none;
 }
+.page-case .case-carousel__viewport > .is-group-start { scroll-snap-align:start; }
 .page-case .case-carousel__viewport > .case-screen { margin:0; width:auto; }
 .page-case .case-screen__img { display:block; width:100%; height:auto; aspect-ratio:393/852; object-fit:contain; border-radius:15.2% / 7%; clip-path:inset(.3% .45% .65% round 15% / 6.9%); background:transparent; border:0; outline:none; box-shadow:none; }
 .page-case .case-carousel--projects { --visible:2; --carousel-gap:var(--space-8); margin-inline:calc(var(--case-arrow-size)/2); }
@@ -393,10 +393,22 @@
 .page-case .case-accordion__trigger { font-weight:400; }
 .page-case .case-story-card__number { font-weight:500; }
 
-/* Experimental infinite UI lane; the ordinary carousel remains intact for smaller widths and ?carousel=manual. */
-.page-case .case-carousel[data-carousel-mode="loop"] .case-carousel__viewport { scroll-snap-type:none; scroll-behavior:auto; }
-.page-case .case-carousel[data-carousel-mode="loop"] .case-carousel__dots { display:none; }
-.page-case .case-carousel[data-carousel-mode="loop"]:has(.case-carousel__viewport:focus-visible) .case-carousel__motion-toggle { color:var(--ink); text-decoration:underline; }
-.page-case .case-carousel__motion-toggle { display:block; margin:var(--space-16) auto 0; padding:.25rem .5rem; border:0; background:transparent; color:var(--caption); font:400 .875rem/1.4 var(--font-body); cursor:pointer; text-underline-offset:.2em; }
-.page-case .case-carousel__motion-toggle:is(:hover,:focus-visible) { color:var(--ink); text-decoration:underline; }
-.page-case .case-carousel__motion-toggle[hidden], .page-case .case-carousel__motion-toggle span[hidden] { display:none; }
+/* Editorial rhythm: a single vertical spacing system; related content stays close. */
+.page-case .case-section > :is(.case-major-heading,.case-subtitle):not(:nth-child(2)),
+.page-case .case-section > :is(.case-editorial,.case-accordion,.case-carousel):not(:nth-child(2)) {
+  margin-block-start: var(--case-block-separation);
+}
+.page-case .case-section > .section-heading + * { margin-block-start:0; }
+.page-case .case-section > .case-subtitle + .case-row { margin-block-start:0; }
+.page-case .case-columns { gap:var(--case-heading-space); }
+.page-case .case-accordion__action::after { inset-inline:0; bottom:-.2rem; }
+.page-case .case-carousel--projects .project-card__caption { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-8); padding-inline:0; }
+.page-case .case-carousel--projects .project-card__title { white-space:normal; overflow-wrap:anywhere; flex:0 1 auto; }
+.page-case .case-carousel--projects .project-card__tags { width:auto; flex:1 1 auto; flex-wrap:wrap; justify-content:flex-start; min-width:0; }
+.page-case .case-carousel--projects .project-card__tags li { min-width:0; max-width:100%; }
+.page-case .case-carousel--projects .project-card__tag { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+@media (max-width:56.1875rem) {
+  .page-case { --case-section-gap:var(--space-60); --case-gap:var(--space-32); }
+  .page-case .case-section { gap:var(--space-32); }
+  .page-case .case-section > :is(.case-major-heading,.case-subtitle,.case-editorial,.case-accordion,.case-carousel) { margin-block-start:0; }
+}
