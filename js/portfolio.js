@@ -263,7 +263,7 @@ async function setLocale(code, persist = true) {
   const revision = ++localeRevision;
   try {
     if (!localeCache.has(code)) {
-      const response = await fetch('assets/locales/' + code + '.json?v=20261227-fluid-final');
+      const response = await fetch('assets/locales/' + code + '.json?v=20261228-cv-locales');
       if (!response.ok) throw new Error('Language file could not be loaded: ' + code);
       localeCache.set(code, await response.json());
     }
@@ -274,6 +274,7 @@ async function setLocale(code, persist = true) {
     for (const [selector, data, attribute] of [
       ['[data-i18n]', 'i18n', null],
       ['[data-i18n-label]', 'i18nLabel', 'aria-label'],
+      ['[data-i18n-title]', 'i18nTitle', 'title'],
       ['[data-i18n-alt]', 'i18nAlt', 'alt']
     ]) {
       for (const el of document.querySelectorAll(selector)) {
@@ -282,6 +283,10 @@ async function setLocale(code, persist = true) {
         if (attribute) el.setAttribute(attribute, value);
         else el.textContent = value;
       }
+    }
+    const cvLanguage = code === 'de' ? 'DE' : 'EN';
+    for (const cv of document.querySelectorAll('.social-button--cv')) {
+      cv.setAttribute('href', 'assets/cv/Liudmyla-Dyhas-CV-' + cvLanguage + '.pdf');
     }
     selectedLanguage.textContent = ids[code];
     languageButton.setAttribute('aria-label', messages.language + ': ' + ids[code]);
