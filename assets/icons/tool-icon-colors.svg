@@ -60,14 +60,14 @@
     <feFlood flood-color="#327b45" result="tint"/>
     <feComposite in="tint" in2="SourceAlpha" operator="in"/>
   </filter>
-  <!-- Exact user palette #0DBE0D / #A4FAA4; both themes use the same two
+  <!-- Exact user palette #016E01 / #A4FAA4; both themes use the same two
        colors. Source alpha and the original four-sector geometry are retained. -->
   <filter id="nocode-two-tone" color-interpolation-filters="sRGB">
     <feColorMatrix type="saturate" values="0"/>
     <feComponentTransfer>
-      <feFuncR type="discrete" tableValues="0.05098039 0.05098039 0.05098039 0.05098039 0.64313725"/>
-      <feFuncG type="discrete" tableValues="0.74509804 0.74509804 0.74509804 0.74509804 0.98039216"/>
-      <feFuncB type="discrete" tableValues="0.05098039 0.05098039 0.05098039 0.05098039 0.64313725"/>
+      <feFuncR type="discrete" tableValues="0.00392157 0.00392157 0.00392157 0.00392157 0.64313725"/>
+      <feFuncG type="discrete" tableValues="0.43137255 0.43137255 0.43137255 0.43137255 0.98039216"/>
+      <feFuncB type="discrete" tableValues="0.00392157 0.00392157 0.00392157 0.00392157 0.64313725"/>
       <feFuncA type="linear" slope="1.008" intercept="0"/>
     </feComponentTransfer>
   </filter>
