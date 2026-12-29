@@ -501,26 +501,26 @@
 .page-portfolio .footer__nav .pill:active { transform: scale(.98); }
 .page-portfolio .footer__credit { padding-block: 1rem; font: 400 .75rem/1.4 var(--font-body); color: var(--caption); min-height: 3.9375rem; }
 .page-portfolio:lang(en) .footer__credit p:first-child, .page-portfolio:lang(en) .projects-note>p { text-transform: capitalize; }
-.page-portfolio .footer__cta .pill {
+.page-portfolio :is(.footer__cta, .contact-form__actions) .pill {
   position: relative; isolation: isolate; overflow: hidden;
   border: .09375rem solid var(--ink-soft); color: var(--ink-soft);
   background: transparent;
   min-height: 3.75rem;
   transition: color 320ms ease, transform var(--state-duration);
 }
-.page-portfolio .footer__cta .pill::before {
+.page-portfolio :is(.footer__cta, .contact-form__actions) .pill::before {
   content: ""; z-index: -1; position: absolute; inset: 0;
   background: var(--ink-soft); transform: scaleY(0); transform-origin: bottom;
   transition: transform 360ms cubic-bezier(.22,.61,.36,1);
 }
-.page-portfolio .footer__cta .pill__body { background: transparent; }
+.page-portfolio :is(.footer__cta, .contact-form__actions) .pill__body { background: transparent; }
 @media (hover: hover) {
-  .page-portfolio .footer__cta .pill:hover { color: var(--surface); opacity: 1; }
-  .page-portfolio .footer__cta .pill:hover::before { transform: scaleY(1); }
+  .page-portfolio :is(.footer__cta, .contact-form__actions) .pill:hover { color: var(--surface); opacity: 1; }
+  .page-portfolio :is(.footer__cta, .contact-form__actions) .pill:hover::before { transform: scaleY(1); }
 }
-.page-portfolio .footer__cta .pill:is(:active, :focus-visible) { color: var(--surface); opacity: 1; }
-.page-portfolio .footer__cta .pill:is(:active, :focus-visible)::before { transform: scaleY(1); }
-.page-portfolio .footer__cta .pill:active { transform: scale(.98); }
+.page-portfolio :is(.footer__cta, .contact-form__actions) .pill:is(:active, :focus-visible) { color: var(--surface); opacity: 1; }
+.page-portfolio :is(.footer__cta, .contact-form__actions) .pill:is(:active, :focus-visible)::before { transform: scaleY(1); }
+.page-portfolio :is(.footer__cta, .contact-form__actions) .pill:active { transform: scale(.98); }
 @media (max-width: 75rem) {
   .page-portfolio .project-card__caption { min-height: 4.1875rem; padding-inline: clamp(0rem, 1vw, 1rem) 0; gap: .5rem; }
   .page-portfolio .projects-note { margin-block-start: 3rem; }
@@ -551,8 +551,8 @@
   .page-portfolio .footer__cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; min-height: 5.5rem; }
   .page-portfolio .footer__cta::before { display: none; }
   .page-portfolio .footer__cta h2 { font-size: 1.5rem; line-height: 1.75rem; text-align: center; }
-  .page-portfolio .footer__cta .pill { min-height: 3.25rem; }
-  .page-portfolio .footer__cta .pill__body { height: 2.5rem; padding: 0 1rem; font-size: 1rem; }
+  .page-portfolio :is(.footer__cta, .contact-form__actions) .pill { min-height: 3.25rem; }
+  .page-portfolio :is(.footer__cta, .contact-form__actions) .pill__body { height: 2.5rem; padding: 0 1rem; font-size: 1rem; }
   .page-portfolio .footer .social { padding: 1rem 0; justify-content: center; }
   .page-portfolio .footer__nav { padding: .5rem 0; min-height: 4.25rem; }
   .page-portfolio .footer__nav .pill { padding: .25rem; min-height: 3.25rem; }

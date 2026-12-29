@@ -12,13 +12,14 @@
   <link rel="stylesheet" href="css/interactive.css?v=20261226-0821">
   <link rel="stylesheet" href="css/responsive.css?v=20261226-0738">
   <link rel="stylesheet" href="css/cursor.css?v=20261226-0852">
-  <link rel="stylesheet" href="css/home-stage01.css?v=20261229-visual-hover">
+  <link rel="stylesheet" href="css/home-stage01.css?v=20261229-contact-form">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch {}</script>
-  <script defer src="js/portfolio.js?v=20261229-coming-soon"></script>
+  <script defer src="js/portfolio.js?v=20261229-contact-form-zossen"></script>
   <script defer src="js/cursor.js?v=20261226-0852"></script>
   <script defer src="js/home-stage01.js?v=20261229-hero-148"></script>
-  <link rel="stylesheet" href="css/contact.css?v=20261226-0945">
+  <link rel="stylesheet" href="css/contact.css?v=20261229-contact-headings">
   <link rel="stylesheet" href="css/inner-hero.css?v=20261229-hero-148">
+  <script defer src="js/contact-form.js?v=20261229-contact-form"></script>
 </head>
 <body class="page-contact page-portfolio">
   <div class="site" id="contact-page">
@@ -79,12 +80,79 @@
           </div>
           <a class="text-action" href="projects.html" data-i18n="view_projects">View Projects</a>
         </section>
+        <section class="contact-connect" id="get-in-touch" aria-labelledby="contact-connect-heading">
+          <header class="section-heading">
+            <div class="section-heading__meta">
+              <h2 class="section-heading__index" id="contact-connect-heading" data-i18n="contact_connect_index">02 / Get in touch</h2>
+              <div class="marquee" role="button" tabindex="0" aria-pressed="false" data-i18n-label="pause" aria-label="Pause scrolling text" aria-describedby="strip-contact_connect_themes">
+                <div class="marquee__viewport" aria-hidden="true"><div class="marquee__track">
+                  <span class="marquee__cycle"><span data-i18n="contact_connect_themes">Email • LinkedIn • Telegram • Location</span><span class="marquee__separator">•</span><span data-i18n="contact_connect_themes">Email • LinkedIn • Telegram • Location</span><span class="marquee__separator">•</span><span data-i18n="contact_connect_themes">Email • LinkedIn • Telegram • Location</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="contact_connect_themes">Email • LinkedIn • Telegram • Location</span><span class="marquee__separator">•</span><span data-i18n="contact_connect_themes">Email • LinkedIn • Telegram • Location</span><span class="marquee__separator">•</span><span data-i18n="contact_connect_themes">Email • LinkedIn • Telegram • Location</span><span class="marquee__separator">•</span></span>
+                </div></div>
+                <p class="visually-hidden" id="strip-contact_connect_themes" data-i18n="contact_connect_themes">Email • LinkedIn • Telegram • Location</p>
+              </div>
+            </div>
+          </header>
+          <div class="contact-connect__grid">
+            <div class="contact-connect__column">
+              <h3 class="contact-connect__title" id="contact-form-title" data-i18n="contact_send_label">Send a message</h3>
+              <form class="contact-form" id="contact-form" aria-labelledby="contact-form-title" action="mailto:dygas11@gmail.com" method="post" enctype="text/plain">
+                <div class="contact-form__field">
+                  <label for="contact-name" data-i18n="contact_name">Name</label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name" data-i18n-placeholder="contact_name_placeholder" aria-describedby="contact-name-error">
+                  <p class="contact-form__error" id="contact-name-error" data-i18n="contact_name_error" hidden>Please enter your name.</p>
+                </div>
+                <div class="contact-form__field">
+                  <label for="contact-email" data-i18n="contact_email">Email</label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="Your email address" data-i18n-placeholder="contact_email_placeholder" aria-describedby="contact-email-error">
+                  <p class="contact-form__error" id="contact-email-error" data-i18n="contact_email_error" hidden>Please enter a valid email address.</p>
+                </div>
+                <div class="contact-form__field">
+                  <label for="contact-subject" data-i18n="contact_subject">Subject</label>
+                  <input id="contact-subject" name="subject" type="text" required maxlength="160" placeholder="What would you like to discuss?" data-i18n-placeholder="contact_subject_placeholder" aria-describedby="contact-subject-error">
+                  <p class="contact-form__error" id="contact-subject-error" data-i18n="contact_subject_error" hidden>Please enter a subject.</p>
+                </div>
+                <div class="contact-form__field">
+                  <label for="contact-text" data-i18n="contact_message">Message</label>
+                  <textarea id="contact-text" name="message" rows="6" required maxlength="2000" placeholder="Tell me about your opportunity or project." data-i18n-placeholder="contact_message_placeholder" aria-describedby="contact-text-error"></textarea>
+                  <p class="contact-form__error" id="contact-text-error" data-i18n="contact_message_error" hidden>Please enter your message.</p>
+                </div>
+                <div class="contact-form__actions">
+                  <button class="pill pill--outline" type="submit"><span class="pill__body"><span data-i18n="contact_send_button">Send Message</span></span></button>
+
+                </div>
+                <div class="contact-form__status" role="status" aria-live="polite">
+                  <p id="contact-form-draft" data-i18n="contact_form_draft" hidden>Your message has not been sent yet. Complete the send in your email app, or contact me using the email link.</p>
+                </div>
+              </form>
+            </div>
+            <div class="contact-connect__column contact-connect__details">
+              <h3 class="contact-connect__title" id="contact-details-title" data-i18n="contact_details_label">Contact details</h3>
+              <dl class="contact-details" aria-labelledby="contact-details-title">
+                <div class="contact-details__row">
+                  <dt><span data-i18n="contact_email">Email</span></dt>
+                  <dd><a class="contact-details__link social-button" href="mailto:dygas11@gmail.com"><img class="contact-details__icon social-button__outline" src="assets/icons/email.svg" alt="" width="24" height="24"><img class="contact-details__icon social-button__filled" src="assets/icons/email-filled.svg" alt="" width="24" height="24">dygas11@gmail.com</a></dd>
+                </div>
+                <div class="contact-details__row">
+                  <dt><span>LinkedIn</span></dt>
+                  <dd><a class="contact-details__link social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" target="_blank" rel="noopener noreferrer"><img class="contact-details__icon social-button__outline" src="assets/icons/linkedin.svg" alt="" width="24" height="24"><img class="contact-details__icon social-button__filled" src="assets/icons/linkedin-filled.svg" alt="" width="24" height="24">Liudmyla Dyhas</a></dd>
+                </div>
+                <div class="contact-details__row">
+                  <dt><span>Telegram</span></dt>
+                  <dd><a class="contact-details__link social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer"><img class="contact-details__icon social-button__outline" src="assets/icons/telegram.svg" alt="" width="24" height="24"><img class="contact-details__icon social-button__filled" src="assets/icons/telegram-filled.svg" alt="" width="24" height="24">@mila_yaus</a></dd>
+                </div>
+                <div class="contact-details__row contact-details__row--location">
+                  <dt><span data-i18n="contact_location">Location</span></dt>
+                  <dd><a class="contact-details__link social-button" href="https://www.google.com/maps/search/?api=1&amp;query=15806%20Zossen%2C%20Germany" target="_blank" rel="noopener noreferrer"><svg class="contact-details__icon contact-details__pin social-button__outline" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><svg class="contact-details__icon social-button__filled" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 1.25a8.75 8.75 0 0 0-8.75 8.75c0 3.04 2.26 6.2 4.31 8.57 1.05 1.21 2.1 2.25 2.88 2.98.39.36.72.65.95.85a.93.93 0 0 0 1.22 0c.23-.2.56-.49.95-.85.78-.73 1.83-1.77 2.88-2.98 2.05-2.37 4.31-5.53 4.31-8.57A8.75 8.75 0 0 0 12 1.25Zm0 5.5a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/></svg><span data-i18n="contact_country">15806 Zossen, Germany</span></a></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
     <footer class="footer" id="contact">
       <div class="layout footer__inner">
-        <p class="footer__index" data-i18n="contact_page_footer_index">02 / Contact</p>
-        <div class="footer__cta"><h2 data-i18n="work_together">Let’s work together</h2><a class="pill pill--outline" href="#contact-page"><span class="pill__body"><span data-i18n="contact_me">Contact me</span></span></a></div>
+        <p class="footer__index" data-i18n="contact_page_footer_index">03 / Contact</p>
         <ul class="social" aria-label="Social links" data-i18n-label="social">
   <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
   <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>

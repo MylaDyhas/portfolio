@@ -273,7 +273,7 @@ async function setLocale(code, persist = true) {
   const revision = ++localeRevision;
   try {
     if (!localeCache.has(code)) {
-      const response = await fetch('assets/locales/' + code + '.json?v=20261229-coming-soon');
+      const response = await fetch('assets/locales/' + code + '.json?v=20261229-contact-form-zossen');
       if (!response.ok) throw new Error('Language file could not be loaded: ' + code);
       localeCache.set(code, await response.json());
     }
@@ -285,7 +285,8 @@ async function setLocale(code, persist = true) {
       ['[data-i18n]', 'i18n', null],
       ['[data-i18n-label]', 'i18nLabel', 'aria-label'],
       ['[data-i18n-title]', 'i18nTitle', 'title'],
-      ['[data-i18n-alt]', 'i18nAlt', 'alt']
+      ['[data-i18n-alt]', 'i18nAlt', 'alt'],
+      ['[data-i18n-placeholder]', 'i18nPlaceholder', 'placeholder']
     ]) {
       for (const el of document.querySelectorAll(selector)) {
         const value = messages[el.dataset[data]];

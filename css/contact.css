@@ -26,3 +26,174 @@
   .page-contact .contact-message .section-heading__meta { gap: .375rem; }
   .page-contact .contact-message__copy { font-size: clamp(1.25rem,4.7vw,1.5rem); line-height: 1.4; }
 }
+
+/* Get in touch: same global content grid, no additional background cards. */
+.page-contact .contact-connect {
+  --contact-input-size: 3.625rem;
+  --contact-label-size: 1.5rem;
+  /* A quieter neutral divider using the existing theme colors. */
+  --contact-border: color-mix(in srgb, var(--home-description-muted) 55%, var(--surface));
+  margin-block-start: clamp(2rem, 8.33vw, 7.5rem);
+}
+:root[data-theme="light"] .page-contact .contact-connect {
+  --contact-border: color-mix(in srgb, var(--home-description-muted) 74%, var(--surface));
+}
+/* The semantic h2 index has the same Regular weight as other section indices. */
+.page-contact .contact-connect .section-heading__index { font-weight: 400 !important; }
+.page-contact .contact-connect__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  column-gap: var(--space-48);
+  row-gap: 0;
+  margin-block-start: var(--space-24);
+}
+.page-contact .contact-connect__column {
+  min-inline-size: 0;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  align-items: start;
+  align-self: stretch;
+}
+.page-contact .contact-connect__title {
+  margin-block: 0 var(--space-32);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  font-weight: 500 !important;
+  overflow-wrap: anywhere;
+}
+.page-contact .contact-form {
+  display: grid;
+  gap: var(--space-24);
+}
+.page-contact .contact-form__field {
+  display: grid;
+  gap: var(--space-8);
+  min-inline-size: 0;
+}
+.page-contact .contact-form__field label {
+  color: var(--ink-soft);
+  font: 400 var(--fs-caption)/1.5 var(--font-display);
+}
+.page-contact .contact-form :is(input,textarea) {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--contact-input-size);
+  padding: .875rem var(--space-16);
+  border: .0625rem solid var(--contact-border);
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  font: 400 max(1rem, var(--fs-body))/1.4 var(--font-body);
+  transition: border-color var(--state-duration), box-shadow var(--state-duration);
+  scroll-margin-block: var(--space-24);
+}
+.page-contact .contact-form input { block-size: var(--contact-input-size); }
+.page-contact .contact-form textarea {
+  min-block-size: 10rem;
+  resize: vertical;
+}
+.page-contact .contact-form :is(input,textarea)::placeholder {
+  color: var(--caption);
+  opacity: 1;
+}
+@media (hover: hover) {
+  .page-contact .contact-form :is(input,textarea):hover { border-color: var(--home-description-muted); }
+}
+.page-contact .contact-form :is(input,textarea):focus-visible {
+  border-color: var(--ink);
+  outline: .0625rem solid var(--ink);
+  outline-offset: .125rem;
+}
+.page-contact .contact-form :is(input,textarea)[aria-invalid="true"] {
+  border-color: var(--ink-soft);
+  box-shadow: inset .1875rem 0 var(--ink-soft);
+}
+.page-contact .contact-form__error {
+  font: 500 .875rem/1.5 var(--font-display);
+  color: var(--ink-soft);
+}
+.page-contact .contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16) var(--space-24);
+}
+.page-contact .contact-form__actions .pill { max-inline-size: 100%; }
+.page-contact .contact-form__status {
+  color: var(--caption);
+  font: 400 var(--fs-caption)/1.5 var(--font-body);
+}
+.page-contact .contact-form__status:has(> [hidden]) { display: none; }
+.page-contact .contact-form__status:not(:has(> [hidden])) {
+  padding-block-start: var(--space-8);
+  border-block-start: .0625rem solid var(--contact-border);
+}
+.page-contact .contact-details {
+  margin: calc(var(--contact-label-size) + var(--space-8)) 0 0;
+  border-block-start: .0625rem dashed var(--contact-border);
+}
+.page-contact .contact-details__row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  grid-template-areas: "icon label" "icon value";
+  position: relative;
+  align-items: start;
+  align-content: start;
+  column-gap: var(--space-12);
+  row-gap: .25rem;
+  padding-block: var(--space-16);
+  border-block-end: .0625rem dashed var(--contact-border);
+  color: var(--ink-soft);
+}
+.page-contact .contact-details__row:not(:last-child) {
+  min-block-size: calc(var(--contact-label-size) + var(--space-8) + var(--contact-input-size) + var(--space-24));
+}
+.page-contact .contact-details__icon {
+  position: absolute;
+  grid-area: auto;
+  inset-inline-start: 0;
+  inset-block-start: var(--space-16);
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  object-fit: contain;
+  align-self: start;
+}
+.page-contact .contact-details__icon[src$="telegram.svg"] { transform: scaleY(-1); }
+.page-contact .contact-details__row dt {
+  grid-area: label;
+  color: var(--caption);
+  font: 400 var(--fs-caption)/1.4 var(--font-display);
+}
+.page-contact .contact-details__row dd {
+  grid-area: value;
+  margin: 0;
+  font: 400 var(--fs-body)/1.4 var(--font-body);
+  overflow-wrap: anywhere;
+}
+.page-contact .contact-details__row a { text-decoration: none; text-underline-offset: .18em; }
+.page-contact .contact-details__row a:is(:hover,:focus-visible) { text-decoration: underline; }
+/* Reuse the hero/footer outline-to-solid icon transitions on the entire contact row. */
+.page-contact .contact-details__link.social-button { position: static; }
+.page-contact .contact-details__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+@media (max-width: 45.3125rem) {
+  .page-contact .contact-connect__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-48); }
+  .page-contact .contact-connect__column { display: block; grid-row: auto; }
+  .page-contact .contact-details { margin-block-start: 0; }
+  .page-contact .contact-details__row:not(:last-child) { min-block-size: 0; }
+  .page-contact .contact-connect__title { margin-block-end: var(--space-24); }
+  .page-contact .contact-form__actions { align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-contact .contact-connect .marquee__track { animation: none; }
+}
