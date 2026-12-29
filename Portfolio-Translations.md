@@ -24,6 +24,7 @@
 - **tag web:** Web Design
 - **tag uxui:** UX/UI Design
 - **tag product:** Product design
+- **tag promo:** Promo Landing
 - **tag nocode:** No-code
 - **tag system:** Design system
 - **tag research:** UX research
@@ -68,6 +69,7 @@
 - **tag web:** Webdesign
 - **tag uxui:** UX/UI-Design
 - **tag product:** Produktdesign
+- **tag promo:** Promo-Landingpage
 - **tag nocode:** No-Code
 - **tag system:** Designsystem
 - **tag research:** UX-Research
@@ -112,6 +114,7 @@
 - **tag web:** Вебдизайн
 - **tag uxui:** UX/UI-дизайн
 - **tag product:** Дизайн продукту
+- **tag promo:** Промолендинг
 - **tag nocode:** No-code
 - **tag system:** Дизайн-система
 - **tag research:** UX-дослідження
@@ -156,6 +159,7 @@
 - **tag web:** Веб-дизайн
 - **tag uxui:** UX/UI-дизайн
 - **tag product:** Дизайн продукта
+- **tag promo:** Промолендинг
 - **tag nocode:** No-code
 - **tag system:** Дизайн-система
 - **tag research:** UX-исследования

@@ -258,12 +258,22 @@ cardGrid?.addEventListener('click', event => {
 });
 
 const localeCache = new Map();
+const cvFiles = {
+  en: 'assets/cv/Liudmyla-Dyhas-CV-EN.pdf?v=20261229-0819',
+  de: 'assets/cv/Liudmyla-Dyhas-CV-DE.pdf?v=20261229-0828'
+};
+function updateCVLinks(code) {
+  const href = code === 'de' ? cvFiles.de : cvFiles.en;
+  for (const cv of document.querySelectorAll('.social-button--cv')) {
+    cv.setAttribute('href', href);
+  }
+}
 async function setLocale(code, persist = true) {
   if (!Object.hasOwn(ids, code)) return;
   const revision = ++localeRevision;
   try {
     if (!localeCache.has(code)) {
-      const response = await fetch('assets/locales/' + code + '.json?v=20261229-story-title');
+      const response = await fetch('assets/locales/' + code + '.json?v=20261229-cv-promo');
       if (!response.ok) throw new Error('Language file could not be loaded: ' + code);
       localeCache.set(code, await response.json());
     }
@@ -284,10 +294,7 @@ async function setLocale(code, persist = true) {
         else el.textContent = value;
       }
     }
-    const cvLanguage = code === 'de' ? 'DE' : 'EN';
-    for (const cv of document.querySelectorAll('.social-button--cv')) {
-      cv.setAttribute('href', 'assets/cv/Liudmyla-Dyhas-CV-' + cvLanguage + '.pdf');
-    }
+    updateCVLinks(code);
     selectedLanguage.textContent = ids[code];
     languageButton.setAttribute('aria-label', messages.language + ': ' + ids[code]);
     menuButton.setAttribute('aria-label', messages[isOpen(menuButton) ? 'menu_close' : 'menu_open']);
