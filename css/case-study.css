@@ -81,10 +81,10 @@
 }
 .page-case .case-hero .hero__title {
   margin: 0; inline-size: max-content; max-inline-size: 100%;
-  font-size: clamp(2.5rem, 6.667vw, 6rem); font-weight: 500;
-  letter-spacing: -.025em; line-height: 1.08; text-align: center;
+  font-size: var(--inner-hero-title-size); font-weight: 600;
+  letter-spacing: var(--inner-hero-title-tracking); line-height: var(--inner-hero-title-leading); text-align: center;
 }
-.page-case .case-hero .hero__name { max-inline-size: 100%; }
+.page-case .case-hero .hero__name { max-inline-size: 100%; font-weight: inherit; }
 .page-case .case-hero__lead {
   max-inline-size: 66rem; font: 400 clamp(1.125rem,1.67vw,1.5rem)/1.5 var(--font-body);
   color: var(--ink-soft); text-wrap: balance; overflow-wrap: anywhere;
@@ -194,7 +194,6 @@
 }
 @media (width < 48rem) {
   .page-case .case-hero { padding-block-start: 1.5rem; }
-  .page-case .case-hero .hero__title { font-size: clamp(2.5rem,10.8vw,5rem); }
   .page-case .case-section .section-heading__title { font-size: clamp(2rem,4.6vw,3rem); line-height: 1.25; }
   .page-case .case-row { gap: .5rem; }
   .page-case .case-row + .case-row { margin-block-start: 0; }
@@ -236,8 +235,7 @@
 .page-case .case-more { width:100%; min-width:0; justify-self:stretch; }
 .page-case .case-hero { inline-size: min(var(--case-grid-max),calc(100% - 2 * var(--home-gutter))); gap: var(--space-32); }
 .page-case .case-hero .hero__title {
-  font-size: clamp(4rem,8.889vw,var(--case-hero-size)); line-height: 1; text-transform: uppercase;
-  font-weight: 500; letter-spacing: 0;
+  text-transform: uppercase;
 }
 .page-case .case-hero__lead { font-size: clamp(1.125rem,1.667vw,1.5rem); line-height: 1.5; }
 .page-case .case-hero > .case-media { margin-block-start: var(--space-24); }
@@ -335,7 +333,6 @@
 .page-case .case-carousel--projects { --visible:2; --carousel-gap:var(--space-8); margin-inline:calc(var(--case-arrow-size)/2); }
 .page-case .case-carousel--projects .project-card__tag { cursor:default; display:inline-flex; }
 .page-case .case-carousel--projects .project-card { box-shadow:none; border:0; background:transparent; }
-.page-case .case-carousel--projects .project-card__link:focus-visible { text-decoration:underline; }
 .page-case .case-carousel--projects .project-card__link:focus-visible::after { outline:none; }
 .page-case .case-carousel__arrow {
   position:absolute; z-index:2; top:var(--arrow-y,40%); transform:translateY(-50%);
@@ -378,7 +375,6 @@
 }
 @media (width < 48rem) {
   .page-case .case-carousel { --visible:1; --case-arrow-size:2.5rem; }
-  .page-case .case-hero .hero__title { font-size:clamp(2.5rem,10vw,5rem); }
   .page-case .case-section .section-heading__title,.page-case #overview .section-heading__title,.page-case #challenge .section-heading__title { font-size:clamp(2.25rem,7vw,3rem); }
   .page-case .case-editorial .case-editorial__block { gap:var(--space-8); }
   .page-case .case-carousel--screens,.page-case .case-carousel--projects { margin-inline:calc(var(--case-arrow-size)/2); }
@@ -623,7 +619,6 @@
   .page-case { --case-section-gap:clamp(2.5rem,8vw,3.75rem); --case-heading-space:clamp(1rem,3vw,1.5rem); }
   .page-case .case-section { gap:1rem; }
   .page-case .case-hero { gap:2rem; }
-  .page-case .case-hero .hero__title { font-size:clamp(2.5rem,12.2vw,3rem); }
   .page-case .case-hero__lead { font-size:clamp(1.125rem,5.1vw,1.25rem); }
   .page-case .case-personas { display:grid; gap:1rem; }
   .page-case .case-personas + .case-row { margin-block-start:var(--space-16); }
@@ -702,12 +697,41 @@
 .page-case .case-editorial .case-editorial__block { gap:var(--case-related-space); }
 .page-case .case-row { align-items:start; }
 .page-case .case-row + .case-row { margin-block-start:var(--space-8); }
+/* Strategy follows the audience research and journey map, with a visible
+   title and the established chapter metadata kept accessible. */
 .page-case .case-concept-heading {
-  position:absolute; inline-size:1px; block-size:1px; overflow:hidden;
-  clip-path:inset(50%); white-space:nowrap; padding:0; margin:-1px;
+  display:grid; gap:0; padding:0; margin:0;
 }
-/* Research and concept share the same visible Figma chapter, but the
-   concept anchor remains available to scrollspy and assistive technology. */
+.page-case .case-concept-heading .section-heading__meta { display:none; }
+.page-case .case-concept-heading .section-heading__title { margin:0; }
+.page-case .case-hypothesis {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--space-8); list-style:none; margin:0; padding:0;
+}
+.page-case .case-hypothesis > .case-card {
+  display:flex; flex-direction:column; justify-content:center;
+  gap:.375rem; min-block-size:clamp(7.75rem,13vw,9rem);
+  padding:var(--space-24) clamp(1.25rem,3vw,3rem);
+}
+.page-case .case-hypothesis__number {
+  color:var(--case-text-primary); font:500 clamp(.875rem,1.1vw,1.125rem)/1.2 var(--font-display);
+}
+.page-case .case-hypothesis .case-copy { margin:0; font-size:clamp(1rem,1.25vw,1.125rem); line-height:1.35; }
+@media (width < 48rem) {
+  .page-case .case-hypothesis { grid-template-columns:minmax(0,1fr); }
+  .page-case .case-hypothesis > .case-card {
+    min-block-size:clamp(7rem,37vw,9rem);
+    padding:var(--space-24) clamp(1.5rem,8vw,2.5rem);
+  }
+  /* Also preserve the reference order if scripting is unavailable. */
+  .page-case #concept > .case-flow-intro { order:-2; }
+  .page-case #concept > .case-flow { order:-1; margin-block-start:0; }
+  .page-case #concept > .case-concept-heading { margin-block-start:var(--case-related-space); }
+  .page-case #concept > :is(.case-hypothesis-intro,.case-flow-intro) {
+    grid-template-columns:minmax(0,1fr); gap:var(--space-8);
+  }
+}
+/* Retain the compact transition from Research into Strategy. */
 .page-case #concept { margin-block-start:calc(var(--case-block-space) - var(--case-section-space)); }
 .page-case .case-finding-label,.page-case .case-finding-mobile { display:none; }
 .page-case .case-competitors { gap:var(--space-8); }
@@ -852,3 +876,43 @@
   .page-case .case-reflection .case-subtitle { font-size:clamp(1.375rem,7.125vw,1.75rem); }
   .page-case .case-reflection .case-copy { font-size:clamp(1.25rem,6.1vw,1.5rem); line-height:1.3; }
 }
+
+/* Project navigation: four links */
+.page-case .main-menu a { padding-block:clamp(.5rem,1.8dvh,1.5rem); }
+/* No visible pause icon. Keep an accessible text control available only when
+   a keyboard user explicitly focuses it; hover/focus and reduced motion
+   still stop the animation automatically. */
+.page-case .case-more__motion:not(:focus-visible) {
+  inline-size:.0625rem; block-size:.0625rem; padding:0; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap;
+}
+.page-case .case-more__motion:focus-visible {
+  inline-size:auto; block-size:auto; min-block-size:2.75rem; padding:.5rem .75rem;
+  background:var(--surface); color:var(--ink); font:400 var(--case-tag-size)/1.4 var(--font-body);
+}
+.page-case .case-more__motion:focus-visible .visually-hidden:not([hidden]) {
+  position:static!important; inline-size:auto!important; block-size:auto!important;
+  margin:0!important; padding:0!important; clip:auto!important; clip-path:none!important; overflow:visible!important; white-space:normal!important;
+}
+
+/* Project rail remains stationary; the hovering label alone gets the animated line. */
+@media (min-width:64.0625rem) and (hover:hover) and (pointer:fine) {
+  .page-case .case-nav a span { position:relative; display:inline-block; }
+  .page-case .case-nav a span::after {
+    content:""; position:absolute; inset:auto 0 -.1875rem; height:.125rem;
+    border-radius:.5rem; background:linear-gradient(90deg,var(--underline-start),var(--underline-end));
+    transform:scaleX(0); transform-origin:left center; opacity:0;
+    transition:transform 380ms cubic-bezier(.22,.61,.36,1),opacity 380ms ease; pointer-events:none;
+  }
+  .page-case .case-nav a:is(:hover,:focus-visible) span::after { transform:scaleX(1); opacity:1; }
+  .page-case .case-nav a:focus-visible { text-decoration:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .page-case .case-nav a span::after { transition:none; }
+}
+.page-case .case-row { align-items:start; }
+.page-case .case-persona__portrait { border:0; outline:0; box-shadow:none; clip-path:circle(48%); }
+
+/* Medium editorial headings in the project narrative only; keep the Hero, footer and related-project cards unchanged. */
+.page-case .case-content :is(h2,h3,h4,h5,h6) { font-weight:500!important; }
+.page-case .case-content .case-accordion__trigger > span:first-child { font-weight:500; }

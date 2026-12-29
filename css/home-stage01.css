@@ -50,6 +50,10 @@
   --home-hero-gap: clamp(1.25rem, 3.8vw, 3rem);
   --home-hero-identity-row: clamp(2.5rem, 5vw, 3.75rem);
   --home-hero-after: clamp(1.5rem, calc(9vw - .75rem), 7.5rem);
+  /* Shared interior Hero size: 148px from the desktop breakpoint, fluid below. */
+  --inner-hero-title-size: clamp(2rem, 12.333333vw, 9.25rem);
+  --inner-hero-title-tracking: -.025em;
+  --inner-hero-title-leading: 1.06;
   --home-name-size: clamp(6.625rem, calc(10.096vw + .1634rem), 9.25rem);
   --home-name-line: clamp(6rem, calc(12.5vw - 2rem), 9.25rem);
   --home-location-size: clamp(1.25rem, calc(.961538vw + .6346125rem), 1.5rem);
@@ -353,29 +357,7 @@
 }
 .page-portfolio .language__list button:focus-visible { outline:.0625rem solid currentColor; outline-offset:-.125rem; }
 .page-portfolio:not(.home-keyboard-nav) :is(.language__toggle, .burger-menu, .language__list button, .main-menu a):focus { outline: none; }
-.page-portfolio .language__toggle .pill__body { transition: color 180ms ease, background-color 180ms ease; }
-.page-portfolio .burger-menu::after {
-  content: ""; position: absolute; width: 1.625rem; height: .0625rem; inset: auto auto .4375rem;
-  background: var(--caption); transform: scaleX(0); transform-origin: center;
-  transition: transform 230ms var(--interaction-ease); pointer-events: none;
-}
-.page-portfolio .burger-menu .menu-link__lines span { transition: transform var(--panel-duration) var(--interaction-ease), width var(--panel-duration) var(--interaction-ease), background-color 180ms ease; }
-@media (min-width: 64.0625rem) and (hover: hover) and (pointer: fine) {
-  .page-portfolio .language__toggle:hover { color: var(--caption); opacity: 1; }
-  .page-portfolio .language__toggle:hover img { opacity: .65; }
-  .page-portfolio .burger-menu:hover::after { transform: scaleX(1); }
-  .page-portfolio .burger-menu:hover .menu-link__lines span { background: var(--caption); }
-}
-.page-portfolio .language__toggle:is(:active,[aria-expanded=true]) { color: var(--caption); }
-.page-portfolio .language__toggle:is(:active,[aria-expanded=true]) img { opacity: .65; }
-
 .page-portfolio .main-menu a:active { color: var(--caption); }
-.page-portfolio .burger-menu:is(:active,[aria-expanded=true]) .menu-link__lines span { background: var(--caption); }
-.page-portfolio .burger-menu:active::after { transform: scaleX(1); }
-@media (max-width: 64rem) {
-  .page-portfolio .burger-menu:hover:not(:active)::after { transform: scaleX(0); }
-}
-@media (prefers-reduced-motion: reduce) { .page-portfolio .burger-menu::after { transition: none; } }
 /* The same grey, left-to-right hover / pressed line as the Home text links. */
 .page-portfolio .main-menu__label { display: inline-block; position: relative; line-height: 1.17; vertical-align: middle; }
 .page-portfolio .language__list button { position: relative; }
@@ -588,15 +570,6 @@
   .page-portfolio .main-menu, .page-portfolio .menu-link__lines span { transition: none; }
 }
 
-/* Both linked and non-linked portfolio captions share the same hover line.
-   Uber and Zalando remain non-links (no fabricated destinations). */
-@media (hover: hover) {
-  .page-portfolio .project-card--zoom:hover .project-card__title {
-    text-decoration: underline;
-    text-underline-offset: .15em;
-  }
-}
-
 /* Home text reveal, inspired by a bottom-to-top fade rather than layout movement. */
 /* JS adds reveal states only when motion is allowed, including an explicit opt-in. */
 .page-portfolio .home-text-reveal { --home-reveal-distance: 5rem; }
@@ -679,3 +652,116 @@
 }
 .page-portfolio .case-accordion__trigger:is(:focus-visible,:active) .case-accordion__action::after { transform:scaleX(1); opacity:1; }
 @media (prefers-reduced-motion:reduce) { .page-portfolio .case-accordion__action::after { transition:none; } }
+
+/* Restore the desktop-only gradient to the navigation labels. */
+@media (min-width:64.0625rem) and (hover:hover) and (pointer:fine) {
+  .page-portfolio .main-menu a:hover .main-menu__label::after,
+  .page-portfolio .main-menu a:focus-visible .main-menu__label::after { opacity:1; transform:scaleX(1); }
+}
+@media (max-width:64rem) {
+  .page-portfolio .main-menu .main-menu__label::after { opacity:0; transform:scaleX(0); }
+}
+/* Consistent heading weight, preserving the approved bold personal name. */
+.page-portfolio :is(h1,h2,h3,h4,h5,h6) { font-weight:600!important; }
+.page-home .hero__title { font-weight:700!important; }
+/* About and Projects chapter titles use the same Medium as the case-study chapters. */
+:is(.page-about,.page-projects) .section-heading__title { font-weight:500!important; }
+
+/* Header controls: same double outline and bottom-to-top overlay as footer pills.
+   Keep the existing capsule/circle sizes and the burger-to-X transition. */
+.page-portfolio .site-header :is(.language__toggle,.burger-menu) {
+  --header-control-scale:0;
+  --header-control-border:var(--home-border);
+  --header-control-ink:var(--ink);
+  --header-control-fill:var(--ink-soft);
+  --header-control-arrow:none;
+  --header-control-active-arrow:brightness(0);
+  border-color:var(--header-control-border);
+  color:var(--header-control-ink);
+  transition:color 320ms ease,border-color 320ms ease,opacity 170ms ease;
+}
+:root[data-theme=light] .page-portfolio .site-header :is(.language__toggle,.burger-menu) {
+  --header-control-border:transparent;
+  --header-control-arrow:brightness(0);
+  --header-control-active-arrow:brightness(0) invert(1);
+  border-color:var(--header-control-border);
+}
+.page-portfolio .site-header .language__toggle .pill__body {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:var(--home-pill);
+}
+.page-portfolio .site-header .language__toggle:hover .pill__body { background:var(--home-pill); }
+:root[data-theme=light] .page-portfolio .site-header .language__toggle .pill__body,
+:root[data-theme=light] .page-portfolio .site-header .language__toggle:hover .pill__body { background:transparent; }
+.page-portfolio .site-header .language__toggle .pill__body::before,
+.page-portfolio .site-header .burger-menu::after {
+  content:""; position:absolute; pointer-events:none; background:var(--header-control-fill);
+  transform:scaleY(var(--header-control-scale)); transform-origin:bottom;
+  transition:transform 360ms cubic-bezier(.22,.61,.36,1);
+}
+.page-portfolio .site-header .language__toggle .pill__body::before { inset:0; z-index:-1; border-radius:inherit; }
+.page-portfolio .site-header .burger-menu::after { inset:auto; inline-size:3rem; block-size:3rem; border-radius:50%; z-index:0; }
+.page-portfolio .site-header .burger-menu:hover::before { background:var(--home-pill); }
+:root[data-theme=light] .page-portfolio .site-header .burger-menu:hover::before { background:transparent; }
+.page-portfolio .site-header .burger-menu .menu-link__lines span {
+  background:var(--header-control-ink);
+  transition:transform var(--panel-duration) var(--interaction-ease),width var(--panel-duration) var(--interaction-ease),background-color 320ms ease;
+}
+.page-portfolio .site-header .language__toggle img,
+:root[data-theme=light] .page-portfolio .site-header .language__toggle img {
+  filter:var(--header-control-arrow); opacity:1;
+  transition:transform var(--panel-duration) var(--interaction-ease),filter 320ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .page-portfolio .site-header :is(.language__toggle,.burger-menu):hover,
+  :root[data-theme=light] .page-portfolio .site-header :is(.language__toggle,.burger-menu):hover {
+    --header-control-scale:1;
+    --header-control-border:var(--ink-soft);
+    --header-control-ink:var(--surface);
+    --header-control-arrow:var(--header-control-active-arrow);
+    opacity:1;
+  }
+}
+.page-portfolio .site-header :is(.language__toggle,.burger-menu):is(:active,:focus-visible),
+:root[data-theme=light] .page-portfolio .site-header :is(.language__toggle,.burger-menu):is(:active,:focus-visible) {
+  --header-control-scale:1;
+  --header-control-border:var(--ink-soft);
+  --header-control-ink:var(--surface);
+  --header-control-arrow:var(--header-control-active-arrow);
+  opacity:1;
+}
+@media (max-width:45.3125rem) {
+  .page-portfolio .site-header .burger-menu::after { inline-size:2.5rem; block-size:2.5rem; }
+}
+@media (max-width:22.8125rem) {
+  .page-portfolio .site-header .burger-menu::after { inline-size:2.125rem; block-size:2.125rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .page-portfolio .site-header :is(.language__toggle,.burger-menu),
+  .page-portfolio .site-header .language__toggle .pill__body::before,
+  .page-portfolio .site-header .burger-menu::after,
+  .page-portfolio .site-header .burger-menu .menu-link__lines span,
+  .page-portfolio .site-header .language__toggle img { transition:none; }
+}
+
+/* The title's span owns its visual line; the link's ::after remains the
+   full-card click target. Same gradient and timing as the navigation labels. */
+.page-portfolio .project-card__name { display:inline-block; position:relative; max-inline-size:100%; vertical-align:baseline; }
+.page-portfolio .project-card__name::after {
+  content:""; position:absolute; inset:auto 0 -.16em; height:.125rem;
+  border-radius:.5rem; background:linear-gradient(90deg,var(--underline-start),var(--underline-end));
+  transform:scaleX(0); transform-origin:left center; opacity:0;
+  transition:transform 420ms cubic-bezier(.22,.61,.36,1),opacity 420ms ease;
+  pointer-events:none;
+}
+.page-portfolio .project-card__title a { text-decoration:none; }
+@media (hover:hover) and (pointer:fine) {
+  .page-portfolio .project-card:is(.project-card--linked,.project-card--zoom):hover:not(:has(.project-card__tag:hover)) .project-card__name::after,
+  .page-portfolio .project-card__link:hover .project-card__name::after {
+    opacity:1; transform:scaleX(1);
+  }
+}
+.page-portfolio .project-card__link:focus-visible .project-card__name::after { opacity:1; transform:scaleX(1); }
+@media (prefers-reduced-motion:reduce) {
+  .page-portfolio .project-card__name::after { transition:none; }
+}

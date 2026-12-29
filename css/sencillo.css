@@ -1,0 +1,295 @@
+/* Sencillo-only additions: the portfolio's common case-study tokens,
+   navigation, reveal, carousel, accordion, footer and cursor are inherited. */
+.page-sencillo {
+  --sen-olive:#5b5500;
+  --sen-olive-deep:#393300;
+  --sen-table-surface:#f2f2f2;
+  --sen-table-ink:#171713;
+}
+.page-sencillo .case-diamond::after { background-color:var(--sen-olive-deep); }
+.page-sencillo .case-diamond span:nth-child(n+3) { color:#fafafa; }
+.page-sencillo #overview .section-heading__title,
+.page-sencillo #challenge .section-heading__title { font-size:clamp(2.75rem,4.445vw,var(--case-major-size)); }
+.page-sencillo .sen-subsection { font-size:clamp(2rem,4vw,3rem); }
+.page-sencillo .sen-research { margin-block-start:calc(var(--case-block-space) - var(--case-section-space)); }
+.page-sencillo .case-hero__lead { max-inline-size:68rem; }
+.page-sencillo #concept > .section-heading__title { margin:0; }
+.page-sencillo #concept { margin-block-start:0; }
+
+.page-sencillo .sen-metrics {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-24);
+  min-inline-size:0; margin-block:var(--case-related-space);
+}
+.page-sencillo .sen-metrics figure {
+  margin:0; display:grid; justify-items:center; align-content:start;
+  padding:var(--space-24); gap:var(--space-12); min-inline-size:0; text-align:center;
+}
+.page-sencillo .sen-metrics strong {
+  display:block; font:500 clamp(2rem,4.445vw,4rem)/1.2 var(--font-body);
+  color:var(--case-text-primary); width:100%;
+  border-block-end:.0625rem solid var(--case-text-support); padding-block-end:var(--space-16);
+}
+.page-sencillo .sen-metrics figcaption { overflow-wrap:anywhere; }
+.page-sencillo .sen-personas-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-8); align-items:stretch; }
+.page-sencillo .sen-personas-grid .case-persona {
+  min-inline-size:0; height:100%; padding:var(--space-24) var(--space-16);
+  background:transparent; align-items:start;
+}
+.page-sencillo .case-persona__portrait { aspect-ratio:1; object-fit:cover; }
+.page-sencillo .case-persona__body {
+  flex:1; display:flex; flex-direction:column; gap:var(--space-8); width:100%;
+  border-block-start:.0625rem solid var(--case-text-support); padding-block-start:var(--space-16);
+}
+.page-sencillo .case-persona__body h5 { margin-block-start:var(--space-12); }
+.page-sencillo .case-persona__body .case-persona__story { margin-block-start:auto; }
+.page-sencillo .case-persona__body .case-persona__story h5 { margin-block-start:0; }
+.page-sencillo .case-persona__body p,.page-sencillo .case-persona__body li { overflow-wrap:anywhere; }
+.page-sencillo .sen-journeys { display:grid; gap:var(--space-16); min-inline-size:0; max-inline-size:100%; }
+.page-sencillo .sen-journeys__tabs { display:flex; flex-wrap:wrap; gap:var(--space-8); }
+.page-sencillo .sen-journey-choice {
+  border:.0625rem solid var(--case-text-support); border-radius:var(--radius-pill); color:var(--ink);
+  padding:.5rem .875rem; background:transparent; font:400 var(--case-tag-size)/1.4 var(--font-body);
+  min-block-size:2.75rem; cursor:pointer;
+}
+.page-sencillo .sen-journey-choice[aria-pressed=true] { color:#fafafa; background:var(--sen-olive); border-color:var(--sen-olive); }
+.page-sencillo .sen-journey-choice:focus-visible { outline:.125rem solid var(--case-text-primary); outline-offset:.25rem; }
+.page-sencillo :is(.sen-journey-scroll,.sen-flow-scroll) {
+  display:block; overflow-x:auto; min-inline-size:0; max-inline-size:100%; margin:0;
+  overscroll-behavior-inline:contain; scrollbar-width:thin; touch-action:pan-x pan-y;
+}
+.page-sencillo :is(.sen-journey-scroll,.sen-flow-scroll):focus-visible { outline:.0625rem solid var(--case-text-support); outline-offset:.25rem; }
+.page-sencillo .sen-journey-scroll[hidden] { display:none; }
+.page-sencillo .sen-journey-scroll table {
+  width:100%; min-width:80rem; border-collapse:separate; border-spacing:.125rem;
+  table-layout:fixed; font:400 var(--case-tag-size)/1.35 var(--font-display);
+  color:var(--sen-table-ink);
+}
+.page-sencillo .sen-journey-scroll th,.page-sencillo .sen-journey-scroll td {
+  border-radius:.25rem; padding:.75rem; text-align:start; vertical-align:top; overflow-wrap:anywhere;
+}
+.page-sencillo .sen-journey-scroll th {
+  background:var(--sen-olive-deep); color:#fafafa; font-weight:500;
+  vertical-align:middle; text-align:center;
+}
+.page-sencillo .sen-journey-scroll th:first-child { width:7rem; }
+.page-sencillo .sen-journey-scroll td { background:var(--sen-table-surface); }
+.page-sencillo .sen-journey-scroll tbody tr:nth-child(4) td { text-align:center; font-weight:500; }
+.page-sencillo .sen-flow-scroll img { display:block; inline-size:100%; min-inline-size:0; block-size:auto; }
+.page-sencillo .sen-prototype { min-inline-size:0; }
+.page-sencillo .sen-prototype video { display:block; max-inline-size:100%; inline-size:100%; block-size:auto; aspect-ratio:1440/940; object-fit:contain; background:#08080a; }
+.page-sencillo .sen-prototype video[hidden],.page-sencillo .sen-video-status[hidden] { display:none; }
+.page-sencillo .sen-video-status { color:var(--case-text-support); }
+@media (width < 48rem) {
+ .page-sencillo .sen-personas-grid { grid-template-columns:minmax(0,1fr); }
+ .page-sencillo .sen-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-8); }
+ .page-sencillo .sen-metrics figure { padding:var(--space-8); }
+ .page-sencillo .sen-metrics strong { font-size:clamp(1.375rem,6.6vw,2.25rem); }
+ .page-sencillo .sen-metrics figcaption { font-size:var(--case-tag-size); }
+ .page-sencillo .sen-subsection { font-size:clamp(2rem,7vw,3rem); }
+}
+/* prevent long translated accordion labels from expanding the section tracks */
+.page-sencillo .case-section,
+.page-sencillo .case-accordion { grid-template-columns:minmax(0,1fr); }
+.page-sencillo .case-app-row,
+.page-sencillo .case-accordion__trigger,
+.page-sencillo .case-accordion__trigger > span:first-child { min-inline-size:0; }
+.page-sencillo .case-accordion__trigger > span:first-child { overflow-wrap:anywhere; text-align:start; }
+.page-sencillo .case-accordion__trigger:focus-visible { outline:.0625rem solid var(--case-text-support); outline-offset:.25rem; }
+@media (width < 26.5625rem) {
+  .page-sencillo .section-heading__meta { grid-template-columns:auto minmax(0,1fr) min(40%,14.4375rem); }
+}
+
+/* Figma typography refinement (1440 reference frame). Keep shared spacing
+   and interactive components; restore the authored Sencillo type scale. */
+.page-sencillo .case-hero { padding-block-start:clamp(2rem,9.72vw,8.75rem); }
+
+.page-sencillo .case-hero__lead { max-inline-size:65rem; text-wrap:wrap; }
+.page-sencillo .case-hero > .case-media {
+  inline-size:100%; block-size:auto; aspect-ratio:1280/898;
+  object-fit:contain; margin-block-start:clamp(1.5rem,2.778vw,2.5rem);
+}
+.page-sencillo .case-editorial { gap:var(--space-32); }
+.page-sencillo .case-editorial .case-editorial__block {
+  max-inline-size:40rem; gap:clamp(.75rem,1.53vw,1.375rem); margin-block-start:0;
+}
+.page-sencillo .case-editorial .case-editorial__block + .case-editorial__block { margin-block-start:0; }
+.page-sencillo .case-section > .case-row:not(.case-editorial__block) { align-items:start; }
+.page-sencillo .case-section > .case-row:not(.case-editorial__block) > .case-subtitle { font-size:clamp(1.375rem,2.222vw,2rem); }
+.page-sencillo :is(#research-title,[data-i18n=sen_research_findings]) { font-size:clamp(1.75rem,2.778vw,2.5rem); }
+.page-sencillo .sen-subsection { font-size:clamp(2rem,4.445vw,4rem); }
+.page-sencillo .case-story-card__number { font-size:clamp(2rem,4.445vw,4rem); }
+.page-sencillo .case-story-card .case-copy { font-size:clamp(1rem,1.25vw,1.125rem); line-height:1.333; }
+.page-sencillo .sen-personas-grid .case-persona h4 { font-size:clamp(1.25rem,1.667vw,1.5rem); }
+.page-sencillo .sen-personas-grid :is(.case-persona__body,.case-list) { font-size:1rem; line-height:1.25; }
+.page-sencillo .sen-personas-grid .case-persona__body h5 { font-size:.875rem; }
+@media (min-width:56.25rem) {
+  .page-sencillo { --case-rail-width:17.5%; --case-rail-gap:2rem; }
+}
+@media (width < 48rem) {
+  .page-sencillo .case-hero { padding-block-start:clamp(1.5rem,5vw,2.5rem); gap:var(--space-24); }
+
+  .page-sencillo .case-hero__lead { text-wrap:balance; }
+  .page-sencillo .case-hero > .case-media { margin-block-start:var(--space-8); }
+  .page-sencillo .case-editorial { gap:var(--space-24); }
+  .page-sencillo .sen-subsection { font-size:clamp(2rem,7vw,3rem); }
+  .page-sencillo .case-section > .case-row:not(.case-editorial__block) { align-items:start; }
+}
+
+/* Owner review 2 */
+.page-sencillo .case-hero { padding-block-start:var(--space-60); gap:var(--space-32); }
+.page-sencillo .case-hero > .case-media {
+  inline-size:min(100%,75rem); max-inline-size:75rem; block-size:auto;
+  aspect-ratio:1280/898; justify-self:center; margin-block-start:var(--space-24);
+}
+/* Both original CJM matrices are retained. The selected matrix fits the
+   complete content column rather than requiring sideways scrolling. */
+.page-sencillo .sen-journey-scroll { overflow-x:visible; scrollbar-width:none; }
+.page-sencillo .sen-journey-scroll table { min-inline-size:0; inline-size:100%; table-layout:fixed; font-size:clamp(.75rem,1vw,.875rem); line-height:1.35; }
+.page-sencillo .sen-journey-scroll th:first-child { width:13%; }
+.page-sencillo .sen-journey-scroll :is(th,td) { padding:clamp(.3rem,.67vw,.625rem); hyphens:auto; overflow-wrap:anywhere; }
+.page-sencillo .sen-journey-takeaway { display:grid; gap:var(--space-12); max-inline-size:48rem; }
+.page-sencillo .sen-journey-takeaway .case-subtitle { font-size:clamp(1.125rem,1.67vw,1.5rem); }
+@media (width < 48rem) {
+  .page-sencillo .case-hero { padding-block-start:clamp(1.5rem,5vw,2.5rem); gap:var(--space-24); }
+  .page-sencillo .case-hero > .case-media { margin-block-start:var(--space-8); }
+  .page-sencillo .sen-journeys { display:none; }
+  .page-sencillo .sen-journey-intro { grid-template-columns:minmax(0,1fr); gap:var(--space-8); }
+}
+
+/* Editorial hierarchy from Sencillo Figma */
+.page-sencillo .case-section > .case-subtitle,
+.page-sencillo .case-editorial__block > .case-subtitle,
+.page-sencillo .sen-competitor-intro .case-subtitle {
+  color:var(--case-text-primary); font-weight:500;
+  font-size:clamp(1.625rem,2.5vw,2.25rem); line-height:1.2;
+}
+.page-sencillo :is(#research-title,[data-i18n=sen_research_findings]) {
+  color:var(--case-text-primary); font-size:clamp(1.875rem,2.778vw,2.5rem);
+}
+.page-sencillo .case-section > .case-row:not(.case-editorial__block) > .case-subtitle {
+  color:var(--case-text-heading); font-weight:400;
+  font-size:clamp(1.375rem,2.222vw,2rem);
+}
+.page-sencillo .case-section > .case-row.sen-research-detail > .case-subtitle {
+  color:var(--case-text-heading); font-size:clamp(1.25rem,1.944vw,1.75rem);
+}
+.page-sencillo .case-editorial__block .case-copy,.page-sencillo .case-row .case-copy,
+.page-sencillo .sen-competitor-intro .case-copy {
+  color:var(--case-text-body); font-weight:400;
+}
+.page-sencillo .sen-metrics { gap:clamp(.5rem,4vw,3rem); margin-block:clamp(1rem,3vw,2.5rem); }
+.page-sencillo .sen-metrics strong {
+  font-family:var(--font-body); font-style:italic; font-weight:500;
+  max-inline-size:17rem; color:var(--case-text-primary); border-color:var(--case-text-support);
+}
+.page-sencillo .sen-metrics figcaption { color:var(--case-text-body); }
+.page-sencillo .sen-journey-takeaway .case-subtitle { color:var(--case-text-primary); }
+@media (min-width:48rem) {
+  .page-sencillo .sen-research-detail { grid-template-columns:minmax(0,1fr) minmax(0,36%); gap:var(--space-32); }
+  .page-sencillo .sen-competitor-intro { grid-template-columns:minmax(0,45%) minmax(0,1fr); align-items:start; }
+}
+@media (width < 48rem) {
+  .page-sencillo .sen-metrics { gap:var(--space-8); margin-block:var(--space-12); }
+  .page-sencillo .sen-metrics strong { font-size:clamp(1.375rem,6.6vw,2.25rem); }
+  .page-sencillo .case-section > .case-subtitle { font-size:clamp(1.5rem,6.6vw,1.875rem); }
+  .page-sencillo .case-section > .case-row.sen-research-detail > .case-subtitle { font-size:clamp(1.125rem,5.6vw,1.375rem); }
+}
+
+@media (min-width:48rem) and (max-width:64rem) {
+  .page-sencillo .sen-journey-scroll thead th { font-size:clamp(.6875rem,1.15vw,.75rem); }
+}
+
+/* Matched active Figma Hero */
+/* Frame 516050: 1440 × 1080; image 899: 1280 × 624; text frame 308 high.
+   Existing source PNG matches the selected image hash byte for byte. */
+.page-sencillo .case-hero { padding-block-start:var(--space-60); row-gap:0; }
+.page-sencillo .case-hero__copy {
+  gap:var(--space-32); margin-block-start:var(--space-32); padding-block-end:var(--space-16);
+}
+.page-sencillo .case-hero > .case-media {
+  inline-size:100%; max-inline-size:80rem; aspect-ratio:1280/624;
+  block-size:auto; object-fit:cover; object-position:center; margin:0;
+}
+@media (width < 48rem) {
+  .page-sencillo .case-hero { padding-block-start:clamp(1.5rem,5vw,2.5rem); }
+  .page-sencillo .case-hero__copy { gap:var(--space-16); margin-block-start:var(--space-24); padding-block-end:var(--space-24); }
+}
+/* All desktop/tablet persona headings and dividers share the same row
+   tracks. A longer translation expands the row for all three personas. */
+@media (min-width:48rem) {
+  @supports (grid-template-rows:subgrid) {
+    .page-sencillo .sen-personas-grid { grid-auto-rows:auto; row-gap:var(--space-8); }
+    .page-sencillo .sen-personas-grid .case-persona {
+      display:grid; grid-template-rows:subgrid; grid-row:span 14; height:auto;
+      align-items:start; align-content:start; row-gap:var(--space-8);
+    }
+    .page-sencillo .sen-personas-grid .case-persona__body {
+      display:grid; grid-template-rows:subgrid; grid-row:span 11;
+      align-items:start; align-content:start; width:100%; row-gap:var(--space-8);
+    }
+    .page-sencillo .sen-personas-grid .case-persona__story { margin-block-start:var(--space-16); }
+  }
+}
+/* Concise display copy; original cell content remains available in source
+   titles and accessible cell labels. Compact visual ratio as in Altercode. */
+.page-sencillo .sen-journey-scroll table { font-size:clamp(.65rem,.875vw,.75rem); line-height:1.22; border-spacing:.125rem; }
+.page-sencillo .sen-journey-scroll :is(th,td) { padding:clamp(.25rem,.45vw,.4375rem); hyphens:none; overflow-wrap:break-word; }
+.page-sencillo .sen-journey-scroll thead th { font-size:inherit; }
+.page-sencillo .sen-journey-scroll th:first-child { width:11%; }
+.page-sencillo .sen-journey-takeaway { display:none; }
+@media (width < 48rem) { .page-sencillo .sen-journey-takeaway { display:grid; } }
+
+/* Owner review: retain the sticky rail, original CJM cells and emotion art. */
+.page-sencillo .sen-journeys { inline-size:100%; max-inline-size:100%; min-inline-size:0; margin-inline:0; }
+.page-sencillo .sen-journey-scroll { max-inline-size:100%; }
+.page-sencillo .sen-journey-scroll table { font-size:clamp(.65rem,.82vw,.75rem); line-height:1.22; }
+.page-sencillo .sen-journey-scroll :is(th,td) { overflow-wrap:anywhere; }
+.page-sencillo .sen-journey-scroll tbody tr:nth-child(4) td { background:#eee; vertical-align:middle; }
+.page-sencillo .sen-emotion-label { display:block; }
+.page-sencillo .sen-emotion-icon { display:block; inline-size:clamp(1.25rem,2vw,1.75rem); block-size:auto; margin:.25rem auto 0; }
+.page-case .case-persona__portrait { border:0; outline:0; box-shadow:none; clip-path:circle(48%); }
+.page-sencillo .sen-competitors { grid-template-columns:minmax(0,300fr) minmax(0,986fr); }
+.page-sencillo .sen-competitors .case-competitors__logo:nth-child(even) { aspect-ratio:986/300; }
+
+/* Original highlighted interview excerpts and touchpoint bullets. */
+.page-sencillo .sen-quote-highlight { display:block; border-inline-start:.125rem solid #caff5a; padding-inline-start:.25rem; }
+.page-sencillo .sen-journey-scroll tbody tr:nth-child(6) td::before { content:"· "; }
+
+/* Mobile User Flow: the original four stages and all 18 nodes, re-routed
+   vertically rather than shrinking or horizontally scrolling the desktop image. */
+.page-sencillo .sen-flow-scroll { overflow:visible; inline-size:100%; min-inline-size:0; max-inline-size:100%; }
+.page-sencillo .sen-flow-scroll > img { min-inline-size:0; }
+.page-sencillo .sen-flow-mobile {
+    display:none; inline-size:100%; max-inline-size:100%; block-size:auto; margin-inline:0;
+    color:#f5f3ef; font-family:var(--font-display);
+  }
+  .page-sencillo .sen-flow-bg { fill:#0a0a0c; }
+  .page-sencillo .sen-flow-main { fill:none; stroke:#aba35f; stroke-width:1.6; stroke-linejoin:round; }
+  .page-sencillo .sen-flow-alt { fill:none; stroke:#92918d; stroke-width:1.15; stroke-linejoin:round; }
+  .page-sencillo .sen-flow-stage text { fill:#bdbbb6; font-size:11.5px; font-weight:500; }
+  .page-sencillo .sen-flow-stage .sen-flow-label-bg { fill:#0a0a0c; }
+  .page-sencillo .sen-flow-stage path { stroke:#454548; stroke-width:1; fill:none; }
+  .page-sencillo .sen-flow-node rect,.page-sencillo .sen-flow-node polygon { fill:#19191b; stroke:#aba35f; stroke-width:1.3; }
+  .page-sencillo .sen-flow-node text { fill:#f5f3ef; text-anchor:middle; dominant-baseline:middle; font-size:14.5px; font-weight:400; }
+  .page-sencillo .sen-flow-start rect { fill:#837b2f; stroke:none; }
+  .page-sencillo .sen-flow-start text { fill:#fff; font-weight:500; }
+  .page-sencillo .sen-flow-secondary rect { stroke:#92918d; }
+  .page-sencillo .sen-flow-secondary text { fill:#d3d1ce; }
+  .page-sencillo .sen-flow-decision polygon { stroke-dasharray:4 3; }
+  .page-sencillo .sen-flow-decision text { font-size:13px; }
+  .page-sencillo .sen-flow-decision .sen-flow-decision-label { font-size:12.5px; }
+  .page-sencillo .sen-flow-answer { fill:#bdbbb6; font-size:12px; }
+  .page-sencillo .sen-flow-yes { fill:#c2ba72; }
+
+/* Match Altercode: desktop/tablet diagram fills the content column; the full-width vertical version is used only below 768px. */
+@media (width < 48rem) {
+  .page-sencillo .sen-flow-scroll > img { display:none; }
+  .page-sencillo .sen-flow-mobile { display:block; }
+}
+
+/* Same responsive Visual Language arrangement as Altercode: desktop pair,
+   tablet typographic specimens side by side, mobile specimens then full-width palettes. */
+.page-sencillo .sen-visual-mobile .case-visual-mobile__type { aspect-ratio:1280/1202; }
+.page-sencillo .sen-visual-mobile .case-visual-mobile__palette { aspect-ratio:1280/426; }
+.page-sencillo .sen-visual-mobile > figure > img { clip-path:inset(.15% .15% .15% 0); }
+.page-sencillo .sen-visual-mobile + .sen-subsection { margin-block-start:var(--case-block-space); }

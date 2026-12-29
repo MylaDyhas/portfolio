@@ -167,9 +167,6 @@ a.text-action {
     transform: scaleX(1);
   }
 
-  .project-card__title a:hover {
-    text-decoration: underline;
-  }
 }
 
 :where(a.pill, a.menu-link, a.social__item, a.text-action, .project-card__title a, summary):active {

@@ -4,7 +4,6 @@
   --about-card: #0e0e0f;
   --about-card-hover: #08080a;
   --about-copy: var(--home-description-muted);
-  --about-title-size: clamp(3.125rem, 10.2vw, 9.25rem);
   --about-hero-spacing: clamp(1.25rem, 3svh, 3rem);
 }
 :root[data-theme=light] .page-about { --about-card: var(--home-pill); --about-card-hover: var(--surface); }
@@ -24,8 +23,8 @@
 }
 .page-about .about-hero .hero__title {
   margin: 0; width: max-content; max-width: 100%; min-width: 0;
-  font-size: min(var(--about-title-size), clamp(2.5rem, 15svh, 9.25rem)); line-height: 1.06; font-weight: 500;
-  letter-spacing: -.025em; text-align: center;
+  font-size: var(--inner-hero-title-size); line-height: var(--inner-hero-title-leading); font-weight: 600;
+  letter-spacing: var(--inner-hero-title-tracking); text-align: center;
 }
 .page-about .about-hero__portrait {
   position: relative; margin: 0 auto; display: grid; justify-items: center;
@@ -170,7 +169,6 @@
   .page-about .about-tools li { padding: var(--space-16); gap: 1rem; }
 }
 @media (max-width: 45.3125rem) {
-  .page-about { --about-title-size: clamp(2.5rem,10.8vw,5rem); }
   .page-about .about-hero { padding-block: clamp(1.25rem, 4svh, 2.5rem); }
   .page-about .about-hero__portrait { inline-size: min(clamp(10rem, 40vw, 17rem), clamp(8rem, 32svh, 17rem)); }
   .page-about .about-page__sections { padding-block-end: 2.5rem; }

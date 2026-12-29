@@ -64,7 +64,7 @@
       const measured = fitName.getBoundingClientRect().width;
       if (!measured || Math.abs(available - measured) < .6) break;
       const fontSize = parseFloat(getComputedStyle(fitTitle).fontSize);
-      const next = Math.floor(fontSize * available / measured / rem * 10000) / 10000;
+      const next = Math.min(9.25, Math.floor(fontSize * available / measured / rem * 10000) / 10000);
       if (next > 0) fitTitle.style.setProperty('--home-fitted-name-size', `${next}rem`);
     }
     document.body.style.removeProperty('--home-desktop-tag-fit');

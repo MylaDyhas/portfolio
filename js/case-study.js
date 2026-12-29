@@ -3,6 +3,25 @@
   const page = document.querySelector('.page-case');
   if (!page) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // The mobile composition places the vertical flow before the hypothesis.
+  // Keep the DOM reading order aligned with the visual order on resize.
+  const strategy = page.querySelector('#concept');
+  const strategyHeading = strategy?.querySelector('.case-concept-heading');
+  const flowIntro = strategy?.querySelector('.case-flow-intro');
+  const flowDiagram = strategy?.querySelector('.case-flow');
+  if (strategyHeading && flowIntro && flowDiagram) {
+    const mobileStrategy = matchMedia('(width < 48rem)');
+    const syncStrategyOrder = () => {
+      if (mobileStrategy.matches) {
+        strategyHeading.before(flowIntro, flowDiagram);
+      } else {
+        strategy.append(flowIntro, flowDiagram);
+      }
+    };
+    syncStrategyOrder();
+    mobileStrategy.addEventListener('change', syncStrategyOrder);
+  }
+
   const nav = page.querySelector('.case-nav');
   const links = [...(nav?.querySelectorAll('a[href^="#"]') || [])];
   const sections = links.map(a => document.querySelector(a.hash)).filter(Boolean);
@@ -72,14 +91,17 @@
   if(rail) new ResizeObserver(()=>{if(targetSection)setActive(targetSection);else highlight();}).observe(rail);
   document.fonts.ready.then(queueHighlight);
   highlight();
-  for (const button of page.querySelectorAll('.case-accordion__trigger')) {
-    const panel=document.getElementById(button.getAttribute('aria-controls'));
-    if(!panel)continue;
-    button.addEventListener('click',()=> {
-      const open=button.getAttribute('aria-expanded')!=='true';
-      button.setAttribute('aria-expanded',String(open));
-      panel.classList.toggle('is-open',open);
-      panel.inert=!open;
+  for (const group of page.querySelectorAll('.case-accordion')) {
+    const items=[...group.querySelectorAll('.case-accordion__trigger')].map(button=>({button,panel:document.getElementById(button.getAttribute('aria-controls'))})).filter(item=>item.panel);
+    function setAccordion(item,open){
+      item.button.setAttribute('aria-expanded',String(open));
+      item.panel.classList.toggle('is-open',open);
+      item.panel.inert=!open;
+    }
+    for (const item of items) item.button.addEventListener('click',()=>{
+      const open=item.button.getAttribute('aria-expanded')!=='true';
+      if(open) for(const other of items) if(other!==item)setAccordion(other,false);
+      setAccordion(item,open);
     });
   }
   for(const wrapper of page.querySelectorAll('[data-carousel]')){
