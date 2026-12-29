@@ -275,6 +275,35 @@ a.text-action {
   overflow: clip;
 }
 
+.project-card__visual:has(.project-card__status) {
+  position: relative;
+}
+
+.project-card__status {
+  position: absolute;
+  inset-block-start: var(--space-16);
+  inset-inline-start: var(--space-16);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: .375rem .75rem;
+  border: .0625rem solid color-mix(in srgb, var(--glass-menu-ink) 25%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--glass-menu-fill);
+  color: var(--glass-menu-ink);
+  box-shadow: var(--glass-menu-shadow);
+  backdrop-filter: blur(.75rem);
+  -webkit-backdrop-filter: blur(.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(.625rem, 1.2vw, .875rem);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 .project-card__visual img {
   grid-area: 1 / 1;
   inline-size: 100%;
