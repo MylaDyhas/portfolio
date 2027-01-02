@@ -8,8 +8,15 @@
   const touched = new Set();
 
   function validate(field) {
-    const invalid = !field.value.trim() || !field.validity.valid;
+    const invalid = field.type === 'checkbox'
+      ? !field.checked || !field.validity.valid
+      : !field.value.trim() || !field.validity.valid;
     const error = document.getElementById(field.getAttribute('aria-describedby'));
+    if (field.type === 'email') {
+      const empty = !field.value.trim();
+      document.getElementById('contact-email-empty').hidden = !empty;
+      document.getElementById('contact-email-invalid').hidden = empty;
+    }
     if (invalid) {
       field.setAttribute('aria-invalid', 'true');
       error.hidden = false;

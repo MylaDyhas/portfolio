@@ -12,13 +12,18 @@
   <link rel="stylesheet" href="css/interactive.css?v=20261226-0821">
   <link rel="stylesheet" href="css/responsive.css?v=20261226-0738">
   <link rel="stylesheet" href="css/cursor.css?v=20261226-0852">
-  <link rel="stylesheet" href="css/home-stage01.css?v=20261229-section-medium">
+  <link rel="stylesheet" href="css/home-stage01.css?v=20270102-menu-full-height">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch {}</script>
-  <script defer src="js/portfolio.js?v=20261229-coming-soon"></script>
+  <script defer src="js/portfolio.js?v=20270102-header-contact"></script>
   <script defer src="js/cursor.js?v=20261226-0852"></script>
   <script defer src="js/home-stage01.js?v=20261229-hero-148"></script>
   <link rel="stylesheet" href="css/projects.css?v=20261226-0945">
   <link rel="stylesheet" href="css/inner-hero.css?v=20261229-hero-148">
+  <link rel="stylesheet" href="css/analytics-consent.css?v=20270102-settings">
+  <script defer src="js/analytics-consent.js?v=20270102-settings"></script>
+  <link rel="stylesheet" href="css/legal.css?v=20270102">
+  <script defer src="js/analytics-cloudflare.js?v=20270102-ready"></script>
+  <link rel="stylesheet" href="css/footer.css?v=20270102-centred-journey">
 </head>
 <body class="page-projects page-portfolio">
   <div class="site" id="project-page">
@@ -39,6 +44,7 @@
             <button type="button" lang="uk" data-lang="uk" translate="no" aria-pressed="false" aria-label="Українська (UA)">UA</button>
           </div>
         </div>
+        <a class="pill header-contact" href="contact.html#get-in-touch" data-i18n-label="header_contact_cta" aria-label="Contact me"><span class="pill__body"><span class="header-contact__icon" aria-hidden="true"></span><span class="header-contact__text" data-i18n="header_contact_cta">Contact me</span></span></a>
         <button type="button" class="menu-link menu-link--with-icon burger-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines burger-menu__icon" aria-hidden="true"><span></span><span></span></span></button>
       </div>
     </header>
@@ -52,7 +58,8 @@
         <a class="pill pill--availability hero__availability" href="contact.html"><span class="pill__body"><img src="assets/icons/opportunities.svg" alt=""><span data-i18n="availability">Open to Opportunities</span></span></a>
         <div class="projects-hero__body inner-hero__body">
           <h1 class="hero__title" id="projects-hero-title"><span class="hero__name" data-i18n="projects_title">Projects.</span><canvas class="hero__particles" aria-hidden="true"></canvas></h1>
-          <p class="projects-hero__lead inner-hero__lead" data-i18n="projects_page_lead">Explore my selected projects, shaped by research, creative thinking and a human-centered approach to design.</p>
+          <p class="projects-hero__lead inner-hero__lead" data-i18n="projects_page_lead">Explore my selected projects, shaped by research, creative thinking
+and a human-centered approach to design.</p>
           <ul class="social projects-hero__social inner-hero__social" aria-label="Social links" data-i18n-label="social">
             <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
             <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
@@ -156,19 +163,21 @@
     <footer class="footer" id="contact">
       <div class="layout footer__inner">
         <p class="footer__index" data-i18n="home_contact_index">03 / Contact</p>
-        <div class="footer__cta"><h2 data-i18n="work_together">Let’s work together</h2><a class="pill pill--outline" href="contact.html"><span class="pill__body"><span data-i18n="contact_me">Contact me</span></span></a></div>
-        <ul class="social" aria-label="Social links" data-i18n-label="social">
-  <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
-  <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
-  <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""></a></li>
-  <li><a class="social__item social-button social-button--cv" href="assets/cv/Liudmyla-Dyhas-CV-EN.pdf?v=20261229-0819" target="_blank" rel="noopener noreferrer" aria-label="View CV (English PDF)" title="View CV (English PDF)" data-i18n-label="cv_view" data-i18n-title="cv_view"><img class="social-button__outline" src="assets/icons/cv.svg" alt=""><img class="social-button__filled" src="assets/icons/cv-filled.svg" alt=""></a></li>
-</ul>
-        <nav class="footer__nav" id="navigation" aria-label="Portfolio navigation" data-i18n-label="nav">
+        <div class="footer__columns">
+          <div class="footer__profile"><a class="footer__identity" href="index.html#home" aria-label="Liudmyla Dyhas"><span class="footer__logo" aria-hidden="true"></span></a><p class="footer__intro" data-i18n="footer_intro">UX/UI and web designer based in Germany. I use research, thoughtful interfaces and responsive web design to make digital products easier to use.</p><div class="footer__cta footer__compact-cta"><a class="pill footer__connect" href="contact.html"><span class="pill__body"><span data-i18n="footer_cta">Connect me</span></span></a></div></div>
+          <nav class="footer__nav" id="navigation" aria-label="Portfolio navigation" data-i18n-label="nav">
           <a class="pill" href="index.html#home"><span class="pill__body" data-i18n="home">Home</span></a>
           <a class="pill" href="about.html"><span class="pill__body" data-i18n="about">About me</span></a>
           <a class="pill" href="projects.html" aria-current="page"><span class="pill__body" data-i18n="projects">Projects</span></a>
         </nav>
-        <div class="footer__credit"><p data-i18n="remote">Open to remote &amp; hybrid opportunities</p><p>Liudmyla Dyhas · © 2026</p></div>
+          <div class="footer__contacts"><h2 data-i18n="footer_contact_title">Contact</h2><ul class="social footer__contacts-list" aria-label="Social links" data-i18n-label="social">
+  <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""><span class="footer__contact-label">LinkedIn</span></a></li>
+  <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""><span class="footer__contact-label">dygas11@gmail.com</span></a></li>
+  <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""><span class="footer__contact-label">@mila_yaus</span></a></li>
+  <li><a class="social__item social-button social-button--cv" href="assets/cv/Liudmyla-Dyhas-CV-EN.pdf?v=20261229-0819" target="_blank" rel="noopener noreferrer" aria-label="View CV (English PDF)" title="View CV (English PDF)" data-i18n-label="cv_view" data-i18n-title="cv_view"><img class="social-button__outline" src="assets/icons/cv.svg" alt=""><img class="social-button__filled" src="assets/icons/cv-filled.svg" alt=""><span class="footer__contact-label" data-i18n="footer_cv">View CV</span></a></li>
+</ul></div>
+        </div>
+        <div class="footer__credit footer__legal"><p>© 2027 Liudmyla Dyhas</p><nav class="footer__legal-links" aria-label="Legal information" data-i18n-label="footer_legal_nav"><a href="impressum.html" data-i18n="legal_notice">Legal notice</a><a href="datenschutz.html" data-i18n="legal_privacy">Privacy policy</a><a href="ki-transparenz.html" data-i18n="legal_ai">AI transparency</a><button type="button" class="cookie-settings" data-i18n="legal_cookies" hidden>Cookie settings</button></nav><p data-i18n="remote">Open to remote &amp; hybrid opportunities</p></div>
       </div>
     </footer>
   </div>

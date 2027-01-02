@@ -12,14 +12,19 @@
   <link rel="stylesheet" href="css/interactive.css?v=20261226-0821">
   <link rel="stylesheet" href="css/responsive.css?v=20261226-0738">
   <link rel="stylesheet" href="css/cursor.css?v=20261226-0852">
-  <link rel="stylesheet" href="css/home-stage01.css?v=20261229-contact-form">
+  <link rel="stylesheet" href="css/home-stage01.css?v=20270102-menu-full-height">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch {}</script>
-  <script defer src="js/portfolio.js?v=20261229-contact-form-zossen"></script>
+  <script defer src="js/portfolio.js?v=20270102-header-contact"></script>
   <script defer src="js/cursor.js?v=20261226-0852"></script>
   <script defer src="js/home-stage01.js?v=20261229-hero-148"></script>
-  <link rel="stylesheet" href="css/contact.css?v=20261229-contact-headings">
+  <link rel="stylesheet" href="css/contact.css?v=20270102-compact-form">
   <link rel="stylesheet" href="css/inner-hero.css?v=20261229-hero-148">
-  <script defer src="js/contact-form.js?v=20261229-contact-form"></script>
+  <script defer src="js/contact-form.js?v=20270102-validation"></script>
+  <link rel="stylesheet" href="css/analytics-consent.css?v=20270102-settings">
+  <script defer src="js/analytics-consent.js?v=20270102-settings"></script>
+  <link rel="stylesheet" href="css/legal.css?v=20270102">
+  <script defer src="js/analytics-cloudflare.js?v=20270102-ready"></script>
+  <link rel="stylesheet" href="css/footer.css?v=20270102-centred-journey">
 </head>
 <body class="page-contact page-portfolio">
   <div class="site" id="contact-page">
@@ -40,6 +45,7 @@
             <button type="button" lang="uk" data-lang="uk" translate="no" aria-pressed="false" aria-label="Українська (UA)">UA</button>
           </div>
         </div>
+        <a class="pill header-contact" href="#get-in-touch" data-i18n-label="header_contact_cta" aria-label="Contact me"><span class="pill__body"><span class="header-contact__icon" aria-hidden="true"></span><span class="header-contact__text" data-i18n="header_contact_cta">Contact me</span></span></a>
         <button type="button" class="menu-link menu-link--with-icon burger-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines burger-menu__icon" aria-hidden="true"><span></span><span></span></span></button>
       </div>
     </header>
@@ -53,7 +59,8 @@
         <a class="pill pill--availability hero__availability" href="#contact"><span class="pill__body"><img src="assets/icons/opportunities.svg" alt=""><span data-i18n="availability">Open to Opportunities</span></span></a>
         <div class="inner-hero__body">
           <h1 class="hero__title" id="contact-hero-title"><span class="hero__name" data-i18n="contact_page_heading">Contact.</span><canvas class="hero__particles" aria-hidden="true"></canvas></h1>
-          <p class="inner-hero__lead" data-i18n="contact_page_lead">Whether you have a project in mind, a job opportunity or simply want to connect, feel free to reach out.</p>
+          <p class="inner-hero__lead" data-i18n="contact_page_lead">Whether you have a project in mind, a job opportunity or simply
+want to connect, feel free to reach out.</p>
           <ul class="social inner-hero__social" aria-label="Social links" data-i18n-label="social">
             <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
             <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
@@ -96,15 +103,15 @@
             <div class="contact-connect__column">
               <h3 class="contact-connect__title" id="contact-form-title" data-i18n="contact_send_label">Send a message</h3>
               <form class="contact-form" id="contact-form" aria-labelledby="contact-form-title" action="mailto:dygas11@gmail.com" method="post" enctype="text/plain">
-                <div class="contact-form__field">
+                <div class="contact-form__field contact-form__field--half">
                   <label for="contact-name" data-i18n="contact_name">Name</label>
                   <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name" data-i18n-placeholder="contact_name_placeholder" aria-describedby="contact-name-error">
                   <p class="contact-form__error" id="contact-name-error" data-i18n="contact_name_error" hidden>Please enter your name.</p>
                 </div>
-                <div class="contact-form__field">
+                <div class="contact-form__field contact-form__field--half">
                   <label for="contact-email" data-i18n="contact_email">Email</label>
                   <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="Your email address" data-i18n-placeholder="contact_email_placeholder" aria-describedby="contact-email-error">
-                  <p class="contact-form__error" id="contact-email-error" data-i18n="contact_email_error" hidden>Please enter a valid email address.</p>
+                  <p class="contact-form__error" id="contact-email-error" hidden><span data-i18n="contact_email_required" id="contact-email-empty">Please enter your email address.</span><span data-i18n="contact_email_error" id="contact-email-invalid" hidden>Please enter a valid email address.</span></p>
                 </div>
                 <div class="contact-form__field">
                   <label for="contact-subject" data-i18n="contact_subject">Subject</label>
@@ -113,8 +120,15 @@
                 </div>
                 <div class="contact-form__field">
                   <label for="contact-text" data-i18n="contact_message">Message</label>
-                  <textarea id="contact-text" name="message" rows="6" required maxlength="2000" placeholder="Tell me about your opportunity or project." data-i18n-placeholder="contact_message_placeholder" aria-describedby="contact-text-error"></textarea>
+                  <textarea id="contact-text" name="message" rows="4" required maxlength="2000" placeholder="Tell me about your opportunity or project." data-i18n-placeholder="contact_message_placeholder" aria-describedby="contact-text-error"></textarea>
                   <p class="contact-form__error" id="contact-text-error" data-i18n="contact_message_error" hidden>Please enter your message.</p>
+                </div>
+                <div class="contact-form__field contact-form__privacy">
+                  <div class="contact-form__consent">
+                    <input type="checkbox" id="contact-privacy" name="privacy" required aria-describedby="contact-privacy-error">
+                    <label for="contact-privacy"><span data-i18n="contact_privacy_start">I have read the</span> <a href="datenschutz.html" target="_blank" rel="noopener noreferrer" data-i18n="contact_privacy_link">Privacy Policy</a> <span data-i18n="contact_privacy_end">and agree that my details will be used to respond to my enquiry.</span> <span aria-hidden="true">*</span></label>
+                  </div>
+                  <p class="contact-form__error" id="contact-privacy-error" data-i18n="contact_privacy_error" hidden>Please confirm that you have read the privacy policy.</p>
                 </div>
                 <div class="contact-form__actions">
                   <button class="pill pill--outline" type="submit"><span class="pill__body"><span data-i18n="contact_send_button">Send Message</span></span></button>
@@ -125,27 +139,6 @@
                 </div>
               </form>
             </div>
-            <div class="contact-connect__column contact-connect__details">
-              <h3 class="contact-connect__title" id="contact-details-title" data-i18n="contact_details_label">Contact details</h3>
-              <dl class="contact-details" aria-labelledby="contact-details-title">
-                <div class="contact-details__row">
-                  <dt><span data-i18n="contact_email">Email</span></dt>
-                  <dd><a class="contact-details__link social-button" href="mailto:dygas11@gmail.com"><img class="contact-details__icon social-button__outline" src="assets/icons/email.svg" alt="" width="24" height="24"><img class="contact-details__icon social-button__filled" src="assets/icons/email-filled.svg" alt="" width="24" height="24">dygas11@gmail.com</a></dd>
-                </div>
-                <div class="contact-details__row">
-                  <dt><span>LinkedIn</span></dt>
-                  <dd><a class="contact-details__link social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" target="_blank" rel="noopener noreferrer"><img class="contact-details__icon social-button__outline" src="assets/icons/linkedin.svg" alt="" width="24" height="24"><img class="contact-details__icon social-button__filled" src="assets/icons/linkedin-filled.svg" alt="" width="24" height="24">Liudmyla Dyhas</a></dd>
-                </div>
-                <div class="contact-details__row">
-                  <dt><span>Telegram</span></dt>
-                  <dd><a class="contact-details__link social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer"><img class="contact-details__icon social-button__outline" src="assets/icons/telegram.svg" alt="" width="24" height="24"><img class="contact-details__icon social-button__filled" src="assets/icons/telegram-filled.svg" alt="" width="24" height="24">@mila_yaus</a></dd>
-                </div>
-                <div class="contact-details__row contact-details__row--location">
-                  <dt><span data-i18n="contact_location">Location</span></dt>
-                  <dd><a class="contact-details__link social-button" href="https://www.google.com/maps/search/?api=1&amp;query=15806%20Zossen%2C%20Germany" target="_blank" rel="noopener noreferrer"><svg class="contact-details__icon contact-details__pin social-button__outline" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><svg class="contact-details__icon social-button__filled" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 1.25a8.75 8.75 0 0 0-8.75 8.75c0 3.04 2.26 6.2 4.31 8.57 1.05 1.21 2.1 2.25 2.88 2.98.39.36.72.65.95.85a.93.93 0 0 0 1.22 0c.23-.2.56-.49.95-.85.78-.73 1.83-1.77 2.88-2.98 2.05-2.37 4.31-5.53 4.31-8.57A8.75 8.75 0 0 0 12 1.25Zm0 5.5a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"/></svg><span data-i18n="contact_country">15806 Zossen, Germany</span></a></dd>
-                </div>
-              </dl>
-            </div>
           </div>
         </section>
       </div>
@@ -153,18 +146,21 @@
     <footer class="footer" id="contact">
       <div class="layout footer__inner">
         <p class="footer__index" data-i18n="contact_page_footer_index">03 / Contact</p>
-        <ul class="social" aria-label="Social links" data-i18n-label="social">
-  <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
-  <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
-  <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""></a></li>
-  <li><a class="social__item social-button social-button--cv" href="assets/cv/Liudmyla-Dyhas-CV-EN.pdf?v=20261229-0819" target="_blank" rel="noopener noreferrer" aria-label="View CV (English PDF)" title="View CV (English PDF)" data-i18n-label="cv_view" data-i18n-title="cv_view"><img class="social-button__outline" src="assets/icons/cv.svg" alt=""><img class="social-button__filled" src="assets/icons/cv-filled.svg" alt=""></a></li>
-</ul>
-        <nav class="footer__nav" id="navigation" aria-label="Portfolio navigation" data-i18n-label="nav">
+        <div class="footer__columns">
+          <div class="footer__profile"><a class="footer__identity" href="index.html#home" aria-label="Liudmyla Dyhas"><span class="footer__logo" aria-hidden="true"></span></a><p class="footer__intro" data-i18n="footer_intro">UX/UI and web designer based in Germany. I use research, thoughtful interfaces and responsive web design to make digital products easier to use.</p></div>
+          <nav class="footer__nav" id="navigation" aria-label="Portfolio navigation" data-i18n-label="nav">
           <a class="pill" href="index.html#home"><span class="pill__body" data-i18n="home">Home</span></a>
           <a class="pill" href="about.html"><span class="pill__body" data-i18n="about">About me</span></a>
           <a class="pill" href="projects.html"><span class="pill__body" data-i18n="projects">Projects</span></a>
         </nav>
-        <div class="footer__credit"><p data-i18n="remote">Open to remote &amp; hybrid opportunities</p><p>Liudmyla Dyhas · © 2026</p></div>
+          <div class="footer__contacts"><h2 data-i18n="footer_contact_title">Contact</h2><ul class="social footer__contacts-list" aria-label="Social links" data-i18n-label="social">
+  <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""><span class="footer__contact-label">LinkedIn</span></a></li>
+  <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""><span class="footer__contact-label">dygas11@gmail.com</span></a></li>
+  <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""><span class="footer__contact-label">@mila_yaus</span></a></li>
+  <li><a class="social__item social-button social-button--cv" href="assets/cv/Liudmyla-Dyhas-CV-EN.pdf?v=20261229-0819" target="_blank" rel="noopener noreferrer" aria-label="View CV (English PDF)" title="View CV (English PDF)" data-i18n-label="cv_view" data-i18n-title="cv_view"><img class="social-button__outline" src="assets/icons/cv.svg" alt=""><img class="social-button__filled" src="assets/icons/cv-filled.svg" alt=""><span class="footer__contact-label" data-i18n="footer_cv">View CV</span></a></li>
+</ul></div>
+        </div>
+        <div class="footer__credit footer__legal"><p>© 2027 Liudmyla Dyhas</p><nav class="footer__legal-links" aria-label="Legal information" data-i18n-label="footer_legal_nav"><a href="impressum.html" data-i18n="legal_notice">Legal notice</a><a href="datenschutz.html" data-i18n="legal_privacy">Privacy policy</a><a href="ki-transparenz.html" data-i18n="legal_ai">AI transparency</a><button type="button" class="cookie-settings" data-i18n="legal_cookies" hidden>Cookie settings</button></nav><p data-i18n="remote">Open to remote &amp; hybrid opportunities</p></div>
       </div>
     </footer>
   </div>

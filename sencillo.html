@@ -12,14 +12,19 @@
   <link rel="stylesheet" href="css/interactive.css?v=20261226-0821">
   <link rel="stylesheet" href="css/responsive.css?v=20261226-0738">
   <link rel="stylesheet" href="css/cursor.css?v=20261226-0852">
-  <link rel="stylesheet" href="css/home-stage01.css?v=20261229-visual-hover">
+  <link rel="stylesheet" href="css/home-stage01.css?v=20270102-menu-full-height">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch {}</script>
-  <script defer src="js/portfolio.js?v=20261229-coming-soon"></script>
+  <script defer src="js/portfolio.js?v=20270102-header-contact"></script>
   <script defer src="js/cursor.js?v=20261226-0852"></script>
   <script defer src="js/home-stage01.js?v=20261229-hero-148"></script>
   <link rel="stylesheet" href="css/case-study.css?v=20261229-case-medium-flow">
 <script defer src="js/case-study.js?v=20261229-single-accordion"></script>
 <link rel="stylesheet" href="css/sencillo.css?v=20261229-case-medium-flow"><script defer src="js/sencillo.js?v=20261229-video"></script>
+  <link rel="stylesheet" href="css/analytics-consent.css?v=20270102-settings">
+  <script defer src="js/analytics-consent.js?v=20270102-settings"></script>
+  <link rel="stylesheet" href="css/legal.css?v=20270102">
+  <script defer src="js/analytics-cloudflare.js?v=20270102-ready"></script>
+  <link rel="stylesheet" href="css/footer.css?v=20270102-centred-journey">
 </head>
 <body class="page-case page-portfolio page-sencillo">
 <div class="site" id="sencillo">
@@ -40,6 +45,7 @@
             <button type="button" lang="uk" data-lang="uk" translate="no" aria-pressed="false" aria-label="Українська (UA)">UA</button>
           </div>
         </div>
+        <a class="pill header-contact" href="contact.html#get-in-touch" data-i18n-label="header_contact_cta" aria-label="Contact me"><span class="pill__body"><span class="header-contact__icon" aria-hidden="true"></span><span class="header-contact__text" data-i18n="header_contact_cta">Contact me</span></span></a>
         <button type="button" class="menu-link menu-link--with-icon burger-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation"><span class="menu-link__lines burger-menu__icon" aria-hidden="true"><span></span><span></span></span></button>
       </div>
     </header>
@@ -50,7 +56,8 @@
       <a href="contact.html"><span class="main-menu__label" data-i18n="contact">Contact</span></a>
     </nav>
 <main>
-<section class="case-hero layout" aria-labelledby="sencillo-title"><a class="pill pill--availability hero__availability" href="contact.html"><span class="pill__body"><img src="assets/icons/opportunities.svg" alt=""><span data-i18n="availability">Open to Opportunities</span></span></a><div class="case-hero__copy"><h1 class="hero__title" id="sencillo-title"><span class="hero__name">Sencillo.</span><canvas class="hero__particles" aria-hidden="true"></canvas></h1><p class="case-hero__lead" data-i18n="sen_hero" >A web platform concept that helps users find psychologists who speak their language and book consultations with confidence.</p></div><img class="case-media" src="assets/images/sencillo-overlay.png" width="1717" height="916" alt="Sencillo psychologist search platform on a laptop" fetchpriority="high"></section>
+<section class="case-hero layout" aria-labelledby="sencillo-title"><a class="pill pill--availability hero__availability" href="contact.html"><span class="pill__body"><img src="assets/icons/opportunities.svg" alt=""><span data-i18n="availability">Open to Opportunities</span></span></a><div class="case-hero__copy"><h1 class="hero__title" id="sencillo-title"><span class="hero__name">Sencillo.</span><canvas class="hero__particles" aria-hidden="true"></canvas></h1><p class="case-hero__lead" data-i18n="sen_hero" >A web platform concept that helps users find psychologists who speak their language
+and book consultations with confidence.</p></div><img class="case-media" src="assets/images/sencillo-overlay.png" width="1717" height="916" alt="Sencillo psychologist search platform on a laptop" fetchpriority="high"></section>
 <div class="case-layout"><div class="case-narrative"><nav class="case-nav" aria-label="Case study sections"><ul><li><a href="#overview"><span data-i18n="case_nav_overview" >Overview</span></a></li><li><a href="#challenge"><span data-i18n="case_nav_challenge" >Challenge</span></a></li><li><a href="#research"><span data-i18n="case_nav_research" >Research</span></a></li><li><a href="#concept"><span data-i18n="sen_nav_concept" >Concept</span></a></li><li><a href="#design"><span data-i18n="case_nav_design" >Design</span></a></li><li><a href="#reflection"><span data-i18n="case_nav_reflection" >Outcome</span></a></li></ul></nav><div class="case-content">
 <section class="case-section" id="overview" aria-labelledby="overview-title">
 <header class="section-heading"><div class="section-heading__meta"><p class="section-heading__index" data-i18n="case_index_overview" >01 / INTRO</p><div class="marquee" aria-describedby="overview-marquee"><div class="marquee__viewport" aria-hidden="true"><div class="marquee__track"><span class="marquee__cycle"><span data-i18n="sen_themes_overview" >Mental Health · UX/UI Design · Web Platform</span><span class="marquee__separator">•</span><span data-i18n="sen_themes_overview" >Mental Health · UX/UI Design · Web Platform</span><span class="marquee__separator">•</span></span><span class="marquee__cycle"><span data-i18n="sen_themes_overview" >Mental Health · UX/UI Design · Web Platform</span><span class="marquee__separator">•</span><span data-i18n="sen_themes_overview" >Mental Health · UX/UI Design · Web Platform</span><span class="marquee__separator">•</span></span></div></div><p class="visually-hidden" data-i18n="sen_themes_overview" id="overview-marquee">Mental Health · UX/UI Design · Web Platform</p></div></div><h2 class="section-heading__title" data-i18n="case_title_overview" id="overview-title">Introduction.</h2></header>
@@ -150,22 +157,23 @@
 </article></div></div><button class="case-more__motion" type="button" aria-controls="case-project-gallery" hidden><span class="visually-hidden" data-i18n="case_pause_motion">Pause animation</span><span class="visually-hidden" data-i18n="case_resume_motion" hidden>Resume animation</span></button></section>
 </main>
 <footer class="footer" id="contact">
-
       <div class="layout footer__inner">
         <p class="footer__index" data-i18n="case_footer_index">Contact</p>
-        <div class="footer__cta"><h2 data-i18n="work_together">Let’s work together</h2><a class="pill pill--outline" href="contact.html"><span class="pill__body"><span data-i18n="contact_me">Contact me</span></span></a></div>
-        <ul class="social" aria-label="Social links" data-i18n-label="social">
-  <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""></a></li>
-  <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""></a></li>
-  <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""></a></li>
-  <li><a class="social__item social-button social-button--cv" href="assets/cv/Liudmyla-Dyhas-CV-EN.pdf?v=20261229-0819" target="_blank" rel="noopener noreferrer" aria-label="View CV (English PDF)" title="View CV (English PDF)" data-i18n-label="cv_view" data-i18n-title="cv_view"><img class="social-button__outline" src="assets/icons/cv.svg" alt=""><img class="social-button__filled" src="assets/icons/cv-filled.svg" alt=""></a></li>
-</ul>
-        <nav class="footer__nav" id="navigation" aria-label="Portfolio navigation" data-i18n-label="nav">
+        <div class="footer__columns">
+          <div class="footer__profile"><a class="footer__identity" href="index.html#home" aria-label="Liudmyla Dyhas"><span class="footer__logo" aria-hidden="true"></span></a><p class="footer__intro" data-i18n="footer_intro">UX/UI and web designer based in Germany. I use research, thoughtful interfaces and responsive web design to make digital products easier to use.</p><div class="footer__cta footer__compact-cta"><a class="pill footer__connect" href="contact.html"><span class="pill__body"><span data-i18n="footer_cta">Connect me</span></span></a></div></div>
+          <nav class="footer__nav" id="navigation" aria-label="Portfolio navigation" data-i18n-label="nav">
           <a class="pill" href="index.html#home"><span class="pill__body" data-i18n="home">Home</span></a>
           <a class="pill" href="about.html"><span class="pill__body" data-i18n="about">About me</span></a>
           <a class="pill" href="projects.html"><span class="pill__body" data-i18n="projects">Projects</span></a>
         </nav>
-        <div class="footer__credit"><p data-i18n="remote">Open to remote &amp; hybrid opportunities</p><p>Liudmyla Dyhas · © 2026</p></div>
+          <div class="footer__contacts"><h2 data-i18n="footer_contact_title">Contact</h2><ul class="social footer__contacts-list" aria-label="Social links" data-i18n-label="social">
+  <li><a class="social__item social-button" href="https://de.linkedin.com/in/liudmyla-dyhas-b437bb32" aria-label="LinkedIn"><img class="social-button__outline" src="assets/icons/linkedin.svg" alt=""><img class="social-button__filled" src="assets/icons/linkedin-filled.svg" alt=""><span class="footer__contact-label">LinkedIn</span></a></li>
+  <li><a class="social__item social-button" href="mailto:dygas11@gmail.com" aria-label="Email" data-i18n-label="email"><img class="social-button__outline" src="assets/icons/email.svg" alt=""><img class="social-button__filled" src="assets/icons/email-filled.svg" alt=""><span class="footer__contact-label">dygas11@gmail.com</span></a></li>
+  <li><a class="social__item social-button social-button--telegram" href="https://t.me/mila_yaus" target="_blank" rel="noopener noreferrer" aria-label="Contact me on Telegram" data-i18n-label="telegram"><img class="social-button__outline" src="assets/icons/telegram.svg" alt=""><img class="social-button__filled" src="assets/icons/telegram-filled.svg" alt=""><span class="footer__contact-label">@mila_yaus</span></a></li>
+  <li><a class="social__item social-button social-button--cv" href="assets/cv/Liudmyla-Dyhas-CV-EN.pdf?v=20261229-0819" target="_blank" rel="noopener noreferrer" aria-label="View CV (English PDF)" title="View CV (English PDF)" data-i18n-label="cv_view" data-i18n-title="cv_view"><img class="social-button__outline" src="assets/icons/cv.svg" alt=""><img class="social-button__filled" src="assets/icons/cv-filled.svg" alt=""><span class="footer__contact-label" data-i18n="footer_cv">View CV</span></a></li>
+</ul></div>
+        </div>
+        <div class="footer__credit footer__legal"><p>© 2027 Liudmyla Dyhas</p><nav class="footer__legal-links" aria-label="Legal information" data-i18n-label="footer_legal_nav"><a href="impressum.html" data-i18n="legal_notice">Legal notice</a><a href="datenschutz.html" data-i18n="legal_privacy">Privacy policy</a><a href="ki-transparenz.html" data-i18n="legal_ai">AI transparency</a><button type="button" class="cookie-settings" data-i18n="legal_cookies" hidden>Cookie settings</button></nav><p data-i18n="remote">Open to remote &amp; hybrid opportunities</p></div>
       </div>
     </footer>
 </div>
